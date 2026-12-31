@@ -37,6 +37,9 @@ impl DreamLabPdfApp {
                 let Some(doc) = self.session.get(id) else { return true };
                 let info = &doc.info;
                 let view = &mut self.views[i];
+                if self.mode == crate::Mode::Sign && view.guide.as_mut().is_some_and(|g| g.committed(&edit)) {
+                    self.quick_tool = crate::QuickTool::Select;
+                }
                 view.signature_drag.committed(&edit, doc.edit_generation());
                 match comment_page(&edit) {
                     // Comment edits change one page: keep every other raster.
@@ -543,6 +546,7 @@ impl DreamLabPdfApp {
                     && let Some(view) = self.views.iter_mut().find(|v| v.id == id)
                 {
                     view.document_changed(&doc.info);
+                    self.studio.protection.on_save(doc);
                 }
                 self.notify_fmt("Saved {name}", &[("name", &short_name(dest))]);
                 true

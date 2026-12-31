@@ -27,6 +27,152 @@ fn harness() -> Harness<'static, DreamLabPdfApp> {
     harness_bytes(FIXTURE)
 }
 
+#[test]
+fn studio_tools_round_trip() {
+    let mut h = harness_bytes(
+        b"%PDF-1.7
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 /MediaBox [0 0 300 400] >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> /Contents 4 0 R >> endobj
+4 0 obj << /Length 43 >> stream
+BT /F1 12 Tf 20 340 Td (45.25 29.00) Tj ET
+endstream
+endobj
+trailer << /Root 1 0 R >>
+%%EOF",
+    );
+    fn press(h: &mut Harness<'static, DreamLabPdfApp>, label: &str) {
+        for _ in 0..200 {
+            h.run_steps(2);
+            if h.query_by_label(label).is_some() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(15));
+        }
+        assert!(h.query_by_label(label).is_some(), "missing {label}");
+        h.get_by_label(label).click();
+        h.run_steps(5);
+    }
+    let src = h.state().views[0].id;
+    for label in ["DreamLab Studio", "Read this page"] {
+        press(&mut h, label);
+    }
+    h.get_by_label("2 amounts   ·   74.25");
+    for label in ["DreamCommand", "Duplicate last page", "Preview steps", "Run steps"] {
+        press(&mut h, label);
+    }
+    assert_eq!(h.state().session.get(src).unwrap().info.pages.len(), 2);
+    press(&mut h, "Undo command");
+    assert_eq!(h.state().session.get(src).unwrap().info.pages.len(), 1);
+    press(&mut h, "DreamRead");
+    for _ in 0..200 {
+        h.run_steps(3);
+        if h.query_by_label("Read aloud").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    #[cfg(windows)]
+    h.get_by_label("Read aloud");
+    press(&mut h, "DreamCapture");
+    #[cfg(windows)]
+    h.get_by_label("Pair phone");
+    h.get_by_label("Import photos");
+    h.get_by_label("From clipboard");
+    h.get_by_label("Straighten a copy");
+    for label in [
+        "DreamTime",
+        #[cfg(windows)]
+        "Keep manual snapshots in memory only",
+        "Capture snapshot",
+        "Open snapshot copy",
+        "DreamSpace",
+        "Add current page",
+        "Open infinite canvas",
+        "Fit all",
+        "Tidy grid",
+        "Order by rows",
+        "Close canvas",
+        "Create combined copy",
+    ] {
+        press(&mut h, label);
+    }
+    assert_eq!(h.state().views.len(), 3);
+    for label in ["DreamGuard", "Inspect document", "Create sharing copy", "Open reviewed copy", "DreamErase", "Preview cleanup", "Open cleaned page"]
+    {
+        press(&mut h, label);
+    }
+    assert_eq!(h.state().views.len(), 5);
+    assert_eq!(h.state().session.get(src).unwrap().info.pages.len(), 1);
+    press(&mut h, "Close studio");
+}
+
+#[cfg(windows)]
+#[test]
+#[ignore = "Use only a fresh test profile"]
+fn studio_save_versions_across_restart() {
+    let dir = std::path::PathBuf::from(std::env::var_os("DREAMLAB_TEST_PROFILE").unwrap());
+    assert_eq!(std::env::var_os("LOCALAPPDATA").unwrap(), dir.as_os_str());
+    assert!(dir.file_name().unwrap().to_string_lossy().starts_with("dreamfill-test-"));
+    let path = dir.join("version-check.pdf");
+    assert!(!path.exists());
+    let name = path.to_string_lossy().to_string();
+    let mut h = harness();
+    for label in ["DreamLab Studio", "DreamTime", "Keep a version on each save in this tab"] {
+        h.get_by_label(label).click();
+        h.run_steps(5);
+    }
+    let id = h.state().views[0].id;
+    h.state_mut().session.apply(id, dreamlab_pdf_engine::Edit::DuplicatePages { pages: vec![0] }).unwrap();
+    h.state_mut().save_override = Some(name.clone());
+    assert!(h.state_mut().save_active(dreamlab_pdf_ui_egui::SaveTarget::InPlace));
+    drop(h);
+    let mut h = harness();
+    h.state_mut().open_bytes("version-check.pdf", Some(name), std::fs::read(&path).unwrap()).unwrap();
+    h.run_steps(5);
+    for label in ["DreamLab Studio", "DreamTime", "Open snapshot copy"] {
+        h.get_by_label(label).click();
+        h.run_steps(5);
+    }
+    assert_eq!(h.state().views.len(), 3);
+    let copy = h.state().session.get(h.state().active_ids().unwrap().1).unwrap();
+    assert_eq!(copy.info.pages.len(), 2);
+    assert!(copy.dirty && copy.path.is_none());
+}
+
+#[test]
+fn studio_mirror_requires_approval() {
+    let form = |value: &str| {
+        format!(
+            "%PDF-1.7
+1 0 obj << /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [4 0 R] >> >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 /MediaBox [0 0 300 400] >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /Annots [4 0 R] >> endobj
+4 0 obj << /Type /Annot /Subtype /Widget /FT /Tx /T (Email) /V ({value}) /P 3 0 R /Rect [20 330 240 355] >> endobj
+trailer << /Root 1 0 R >>
+%%EOF"
+        )
+        .into_bytes()
+    };
+    let mut h = harness_bytes(&form("old"));
+    h.state_mut().open_bytes("source.pdf", None, form("new")).unwrap();
+    let value = |h: &Harness<'static, DreamLabPdfApp>| h.state().session.get(h.state().views[0].id).unwrap().form[0].value.clone();
+    h.run_steps(5);
+    for label in ["DreamLab Studio", "DreamMirror", "Find matches"] {
+        h.get_by_label(label).click();
+        h.run_steps(5);
+    }
+    assert_eq!(value(&h), ["old"]);
+    h.get_by_label_contains("Email   ·").click();
+    h.run_steps(4);
+    h.get_by_label("Apply selected (1)").click();
+    h.run_steps(5);
+    assert_eq!(value(&h), ["new"]);
+    h.get_by_label("Undo last sync").click();
+    h.run_steps(5);
+    assert_eq!(value(&h), ["old"]);
+}
+
 fn harness_bytes(fixture: &[u8]) -> Harness<'static, DreamLabPdfApp> {
     let fixture = fixture.to_vec();
     let mut h = Harness::builder().with_size(egui::vec2(1400.0, 900.0)).build_eframe(move |_cc| {
@@ -99,6 +245,1047 @@ fn rendered_ink(h: &mut Harness<'static, DreamLabPdfApp>, x: f32, y: f32) -> ima
         std::thread::sleep(std::time::Duration::from_millis(10));
     }
     panic!("signature ink did not render at ({x}, {y})");
+}
+
+fn fixture(resources: &str, stream: &str, last: &[u8], rotation: u16) -> Vec<u8> {
+    let dims = if rotation % 180 == 90 { "400 300" } else { "300 400" };
+    use std::io::Write;
+    let mut out = b"%PDF-1.7\n".to_vec();
+    let mut offsets = vec![];
+    for (n, body) in [
+        b"<< /Type /Catalog /Pages 2 0 R >>".to_vec(),
+        b"<< /Type /Pages /Count 1 /Kids [3 0 R] >>".to_vec(),
+        format!("<< /Type /Page /Parent 2 0 R /Rotate {rotation} /MediaBox [0 0 {dims}] /Resources << {resources} >> /Contents 4 0 R >>")
+            .into_bytes(),
+        format!("<< /Length {} >>\nstream\n{stream}\nendstream", stream.len()).into_bytes(),
+        last.to_vec(),
+    ]
+    .iter()
+    .enumerate()
+    {
+        offsets.push(out.len());
+        writeln!(out, "{} 0 obj", n + 1).unwrap();
+        out.extend(body);
+        out.extend(b"\nendobj\n");
+    }
+    let start = out.len();
+    out.extend(b"xref\n0 6\n0000000000 65535 f \n");
+    for pos in offsets {
+        writeln!(out, "{pos:010} 00000 n ").unwrap();
+    }
+    write!(out, "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{start}\n%%EOF").unwrap();
+    out
+}
+#[test]
+#[ignore = "Requires a local OCR recognizer such as the Windows English language pack"]
+fn dreamflow_complex_scan_preserves_art_and_reading_order() {
+    use dreamlab_pdf_render::{PageRenderer, RenderRequest};
+    use std::sync::Arc;
+    // Flatten the artwork and text into one RGB image. There is no embedded
+    // text or object order for the reconstructor to copy from the input.
+    let design = fixture(
+        "/Font << /F1 5 0 R >>",
+        "0.97 0.98 1 rg 0 0 300 400 re f
+        0.15 0.27 0.63 rg 0 0 9 400 re f
+        0.15 0.60 0.58 rg 25 326 250 3 re f
+        0.72 0.78 0.86 rg 149 204 1 102 re f
+        0 0 0 rg BT /F1 17 Tf 25 345 Td (Department summary) Tj ET
+        BT /F1 10 Tf 25 290 Td (Planning starts here.) Tj 0 -13 Td (Review every report.) Tj 0 -13 Td (Collect the receipts.) Tj ET
+        BT /F1 10 Tf 164 290 Td (Next steps for staff.) Tj 0 -13 Td (Record each request.) Tj 0 -13 Td (Submit it by Friday.) Tj ET
+        0.84 0.92 0.97 rg 22 18 256 24 re f
+        0 0 0 rg BT /F1 11 Tf 32 26 Td (Archive this copy for your records.) Tj ET",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        0,
+    );
+    let raster = |pdf| PageRenderer::new(pdf, Default::default()).render(RenderRequest { page: 0, scale: 6., ..Default::default() });
+    let design = raster(Arc::new(design));
+    assert!(design.error.is_none());
+    let mut photo = format!(
+        "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length {} >>\nstream\n",
+        design.width,
+        design.height,
+        design.rgba.len() / 4 * 3
+    )
+    .into_bytes();
+    for px in design.rgba.chunks_exact(4) {
+        photo.extend_from_slice(&px[..3]);
+    }
+    photo.extend_from_slice(b"\nendstream");
+    let scan = fixture("/XObject << /Scan 5 0 R >>", "q 300 0 0 400 0 0 cm /Scan Do Q", &photo, 0);
+    let mut h = harness_bytes(&scan);
+    let before = raster(Arc::new(scan));
+    assert_eq!((before.width, before.height), (1800, 2400));
+    h.get_by_label("DreamFlow").click();
+    h.run_steps(6);
+    h.get_by_label("Rebuild document").click();
+    for _ in 0..400 {
+        h.run_steps(2);
+        if h.query_by_label("Create editable PDF").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    // Allow the modal to finish laying out before targeting its toolbar.
+    h.run_steps(8);
+    h.get_by_label("Reading order").click();
+    h.run_steps(5);
+    h.get_by_label("Earlier");
+    h.get_by_label("Later");
+    h.get_by_label("Reading order").click();
+    h.run_steps(4);
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(10);
+    let id = h.state().active_ids().unwrap().1;
+    let doc = h.state().session.get(id).unwrap();
+    assert!(doc.dirty && doc.info.pages.len() == 1);
+    let rebuilt = h.state().session.save_bytes(id).unwrap();
+    assert!(rebuilt.windows(b"/Width 1800 /Height 2400".len()).any(|s| s == b"/Width 1800 /Height 2400"));
+    if let Some(path) = std::env::var_os("DREAMLAB_RELEASE_FIXTURE") {
+        std::fs::write(std::path::PathBuf::from(path).join("Rebuilt-Columns.pdf"), rebuilt.as_slice()).unwrap();
+    }
+    // Inspect emitted operators, since plain-text extractors often sort by
+    // baseline across both columns. Do not count words in editing metadata.
+    let mut emitted = String::new();
+    for line in rebuilt.split(|b| *b == b'\n').filter(|s| s.windows(3).any(|w| w == b" Tj")) {
+        emitted.push_str(&String::from_utf8_lossy(line).to_ascii_lowercase());
+        emitted.push('\n');
+    }
+    let mut next = 0;
+    for word in ["department", "planning", "review", "collect", "next", "record each", "submit", "archive"] {
+        assert_eq!(emitted.matches(word).count(), 1, "{word} missing or repeated in {emitted}");
+        let at = emitted.find(word).unwrap();
+        assert!(at >= next, "{word} out of order in {emitted}");
+        next = at + word.len();
+    }
+    let after = raster(rebuilt);
+    assert!(before.error.is_none() && after.error.is_none());
+    assert_eq!((before.width, before.height), (after.width, after.height));
+    let mut total = 0u64;
+    let mut changed = 0usize;
+    for (a, b) in before.rgba.chunks_exact(4).zip(after.rgba.chunks_exact(4)) {
+        let delta = [0, 1, 2].map(|c| a[c].abs_diff(b[c]));
+        total += delta.iter().map(|v| u64::from(*v)).sum::<u64>();
+        changed += usize::from(delta.iter().any(|x| *x > 20));
+    }
+    let count = (before.rgba.len() / 4) as f64;
+    assert!(total as f64 / (3. * count) < 1.5 && changed as f64 / count < 0.015, "RGB error {total}, changed pixels {changed} / {count}");
+    let saved = h.state().session.save_bytes(id).unwrap();
+    let mut reopened = harness_bytes(&saved);
+    reopened.get_by_label("DreamFlow").click();
+    reopened.run_steps(6);
+    reopened.get_by_label("Resume document").click();
+    for _ in 0..400 {
+        reopened.run_steps(2);
+        if reopened.query_by_label("Reading order").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    reopened.run_steps(8);
+    reopened.get_by_label("Create editable PDF").click();
+    reopened.run_steps(12);
+    let doc = reopened.state().session.get(reopened.state().active_ids().unwrap().1).unwrap();
+    assert!(doc.dirty && doc.bytes.as_slice() == saved.as_slice(), "Reopening changed the page backing or text order");
+}
+
+#[test]
+#[ignore = "Requires a local OCR recognizer such as the Windows English language pack"]
+fn dreamflow_image_page_round_trip() {
+    use dreamlab_pdf_render::{PageRenderer, RenderRequest};
+    fn pdf(resources: &str, stream: &str, last: &[u8]) -> Vec<u8> {
+        fixture(resources, stream, last, 0)
+    }
+    let source = pdf(
+        "/Font << /F1 5 0 R >>",
+        "BT /F1 18 Tf 25 350 Td (Project report) Tj ET
+    BT /F1 10 Tf 25 320 Td (Monthly expenses) Tj ET
+    0.9 w 25 204 250 84 re S 25 232 m 275 232 l S 25 260 m 275 260 l S 175 204 m 175 288 l S
+    BT /F1 12 Tf 35 270 Td (Item) Tj 150 0 Td (Amount) Tj ET
+    BT /F1 12 Tf 35 242 Td (Paper) Tj 150 0 Td (120) Tj ET
+    BT /F1 12 Tf 35 214 Td (Supplies) Tj ET
+    25 160 14 14 re S BT /F1 11 Tf 48 162 Td (Approved) Tj ET
+    155 160 14 14 re S 1 w 158 167 m 161 164 l 166 171 l S BT /F1 11 Tf 178 162 Td (Draft) Tj ET
+    BT /F1 10 Tf 25 134 Td (Review the expenses before sending this report.) Tj
+    0 -13 Td (Keep the original receipts with your records.) Tj ET
+    0.24 0.21 0.78 rg 25 79 m 39 94 l 53 79 l 39 64 l h f",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    );
+    let mut renderer = PageRenderer::new(std::sync::Arc::new(source), Default::default());
+    let shot = renderer.render(RenderRequest { page: 0, scale: 3.0, ..Default::default() });
+    let pixels: Vec<_> = shot.rgba.chunks_exact(4).map(|p| p[0]).collect();
+    let mut image = format!(
+        "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceGray /BitsPerComponent 8 /Length {} >>\nstream\n",
+        shot.width,
+        shot.height,
+        pixels.len()
+    )
+    .into_bytes();
+    image.extend(pixels);
+    image.extend(b"\nendstream");
+    let bytes = pdf("/XObject << /Scan 5 0 R >>", "q 300 0 0 400 0 0 cm /Scan Do Q", &image);
+    let mut h = harness_bytes(&bytes);
+    h.get_by_label("DreamFlow").click();
+    for _ in 0..500 {
+        h.run_steps(2);
+        if h.query_by_label_contains("Table cells").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    h.run_steps(3);
+    let capture = |h: &mut Harness<'_, DreamLabPdfApp>, name: &str| {
+        if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+            h.render().unwrap().save(std::path::PathBuf::from(&dir).join(format!("{name}.png"))).unwrap();
+            std::fs::write(std::path::PathBuf::from(dir).join("DreamFlow-sample.pdf"), &bytes).unwrap();
+        }
+    };
+    capture(&mut h, "Flow");
+    assert!(h.query_by_label_contains("OCR unavailable").is_none());
+    h.get_by_label_contains("6   Table cells");
+    h.get_by_label("Create form fields").click();
+    h.run_steps(3);
+    assert!(h.state().session.get(h.state().views[0].id).unwrap().form.is_empty());
+    click(&mut h, 65.0, 355.0);
+    h.get_by_label("Edit text");
+    capture(&mut h, "FlowEdit");
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    h.event(egui::Event::Text("Annual report".into()));
+    h.run_steps(2);
+    h.get_by_label("Apply edit").click();
+    h.run_steps(6);
+    click(&mut h, 213.0, 246.0);
+    h.get_by_label("Edit cell");
+    capture(&mut h, "FlowCell");
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    h.event(egui::Event::Text("350".into()));
+    h.run_steps(2);
+    h.get_by_label("Apply edit").click();
+    h.run_steps(5);
+    click(&mut h, 32.0, 167.0);
+    click(&mut h, 162.0, 167.0);
+    let saved = h.state().session.save_bytes(h.state().views[0].id).unwrap();
+    if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+        std::fs::write(std::path::PathBuf::from(dir).join("DreamFlow-edited.pdf"), saved.as_slice()).unwrap();
+    }
+    let mut h = harness_bytes(&saved);
+    let fields = &h.state().session.get(h.state().views[0].id).unwrap().form;
+    assert_eq!(fields.len(), 4);
+    assert!(fields.iter().any(|f| f.value == ["Annual report"]));
+    assert!(fields.iter().any(|f| f.value == ["350"]));
+    assert!(fields.iter().any(|f| f.value == ["Yes"]));
+    for _ in 0..18 {
+        std::thread::sleep(std::time::Duration::from_millis(15));
+        h.run_steps(2);
+    }
+    capture(&mut h, "FlowReopen");
+    click(&mut h, 32.0, 167.0);
+    assert!(h.state().session.get(h.state().views[0].id).unwrap().form.iter().all(|f| f.value != ["Yes"]));
+    h.get_by_label("DreamFlow").click();
+    for _ in 0..500 {
+        h.run_steps(2);
+        if h.query_by_label("Select missed area").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    h.get_by_label("Create form fields").click();
+    h.run_steps(3);
+    h.get_by_label("Select missed area").click();
+    h.run_steps(3);
+    click(&mut h, 25.0, 135.0);
+    click(&mut h, 170.0, 115.0);
+    h.get_by_label("Edit text");
+    h.event(egui::Event::Text("Reviewed".into()));
+    h.run_steps(2);
+    h.get_by_label("Apply edit").click();
+    h.run_steps(5);
+    assert!(h.state().session.get(h.state().views[0].id).unwrap().form.iter().any(|f| f.value == ["Reviewed"]));
+    let mut h = harness_bytes(&bytes);
+    h.get_by_label("DreamFlow").click();
+    for _ in 0..500 {
+        h.run_steps(2);
+        if h.query_by_label("Select missed area").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    h.run_steps(4);
+    h.get_by_label("Create form fields").click();
+    h.run_steps(3);
+    click(&mut h, 58., 137.);
+    h.get_by_label("Reflow paragraph").click();
+    h.run_steps(4);
+    capture(&mut h, "ParagraphBefore");
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    let replacement = "Review all expenses with the project lead before sending this report. Keep the original receipts and attach a copy of each one for the accounting team.";
+    h.event(egui::Event::Text(replacement.into()));
+    h.run_steps(4);
+    capture(&mut h, "Paragraph");
+    h.get_by_label("Apply edit").click();
+    h.run_steps(6);
+    click(&mut h, 213., 246.);
+    h.get_by_label("Restructure table").click();
+    h.run_steps(4);
+    for label in ["Insert column", "Delete column", "Insert row", "Delete row", "Insert row", "Insert column", "Equal widths"] {
+        h.get_by_label(label).click();
+        h.run_steps(4);
+    }
+    click(&mut h, 235., 236.);
+    h.event(egui::Event::Text("Paid".into()));
+    h.run_steps(4);
+    h.key_press(egui::Key::Tab);
+    h.run_steps(3);
+    h.event(egui::Event::Text("Mileage".into()));
+    h.run_steps(4);
+    capture(&mut h, "Grid");
+    h.get_by_label("Apply edit").click();
+    h.run_steps(6);
+    let saved = h.state().session.save_bytes(h.state().views[0].id).unwrap();
+    if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+        std::fs::write(std::path::PathBuf::from(dir).join("Layout-edited.pdf"), saved.as_slice()).unwrap();
+    }
+    let h = harness_bytes(&saved);
+    let fields = &h.state().session.get(h.state().views[0].id).unwrap().form;
+    assert_eq!(fields.len(), 13);
+    let para = fields.iter().find(|f| f.value == [replacement]).unwrap();
+    assert!(para.da.contains("/Helv") && !para.da.contains(" 0 Tf"), "{}", para.da);
+    assert!(para.widgets[0].rect[3] - para.widgets[0].rect[1] > 32.);
+    for value in [replacement, "Paid", "120", "Paper", "Mileage"] {
+        assert!(fields.iter().any(|f| f.value == [value]), "missing {value}");
+    }
+    let mut h = harness_bytes(&bytes);
+    let id = h.state().views[0].id;
+    h.state_mut()
+        .session
+        .apply(
+            id,
+            dreamlab_pdf_engine::Edit::InsertPagesFrom { name: "scan.pdf".into(), bytes: std::sync::Arc::new(bytes.clone()), pages: None, at: 1 },
+        )
+        .unwrap();
+    let original = h.state().session.save_bytes(id).unwrap();
+    let mut h = harness_bytes(&original);
+    let start = |h: &mut Harness<'_, DreamLabPdfApp>, label: &str| {
+        h.get_by_label("DreamFlow").click();
+        h.run_steps(6);
+        h.get_by_label(label).click();
+        for _ in 0..300 {
+            h.run_steps(2);
+            if h.query_by_label("Create editable PDF").is_some() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        for _ in 0..16 {
+            h.run_steps(2);
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+    };
+    start(&mut h, "Rebuild document");
+    capture(&mut h, "Book");
+    h.get_by_label("Keep source positions").click();
+    h.run_steps(5);
+    h.get_by_label("Add paragraph").click();
+    h.run_steps(5);
+    h.get_by_role(egui::accesskit::Role::MultilineTextInput).click();
+    h.run_steps(3);
+    let narrative = "The team reviewed this month's supply costs and confirmed that all receipts were included. Each department will submit its updated estimates before Friday. The figures below reflect purchases already recorded, with additional space for pending items.\n\nThe next review will cover equipment, travel and training. Team leads should add a short explanation for any change to the forecast and list the expected payment date.\n\nFor each purchase, record the item, amount and approval status in the table. Keep a copy of the invoice with the original request. If the order is still open, leave the amount blank until the vendor confirms the total.\n\nThe following schedule includes both approved items and draft estimates. Please check the totals before sending the report to accounting. The final copy should include the review date and the name of the department responsible for each expense.";
+    h.event(egui::Event::Text(narrative.into()));
+    h.run_steps(6);
+    for _ in 0..8 {
+        if h.query_by_label("Merge right").is_some() {
+            break;
+        }
+        h.get_by_label("›").click();
+        h.run_steps(5);
+    }
+    capture(&mut h, "BookTable");
+    for label in ["Add row", "Add column", "Merge right", "Split cell", "Merge right"] {
+        h.get_by_label(label).click();
+        h.run_steps(5);
+    }
+    for _ in 0..22 {
+        h.run_steps(2);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    let target = pos2(855., 325.);
+    h.hover_at(target);
+    h.run_steps(2);
+    h.drag_at(target);
+    h.run_steps(2);
+    h.drop_at(target);
+    h.run_steps(5);
+    h.event(egui::Event::Text("Mileage".into()));
+    h.run_steps(3);
+    h.key_press(egui::Key::Tab);
+    h.run_steps(4);
+    h.event(egui::Event::Text("Pending review".into()));
+    h.run_steps(4);
+    for _ in 0..18 {
+        h.run_steps(2);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    capture(&mut h, "Rebuilt");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(8);
+    let new = h.state().active_ids().unwrap().1;
+    let doc = h.state().session.get(new).unwrap();
+    assert!(doc.dirty && doc.info.pages.len() >= 3, "{} dirty {} pages {}", doc.name, doc.dirty, doc.info.pages.len());
+    let saved = h.state().session.save_bytes(new).unwrap();
+    let mut renderer = PageRenderer::new(saved.clone(), Default::default());
+    let mut all = String::new();
+    for page in 0..doc.info.pages.len() {
+        let text = renderer.render(RenderRequest { page, kind: dreamlab_pdf_render::RequestKind::Text, ..Default::default() });
+        all.push_str(&text.text.unwrap().plain_text());
+    }
+    assert!(all.contains("department") && all.contains("expenses") && all.contains("Paper"));
+    assert!(all.contains("Mileage") && all.contains("Pending review"));
+    assert!(saved.windows(15).any(|w| w == b"/Subtype /Image"));
+    if std::env::var_os("DREAMLAB_FLOW_FIXTURES").is_some() {
+        assert!(saved.windows(10).any(|w| w == b"/FontFile2"), "rebuilt output should embed matched fonts");
+    }
+    if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+        std::fs::write(std::path::PathBuf::from(&dir).join("Rebuilt.pdf"), saved.as_slice()).unwrap();
+        std::fs::write(std::path::PathBuf::from(dir).join("Source9.pdf"), original.as_slice()).unwrap();
+    }
+    let mut h = harness_bytes(&saved);
+    start(&mut h, "Resume document");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(8);
+    let again = h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap();
+    assert!(again == saved, "layout changed when reopened");
+    let mut h = harness_bytes(&again);
+    start(&mut h, "Resume document");
+    for _ in 0..8 {
+        if h.query_by_label("Merge right").is_some() {
+            break;
+        }
+        h.get_by_label("›").click();
+        h.run_steps(5);
+    }
+    for _ in 0..20 {
+        h.run_steps(2);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    let press = |h: &mut Harness<'_, DreamLabPdfApp>, p: Pos2| {
+        h.hover_at(p);
+        h.run_steps(2);
+        h.drag_at(p);
+        h.run_steps(2);
+        h.drop_at(p);
+        h.run_steps(5);
+    };
+    press(&mut h, pos2(855., 365.));
+    for key in ["Merge down", "Split rows", "Merge down"] {
+        h.get_by_label(key).click();
+        h.run_steps(4);
+    }
+    for _ in 0..18 {
+        h.run_steps(2);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    capture(&mut h, "Merge10");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(7);
+    let merged = h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap();
+    assert!(merged.windows(12).any(|s| s == br#""above":true"#));
+    let mut h = harness_bytes(&merged);
+    start(&mut h, "Resume document");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(7);
+    assert!(merged == h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap());
+    let cols = pdf(
+        "/Font << /F1 5 0 R >>",
+        "BT /F1 10 Tf 25 350 Td (Planning starts here.) Tj 0 -13 Td (Review every report.) Tj 0 -13 Td (Collect the receipts.) Tj ET
+    BT /F1 10 Tf 164 350 Td (Next steps for staff.) Tj 0 -13 Td (Record each request.) Tj 0 -13 Td (Submit it by Friday.) Tj ET",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    );
+    let mut h = harness_bytes(&cols);
+    start(&mut h, "Rebuild document");
+    capture(&mut h, "Native10");
+    h.get_by_label("Source PDF font");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(8);
+    let native = h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap();
+    let mut check = PageRenderer::new(native.clone(), Default::default());
+    let reconstructed = check.render(RenderRequest { page: 0, kind: dreamlab_pdf_render::RequestKind::Text, ..Default::default() }).text.unwrap();
+    let recovered = reconstructed.plain_text();
+    let mut end = 0;
+    for word in ["Planning", "Review", "Collect", "Next", "Record", "Submit"] {
+        assert_eq!(recovered.matches(word).count(), 1, "{recovered}");
+        // Plain-text extraction groups by baseline across columns. Verify
+        // logical order separately in the emitted PDF text operators.
+        let at = native.windows(word.len() + 1).rposition(|s| s[0] == b'(' && &s[1..] == word.as_bytes()).expect("missing original line");
+        assert!(at >= end, "{recovered}");
+        end = at + word.len();
+    }
+    assert!(reconstructed.glyphs.iter().any(|g| g.text == "P" && (g.rect[0] - 25.).abs() < 4. && (g.rect[1] - 42.).abs() < 6.));
+    let mut renderer = PageRenderer::new(std::sync::Arc::new(cols), Default::default());
+    let shot = renderer.render(RenderRequest { page: 0, scale: 3., ..Default::default() });
+    let mut photo = format!(
+        "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceGray /BitsPerComponent 8 /Length {} >>\nstream\n",
+        shot.width,
+        shot.height,
+        shot.rgba.len() / 4
+    )
+    .into_bytes();
+    photo.extend(shot.rgba.chunks_exact(4).map(|p| p[0]));
+    photo.extend(b"\nendstream");
+    let scan = pdf("/XObject << /Scan 5 0 R >>", "q 300 0 0 400 0 0 cm /Scan Do Q", &photo);
+    let mut h = harness_bytes(&scan);
+    start(&mut h, "Rebuild document");
+    capture(&mut h, "ColumnsBefore");
+    h.get_by_label("Keep source positions").click();
+    for _ in 0..24 {
+        h.run_steps(2);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    h.get_by_value("Column 1");
+    press(&mut h, pos2(857., 172.));
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+    h.event(egui::Event::Text("New project plan. Check all totals and collect every receipt before Friday.".into()));
+    h.run_steps(6);
+    capture(&mut h, "Typing10");
+    for _ in 0..20 {
+        h.run_steps(2);
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    capture(&mut h, "Columns10");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(8);
+    let edited = h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap();
+    assert!(edited.windows(16).any(|s| s == b"New project plan"));
+    assert!(edited.windows(9).any(|s| s == br#""index":1"#));
+    let mut rendered = PageRenderer::new(edited.clone(), Default::default());
+    let glyphs = rendered.render(RenderRequest { page: 0, kind: dreamlab_pdf_render::RequestKind::Text, ..Default::default() }).text.unwrap();
+    let first: Vec<_> = glyphs.glyphs.iter().filter(|g| g.text == "N" && g.rect[1] < 40.).collect();
+    assert!(first.iter().any(|g| g.rect[0] < 50.) && first.iter().any(|g| g.rect[0] > 150.), "both columns must start on the same line");
+    let mut h = harness_bytes(&edited);
+    start(&mut h, "Resume document");
+    h.get_by_value("Column 1");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(7);
+    assert!(edited == h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap());
+    if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+        let dir = std::path::PathBuf::from(dir);
+        std::fs::write(dir.join("Merged10.pdf"), merged.as_slice()).unwrap();
+        std::fs::write(dir.join("Scan10.pdf"), scan.as_slice()).unwrap();
+        std::fs::write(dir.join("Columns10.pdf"), edited.as_slice()).unwrap();
+    }
+    let mut h = harness_bytes(&again);
+    start(&mut h, "Resume document");
+    for _ in 0..8 {
+        if h.query_by_label("Merge right").is_some() {
+            break;
+        }
+        h.get_by_label("›").click();
+        h.run_steps(5);
+    }
+    for _ in 0..16 {
+        h.get_by_label("Add row").click();
+        h.run_steps(3);
+    }
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(7);
+    let tall = h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap();
+    let mut renderer = PageRenderer::new(tall, Default::default());
+    let mut headers = 0;
+    for page in 0..renderer.page_count() {
+        let text = renderer.render(RenderRequest { page, kind: dreamlab_pdf_render::RequestKind::Text, ..Default::default() });
+        headers += text.text.unwrap().plain_text().matches("Amount").count();
+    }
+    assert!(headers >= 3, "expected repeat header, found {headers}");
+    // An incremental update invalidates the embedded layout. Use the visible
+    // pages instead of replaying a potentially out-of-date editing model.
+    let mut altered = saved.as_ref().clone();
+    altered.extend(b"\n%external change\n");
+    let mut h = harness_bytes(&altered);
+    start(&mut h, "Resume document");
+    h.get_by_label("Create editable PDF").click();
+    h.run_steps(8);
+    let updated = h.state().session.save_bytes(h.state().active_ids().unwrap().1).unwrap();
+    assert!(updated != saved && updated.starts_with(b"%PDF-1.7\n%DreamLabFlow9"));
+
+    // Compare every pixel outside the heading on both native and scanned pages.
+    let poster = pdf(
+        "/Font << /F1 5 0 R >>",
+        "0.82 0.90 1 rg 0 320 300 80 re f
+         0.9 0.95 0.94 rg 186 30 100 265 re f
+         0.07 0.21 0.37 rg 25 200 120 2 re f 25 90 32 60 re f 65 90 32 88 re f
+         0.04 0.52 0.49 rg 105 90 32 72 re f 245 370 m 262 353 l 245 336 l 228 353 l h f
+         0 g BT /F1 18 Tf 25 350 Td (Quarterly report) Tj ET
+         BT /F1 14 Tf 25 274 Td (Production) Tj /F1 10 Tf 0 -22 Td (Output grew this quarter.) Tj
+         0 -14 Td (March beat the forecast.) Tj 0 -167 Td (Jan          Feb          Mar) Tj ET
+         BT /F1 12 Tf 198 274 Td (Highlights) Tj /F1 10 Tf 0 -22 Td (New orders) Tj
+         0 -14 Td (rose by 21%.) Tj 0 -36 Td (Lead times) Tj 0 -14 Td (fell by 2 days.) Tj ET",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    );
+    let render = |bytes| PageRenderer::new(bytes, Default::default()).render(RenderRequest { page: 0, scale: 3., ..Default::default() });
+    let shot = render(std::sync::Arc::new(poster.clone()));
+    let mut photo = format!(
+        "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length {} >>\nstream\n",
+        shot.width,
+        shot.height,
+        shot.rgba.len() / 4 * 3
+    )
+    .into_bytes();
+    photo.extend(shot.rgba.chunks_exact(4).flat_map(|v| [v[0], v[1], v[2]]));
+    photo.extend(b"\nendstream");
+    let scan = pdf("/XObject << /Scan 5 0 R >>", "q 300 0 0 400 0 0 cm /Scan Do Q", &photo);
+    let searchable = pdf(
+        "/XObject << /Scan 5 0 R >> /Font << /OCR << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >>",
+        "q 300 0 0 400 0 0 cm /Scan Do Q BT 3 Tr /OCR 18 Tf 25 350 Td (Quarterly report) Tj /OCR 10 Tf 0 -76 Td (Production) Tj ET",
+        &photo,
+    );
+    let mut textured = photo.clone();
+    let first = textured.windows(7).position(|s| s == b"stream\n").unwrap() + 7;
+    for y in 65..200 {
+        for x in 0..600 {
+            let j = first + (y * 900 + x) * 3;
+            if textured[j] > 180 {
+                textured[j..j + 3].copy_from_slice(&[201 + (x / 25) as u8, 225 + (y % 4) as u8, 250]);
+            }
+            if y == 160 {
+                textured[j..j + 3].copy_from_slice(&[60, 140, 190]);
+            }
+        }
+    }
+    let rot = |angle, cm: &str| fixture("/XObject << /Scan 5 0 R >>", &format!("q {cm} cm /Scan Do Q"), &textured, angle);
+    for (kind, original) in [
+        ("Native", poster),
+        ("Scan", scan),
+        ("OCR", searchable),
+        ("Rot90", rot(90, "0 300 -400 0 400 0")),
+        ("Rot180", rot(180, "-300 0 0 -400 300 400")),
+        ("Rot270", rot(270, "0 -300 400 0 0 300")),
+    ] {
+        let mut h = harness_bytes(&original);
+        h.get_by_label("DreamFlow").click();
+        for _ in 0..500 {
+            h.run_steps(2);
+            if h.query_by_label("Select missed area").is_some() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        h.run_steps(4);
+        h.get_by_label("Keep layout");
+        let [px, py] = h.state().session.get(h.state().views[0].id).unwrap().info.pages[0].view_to_user(65., 45.);
+        click(&mut h, px, py);
+        h.run_steps(4);
+        if kind == "Native" {
+            h.get_by_label("Original PDF text");
+        }
+        if kind == "Scan" && std::env::var_os("DREAMLAB_FLOW_FIXTURES").is_some() {
+            h.get_by_label("Save font");
+        }
+        h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+        h.event(egui::Event::Text("April report".into()));
+        h.run_steps(3);
+        h.key_press(egui::Key::Enter);
+        h.run_steps(8);
+        let id = h.state().views[0].id;
+        let bytes = h.state().session.save_bytes(id).unwrap();
+        if kind == "Native" {
+            assert!(h.state().session.get(id).unwrap().text_lines(0).iter().any(|line| line.text == "April report" && line.base_font == "Helvetica"));
+        } else {
+            let reopened = harness_bytes(&bytes);
+            let doc = reopened.state().session.get(reopened.state().views[0].id).unwrap();
+            assert!(doc.form.is_empty());
+            assert!(!bytes.windows(6).any(|s| s == b"/Prev "));
+            let (_, image) = doc.page_image_file(0, 0).unwrap();
+            let pixels = image::load_from_memory(&image).unwrap().into_rgb8();
+            assert_eq!(pixels.dimensions(), (900, 1200));
+            if kind.starts_with("Rot") {
+                for x in 70..460 {
+                    let p = pixels.get_pixel(x, 112);
+                    assert!(p[0].abs_diff(201 + (x / 25) as u8) < 5 && p[1].abs_diff(225) < 6, "gradient lost at {x}, {p:?}");
+                }
+            }
+            for y in 105..165 {
+                for x in 70..460 {
+                    if kind.starts_with("Rot") && y == 160 {
+                        assert_eq!(pixels.get_pixel(x, y).0, [60, 140, 190]);
+                        continue;
+                    }
+                    assert!(pixels.get_pixel(x, y)[0] > 160, "{kind} old ink at {x},{y} {:?}", pixels.get_pixel(x, y));
+                }
+            }
+            if std::env::var_os("DREAMLAB_FLOW_FIXTURES").is_some() {
+                assert!(doc.info.fonts.iter().any(|f| f.embedded && f.kind == "TrueType"), "missing embedded font");
+            }
+            let mut rd = PageRenderer::new(bytes.clone(), Default::default());
+            let txt =
+                rd.render(RenderRequest { page: 0, kind: dreamlab_pdf_render::RequestKind::Text, ..Default::default() }).text.unwrap().plain_text();
+            assert!(txt.contains("April report") && !txt.contains("Quarterly"), "{txt}");
+            if kind == "OCR" {
+                assert!(txt.contains("Production"));
+            }
+            h.state_mut().session.undo(id).unwrap();
+            assert!(*h.state().session.save_bytes(id).unwrap() == original);
+            h.state_mut().session.redo(id).unwrap();
+            // Each save stamps the current ModDate, even when the contents are identical.
+            let redone = h.state().session.save_bytes(id).unwrap();
+            assert!(render(redone).rgba == render(bytes.clone()).rgba);
+            if kind == "Scan" {
+                let prior = doc.reading_lines(0).into_iter().find(|line| line.text == "April report").unwrap();
+                let mut h = reopened;
+                h.get_by_label("DreamFlow").click();
+                for _ in 0..500 {
+                    h.run_steps(2);
+                    if h.query_by_label("Select missed area").is_some() {
+                        break;
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(20));
+                }
+                h.run_steps(4);
+                click(&mut h, 55., 355.);
+                h.run_steps(4);
+                h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::A);
+                h.event(egui::Event::Text("May report".into()));
+                h.run_steps(3);
+                h.key_press(egui::Key::Enter);
+                h.run_steps(8);
+                let again = h.state().session.save_bytes(h.state().views[0].id).unwrap();
+                let check = harness_bytes(&again);
+                let after = check
+                    .state()
+                    .session
+                    .get(check.state().views[0].id)
+                    .unwrap()
+                    .reading_lines(0)
+                    .into_iter()
+                    .find(|line| line.text == "May report")
+                    .unwrap();
+                assert_eq!((prior.base_font, prior.size), (after.base_font, after.size));
+                let mut rd = PageRenderer::new(again, Default::default());
+                let txt = rd
+                    .render(RenderRequest { page: 0, kind: dreamlab_pdf_render::RequestKind::Text, ..Default::default() })
+                    .text
+                    .unwrap()
+                    .plain_text();
+                assert_eq!(txt.trim(), "May report");
+            }
+        }
+        if let Some(dir) = std::env::var_os("DREAMLAB_FLOW_FIXTURES") {
+            let dir = std::path::PathBuf::from(dir);
+            std::fs::write(dir.join(format!("Complex-{kind}.pdf")), &original).unwrap();
+            std::fs::write(dir.join(format!("Complex-{kind}-edited.pdf")), bytes.as_ref()).unwrap();
+        }
+        let before = render(std::sync::Arc::new(original));
+        let after = render(bytes);
+        assert_eq!(before.rgba.len(), after.rgba.len());
+        let mut changed = 0;
+        for (i, (a, b)) in before.rgba.chunks_exact(4).zip(after.rgba.chunks_exact(4)).enumerate() {
+            if a != b {
+                changed += 1;
+                assert!((40..540).contains(&(i % 900)) && (60..210).contains(&(i / 900)), "{kind} changed outside heading at {i}");
+            }
+        }
+        assert!(changed > 100);
+    }
+}
+
+#[test]
+fn dreamverify_unsigned_survives_review() {
+    let mut h = harness_bytes(
+        b"%PDF-1.7
+1 0 obj << /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [4 0 R] /SigFlags 3 >> >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 /MediaBox [0 0 300 400] >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /Annots [4 0 R] >> endobj
+4 0 obj << /Type /Annot /Subtype /Widget /FT /Sig /T (Applicant) /Rect [20 180 245 225] /P 3 0 R >> endobj
+trailer << /Root 1 0 R >>
+%%EOF",
+    );
+    h.get_by_label("Autopilot").click();
+    h.run_steps(8);
+    h.get_by_label_contains("1 unsigned PDF signature");
+    if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+        h.render().unwrap().save(std::path::PathBuf::from(dir).join("DreamVerify.png")).unwrap();
+    }
+    h.get_by_label("Reviewed").click();
+    h.run_steps(5);
+    h.get_by_label("Find missing signature").click();
+    h.run_steps(4);
+    h.get_by_label_contains("certificate signing");
+    assert!(!h.state().session.get(h.state().views[0].id).unwrap().is_signed());
+}
+
+#[cfg(windows)]
+#[test]
+#[ignore = "Run with a fresh isolated LOCALAPPDATA and DREAMLAB_TEST_PROFILE pointing to it"]
+fn dreamfill_encrypted_profile_across_documents() {
+    let base = std::path::PathBuf::from(std::env::var_os("DREAMLAB_TEST_PROFILE").unwrap());
+    assert_eq!(std::env::var_os("LOCALAPPDATA").unwrap(), base.as_os_str());
+    assert!(base.file_name().unwrap().to_string_lossy().starts_with("dreamfill-test-"));
+    let file = base.join("DreamLab PDF").join("DreamFill-v1.dpapi");
+    assert!(!file.exists());
+    let mut h = harness();
+    h.get_by_label("Autopilot").click();
+    h.run_steps(6);
+    h.get_by_label("Set up profile").click();
+    h.run_steps(5);
+    h.get_by_label("Full name").click();
+    h.run_steps(2);
+    h.event(egui::Event::Text("Ada Example".into()));
+    h.run_steps(3);
+    h.get_by_label("Save profile").click();
+    h.run_steps(4);
+    h.get_by_label("Saved on this device");
+    let data = std::fs::read(&file).unwrap();
+    assert!(!data.windows(11).any(|w| w == b"Ada Example"));
+    drop(h);
+    let stream = "35 215 m 245 215 l S\n";
+    let fixture = String::from_utf8_lossy(FIXTURE)
+        .replace("/Parent 2 0 R", "/Parent 2 0 R /Contents 4 0 R")
+        .replace("trailer", &format!("4 0 obj << /Length {} >> stream\n{stream}endstream\nendobj\ntrailer", stream.len()));
+    let mut paper = harness_bytes(fixture.as_bytes());
+    paper.get_by_label("Autopilot").click();
+    paper.run_steps(8);
+    paper.get_by_label("Choose profile answer").click();
+    paper.run_steps(5);
+    paper.get_by_label("Ada Example").click();
+    paper.run_steps(5);
+    assert!(items(&paper).iter().any(|(_, text)| text.as_deref() == Some("Ada Example")));
+    drop(paper);
+    let mut h = harness_bytes(include_bytes!("data/form.pdf"));
+    h.get_by_label("Autopilot").click();
+    h.run_steps(8);
+    let values = |app: &DreamLabPdfApp| app.session.get(app.views[0].id).unwrap().form.iter().find(|f| f.name == "name").unwrap().value.clone();
+    assert!(values(h.state()).is_empty());
+    if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+        h.render().unwrap().save(std::path::PathBuf::from(dir).join("DreamFill.png")).unwrap();
+    }
+    h.get_by_label("Use profile answer").click();
+    h.run_steps(6);
+    assert_eq!(values(h.state()), ["Ada Example"]);
+    h.get_by_label("Edit profile").click();
+    h.run_steps(4);
+    h.get_by_label("Delete profile").click();
+    h.run_steps(4);
+    h.get_by_label("Confirm deletion").click();
+    h.run_steps(4);
+    assert!(!file.exists());
+    assert_eq!(values(h.state()), ["Ada Example"]);
+    drop(h);
+    std::fs::write(&file, b"invalid test file").unwrap();
+    let mut h = harness();
+    h.get_by_label("Autopilot").click();
+    h.run_steps(6);
+    h.get_by_label_contains("Profile unavailable");
+    assert_eq!(std::fs::read(file).unwrap(), b"invalid test file");
+}
+
+#[test]
+fn autopilot_crosses_pages_and_reuses_only_approved_answers() {
+    let data = b"%PDF-1.7
+1 0 obj << /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [5 0 R 6 0 R] /DA (/Helv 10 Tf 0 g) >> >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 /MediaBox [0 0 300 400] >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /Annots [5 0 R] >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /Annots [6 0 R] >> endobj
+5 0 obj << /Type /Annot /Subtype /Widget /FT /Tx /T (Email) /P 3 0 R /Rect [20 330 240 355] >> endobj
+6 0 obj << /Type /Annot /Subtype /Widget /FT /Tx /T (Email2) /Ff 2 /P 4 0 R /Rect [20 140 240 165] >> endobj
+trailer << /Root 1 0 R >>
+%%EOF";
+    let mut h = harness_bytes(data);
+    h.get_by_label("Autopilot").click();
+    h.run_steps(8);
+    click(&mut h, 65.0, 340.0);
+    h.event(egui::Event::Text("ada@example.test".into()));
+    h.run_steps(2);
+    h.key_press(egui::Key::Enter);
+    h.run_steps(10);
+    assert_eq!(h.state().views[0].current, 1);
+    h.get_by_label("Required by PDF");
+    let values = |app: &DreamLabPdfApp| app.session.get(app.views[0].id).unwrap().form.iter().find(|f| f.name == "Email2").unwrap().value.clone();
+    assert!(values(h.state()).is_empty());
+    h.get_by_label("Use this answer").click();
+    h.run_steps(6);
+    assert_eq!(values(h.state()), ["ada@example.test"]);
+    h.get_by_label("Save as…");
+}
+
+#[test]
+fn autopilot_blank_page_is_not_certified_as_complete() {
+    let mut h = harness();
+    h.get_by_label("Autopilot").click();
+    for _ in 0..80 {
+        h.run_steps(2);
+        if h.query_by_label("Review").is_some() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    h.get_by_label_contains("No fields detected");
+    assert!(items(&h).is_empty());
+}
+
+#[test]
+fn dreamflow_preserves_restrictions_after_reopening_protected_pdf() {
+    use dreamlab_pdf_engine::{Changes, Edit, Protection};
+    // Allow field filling and text edits, but disallow copying. This reaches
+    // the reconstruction guard instead of merely disabling the whole editor.
+    let mut app = harness();
+    let id = app.state().active_ids().unwrap().1;
+    let policy =
+        Protection { permissions_password: Some("test-owner-only".into()), changes: Changes::AnyExceptExtract, copy: false, ..Protection::default() };
+    app.state_mut().session.apply(id, Edit::Protect(policy)).unwrap();
+    let protected = app.state().session.save_bytes(id).unwrap();
+    drop(app);
+    let mut h = harness_bytes(&protected);
+    let id = h.state().active_ids().unwrap().1;
+    let doc = h.state().session.get(id).unwrap();
+    assert!(doc.info.encrypted && !doc.allows_security_change());
+    assert!(doc.allows_modification() && doc.allows_form_filling());
+    h.get_by_label("DreamFlow").click();
+    h.run_steps(8);
+    h.get_by_label("Document reconstruction is unavailable for protected PDFs.");
+    for label in ["Rebuild document", "Resume document", "Create editable PDF"] {
+        assert!(h.query_by_label(label).is_none(), "{label} was offered for a protected document");
+    }
+    let doc = h.state().session.get(id).unwrap();
+    assert!(!doc.dirty && doc.bytes.as_slice() == protected.as_slice());
+    assert_eq!(h.state().views.len(), 1);
+}
+
+#[test]
+fn scan_finds_empty_box_and_line_without_touching_the_pdf() {
+    exercise_scan(false);
+}
+
+#[test]
+fn scan_alongside_a_vector_field() {
+    exercise_scan(true);
+}
+
+fn exercise_scan(mixed: bool) {
+    use std::fmt::Write;
+    // Only a grayscale image XObject, no text, PDF rules or widgets.
+    let mut pixels = String::new();
+    for y in 0..400 {
+        for x in 0..300 {
+            let square = (40..55).contains(&x) && (50..65).contains(&y) && (x == 40 || x == 54 || y == 50 || y == 64);
+            let rule = y == 140 && (60..190).contains(&x);
+            let filled = (40..55).contains(&x) && (90..105).contains(&y);
+            let gray = if square || rule || filled { 40 } else { 225 + (x * 7 + y * 11) % 19 };
+            write!(&mut pixels, "{gray:02x}").unwrap();
+        }
+    }
+    pixels.push('>');
+    let stream = if mixed { "q 300 0 0 400 0 0 cm /Scan Do Q\n120 100 12 12 re S\n" } else { "q 300 0 0 400 0 0 cm /Scan Do Q\n" };
+    let fixture=String::from_utf8_lossy(FIXTURE).replace("/Parent 2 0 R","/Parent 2 0 R /Contents 4 0 R /Resources << /XObject << /Scan 5 0 R >> >>")
+        .replace("trailer",&format!("4 0 obj << /Length {} >> stream\n{stream}endstream\nendobj\n5 0 obj << /Type /XObject /Subtype /Image /Width 300 /Height 400 /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /ASCIIHexDecode /Length {} >> stream\n{pixels}\nendstream\nendobj\ntrailer",stream.len(),pixels.len()));
+    let mut h = harness_bytes(fixture.as_bytes());
+    if !mixed {
+        let started = std::time::Instant::now();
+        h.get_by_label("Autopilot").click();
+        for _ in 0..80 {
+            h.run_steps(2);
+            if h.query_by_label("Reviewed").is_some() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        h.get_by_label("Reviewed");
+        eprintln!("Synthetic 300 × 400 scan, Autopilot to first reviewable field: {:?}", started.elapsed());
+        h.get_by_label("Skip").click();
+        h.run_steps(3);
+        h.get_by_label("Reviewed").click();
+        h.run_steps(3);
+        h.get_by_label("Review skipped").click();
+        h.run_steps(3);
+        h.get_by_label("Close Autopilot").click();
+        h.run_steps(4);
+        assert!(items(&h).is_empty());
+    }
+    h.get_by_label("Fill and Sign").click();
+    for _ in 0..100 {
+        h.run_steps(3);
+        if !h.state().render_pending() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    h.run_steps(3);
+    assert!(items(&h).is_empty());
+    h.get_by_label("Guides").click();
+    h.run_steps(3);
+    click(&mut h, 42.0, 343.0);
+    assert!(items(&h).is_empty());
+    h.get_by_label("Guides off").click();
+    h.run_steps(3);
+    click(&mut h, 45.0, 302.0);
+    assert!(items(&h).is_empty());
+    click(&mut h, 165.0, 267.0);
+    h.event(egui::Event::Text("Ink".into()));
+    h.run_steps(2);
+    h.key_press(egui::Key::Enter);
+    h.run_steps(4);
+    assert!(items(&h).iter().any(|(_, text)| text.as_deref() == Some("Ink")));
+    for _ in 0..100 {
+        h.run_steps(3);
+        if !h.state().render_pending() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    click(&mut h, 42.0, 343.0);
+    assert!(items(&h).iter().any(|(kind, _)| kind == "Stamp"));
+}
+
+#[test]
+fn printed_form_auto_targets_and_fits_signature() {
+    let stream = "40 330 14 14 re S\n60 210 m 155 210 l S\n60 280 m 210 280 l S\n";
+    let fixture = String::from_utf8_lossy(FIXTURE)
+        .replace("/Parent 2 0 R", "/Parent 2 0 R /Contents 4 0 R")
+        .replace("trailer", &format!("4 0 obj << /Length {} >> stream\n{stream}endstream\nendobj\ntrailer", stream.len()));
+    let mut h = harness_bytes(fixture.as_bytes());
+    h.get_by_label("Fill and Sign").click();
+    h.run_steps(5);
+    assert!(items(&h).is_empty());
+    click(&mut h, 42.0, 332.0);
+    let marks = rects(&h);
+    assert_eq!(marks.len(), 1);
+    let [l, b, r, t] = marks[0];
+    assert!(((l + r) * 0.5 - 47.0).abs() < 1.0 && ((b + t) * 0.5 - 337.0).abs() < 1.0);
+    click(&mut h, 170.0, 285.0);
+    h.event(egui::Event::Text("Ada".into()));
+    h.run_steps(2);
+    h.key_press(egui::Key::Enter);
+    h.run_steps(4);
+    assert!(items(&h).iter().any(|(_, text)| text.as_deref() == Some("Ada")));
+    h.state_mut().signature = Some(SavedSig::Typed("Ada Lovelace".into()));
+    h.state_mut().execute("sign.fill.signature");
+    h.run_steps(3);
+    click(&mut h, 146.0, 215.0);
+    let marks = rects(&h);
+    assert_eq!(marks.len(), 3);
+    let [l, b, r, t] = marks[2];
+    assert!(l >= 60.0 && r <= 155.0 && b >= 210.0 && t <= 228.0, "{marks:?}");
+    h.get_by_label("Done").click();
+    h.run_steps(3);
+    assert_eq!(h.state().quick_tool, QuickTool::Select);
+}
+
+#[test]
+fn fill_bar_places_checks_and_cancel_disarms_signing() {
+    let mut h = harness();
+    h.get_by_label("Fill and Sign").click();
+    h.run_steps(5);
+    h.get_all_by_label("Checkmark").next().unwrap().click();
+    h.run_steps(3);
+    assert_eq!(h.state().quick_tool, QuickTool::Fill(FillTool::Check));
+    click(&mut h, 50.0, 350.0);
+    click(&mut h, 80.0, 350.0);
+    assert_eq!(items(&h).len(), 2);
+    h.get_all_by_label("Sign").next().unwrap().click();
+    h.run_steps(3);
+    assert_eq!(h.state().dialog, Some(Dialog::Signature));
+    h.get_by_label("Cancel").click();
+    h.run_steps(3);
+    assert_eq!(h.state().quick_tool, QuickTool::Select);
+    click(&mut h, 100.0, 250.0);
+    assert_eq!(h.state().dialog, None);
+    assert_eq!(items(&h).len(), 2);
 }
 
 #[test]

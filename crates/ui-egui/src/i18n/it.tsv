@@ -2207,3 +2207,301 @@ key	Space	Spazio
 	Enhance camera image	Migliora foto della fotocamera
 	Drag the corners onto the document's edges, then choose Enhance page.	Trascina gli angoli sui bordi del documento, poi scegli Migliora la pagina.
 	Enhance page	Migliora la pagina
+
+# DreamLab Studio and document tools
+	16,000 character limit reached. Shorten the selection before calculating.	Limite di 16.000 caratteri raggiunto. Riduci la selezione prima del calcolo.
+	A sharing copy strips these categories and flattens fields. Visible answers, page images and unrecognized private data can remain. Review before sharing.	La copia da condividere elimina queste categorie e appiattisce i campi. Possono restare risposte visibili, immagini delle pagine e dati privati non rilevati. Controlla prima di condividere.
+	Add all	Aggiungi tutto
+	Add column	Aggiungi colonna
+	Add current page	Aggiungi pagina corrente
+	Add page	Aggiungi pagina
+	Add paragraph	Aggiungi paragrafo
+	Add row	Aggiungi riga
+	Add table	Aggiungi tabella
+	Adjust by	Regola di
+	After Apply, click the page to place it. Drag a corner to resize.	Dopo aver scelto Applica, fai clic sulla pagina per posizionare l’elemento. Trascina un angolo per ridimensionarlo.
+	All pages · editable copy with flowing text and tables	Tutte le pagine · copia modificabile con testo e tabelle adattabili
+	Applied. Save a copy when ready.	Modifica applicata. Salva una copia quando vuoi.
+	Apply edit	Applica modifica
+	Arrange page previews freely, then set the reading order on the canvas.	Disponi liberamente le anteprime delle pagine, poi imposta l’ordine di lettura sull’area di lavoro.
+	Assemble numbered pages	Unisci pagine numerate
+	Auto fill	Compilazione automatica
+	Autopilot	Pilota automatico
+	Back to scan	Torna alla scansione
+	Borders	Bordi
+	Bring in a scan	Importa scansione
+	Calendar days	Giorni di calendario
+	Cancel selection	Annulla selezione
+	Cannot fit safely. Shorten the text or adjust the layout.	Spazio insufficiente. Accorcia il testo o modifica l’impaginazione.
+	Capture snapshot	Crea istantanea
+	Check nine categories of hidden information before sharing.	Controlla nove categorie di informazioni nascoste prima di condividere.
+	Check the document before saving. Reviewed areas can still be blank.	Controlla il documento prima di salvarlo. Alcune aree già controllate potrebbero essere ancora vuote.
+	Check the remaining pages for signature fields.	Cerca campi firma nelle pagine rimanenti.
+	Checkboxes	Caselle di controllo
+	Checking page	Verifica della pagina
+	Checkpoint name	Nome punto di controllo
+	Checkpoints stay in memory for this session.	I punti di controllo restano in memoria per questa sessione.
+	Choose Sign, then click the highlighted line.	Scegli Firma, poi fai clic sulla riga evidenziata.
+	Choose an open PDF above and add a page.	Scegli un PDF aperto qui sopra e aggiungi una pagina.
+	Choose photos saved on this computer, including phone scans transferred over USB. Each photo becomes a page.	Scegli le foto salvate sul computer, incluse le scansioni del telefono trasferite via USB. Ogni foto diventa una pagina.
+	Choose profile answer	Scegli risposta dal profilo
+	Cleaned	Dopo la pulizia
+	Clear search	Cancella ricerca
+	Click a cell or press Tab to move. Review all OCR values before applying the entire grid.	Fai clic su una cella o premi Tab per spostarti. Controlla tutti i valori OCR prima di applicare l’intera griglia.
+	Click a highlighted box or line. Hold Alt to skip snapping.	Fai clic su una casella o una riga evidenziata. Tieni premuto Alt per evitare l’aggancio.
+	Click a highlighted line and type. Enter applies the edit on the original page.	Fai clic su una riga evidenziata e scrivi. Premi Invio per applicare la modifica alla pagina originale.
+	Click a violet text area or a blue cell to edit. Click a teal checkbox to toggle it.	Fai clic su un’area di testo viola o una cella blu per modificarla. Fai clic su una casella turchese per selezionarla o deselezionarla.
+	Click one corner of the text or cell you want to replace.	Fai clic su un angolo del testo o della cella da sostituire.
+	Click text on the page to type	Fai clic sul testo della pagina per scrivere
+	Click the field to choose an option.	Fai clic sul campo per scegliere un’opzione.
+	Click the field to open certificate signing.	Fai clic sul campo per firmare con un certificato.
+	Click the highlight to type. Press Enter to finish.	Fai clic sull’area evidenziata per scrivere. Premi Invio per terminare.
+	Click the highlighted box if it applies.	Fai clic sulla casella evidenziata se pertinente.
+	Click the opposite corner to finish.	Fai clic sull’angolo opposto per terminare.
+	Close Autopilot	Chiudi il pilota automatico
+	Close canvas	Chiudi area di lavoro
+	Close studio	Chiudi studio
+	Collect pages in any order. If a source changes, remove its old pages and add them again.	Raccogli le pagine in qualsiasi ordine. Se una fonte cambia, rimuovi le vecchie pagine e aggiungile di nuovo.
+	Column	Colonna
+	Column weight	Larghezza relativa della colonna
+	Combined copy opened in a new tab.	Copia unita aperta in una nuova scheda.
+	Compare page	Confronta pagina
+	Confirm deletion	Conferma eliminazione
+	Confirm discard	Conferma lo scarto
+	Copy for spreadsheet	Copia per foglio di calcolo
+	Copy result	Copia risultato
+	Could not read this page.	Impossibile leggere questa pagina.
+	Could not read this page. Try scanning it again.	Impossibile leggere questa pagina. Prova a scansionarla di nuovo.
+	Could not save changes. Check your entries and local storage.	Impossibile salvare le modifiche. Controlla i dati inseriti e lo spazio di archiviazione locale.
+	Create combined copy	Crea copia unita
+	Create editable PDF	Crea PDF modificabile
+	Create form fields	Crea campi modulo
+	Create sharing copy	Crea copia da condividere
+	Current	Attuale
+	Current document	Documento corrente
+	Delete block	Elimina blocco
+	Delete column	Elimina colonna
+	Delete layout	Elimina disposizione
+	Delete profile	Elimina profilo
+	Delete row	Elimina riga
+	Delete the encrypted profile? Existing PDFs stay unchanged.	Eliminare il profilo crittografato? I PDF esistenti resteranno invariati.
+	Deskew	Raddrizza
+	Detect the paper edges and straighten the photo in a new, flattened PDF. Keep the source tab for its text and forms.	Rileva i bordi del foglio e raddrizza la foto in un nuovo PDF appiattito. Mantieni la scheda originale per il testo e i moduli.
+	Discard checkpoint	Scarta punto di controllo
+	Discard draft	Scarta bozza
+	Discard this draft?	Scartare questa bozza?
+	Discard version	Scarta versione
+	Document editor  ·  Offline	Editor di documenti  ·  Offline
+	Document reconstruction is unavailable for protected PDFs.	La ricostruzione non è disponibile per i PDF protetti.
+	Drag a page number or use the arrows. Each source page appears once.	Trascina un numero di pagina o usa le frecce. Ogni pagina di origine appare una sola volta.
+	Drag a page to move it or drag blank space to pan. Scroll to zoom. Double-click to focus.	Trascina una pagina per spostarla o uno spazio vuoto per scorrere la vista. Usa la rotellina per lo zoom. Fai doppio clic per isolare la pagina.
+	Drop a PDF anywhere to open it.	Trascina un PDF in qualsiasi punto per aprirlo.
+	Each step uses the page numbers after the previous step. All steps share one undo.	Ogni passaggio usa i numeri di pagina risultanti dal precedente. Un solo comando annulla tutti i passaggi.
+	Edit cell	Modifica cella
+	Edit profile	Modifica profilo
+	Edit scanned text, tables and checkboxes offline	Modifica offline testo, tabelle e caselle di controllo delle scansioni
+	Embedded in the saved PDF	Incorporato nel PDF salvato
+	Embedded on save	Incorporato al salvataggio
+	Encrypted	Crittografato
+	Equal widths	Larghezze uguali
+	Estimated or custom font	Carattere stimato o personalizzato
+	Exit focus	Esci dalla modalità concentrazione
+	Explore nine offline document tools	Esplora nove strumenti offline per i documenti
+	Fields leave original content underneath. Use Redact for sensitive information.	Il contenuto originale resta sotto i campi. Usa l’oscuramento per i dati sensibili.
+	Files you open in DreamLab PDF appear here.	I file aperti in DreamLab PDF appaiono qui.
+	Find installed font	Cerca carattere installato
+	Find missing signature	Trova firma mancante
+	Find required field	Trova campo obbligatorio
+	Fit all	Adatta tutto
+	Focus	Concentrazione
+	From clipboard	Dagli appunti
+	From this PDF	Da questo PDF
+	From your profile	Dal tuo profilo
+	Full width	Larghezza intera
+	Grayscale	Scala di grigi
+	Guide limit reached. Check remaining pages manually.	Limite delle guide raggiunto. Controlla manualmente le pagine rimanenti.
+	Guides	Guide
+	Guides off	Guide disattivate
+	Hide or restore the side panels and floating tools	Nascondi o ripristina i pannelli laterali e gli strumenti mobili
+	Image width	Larghezza immagine
+	Import photos	Importa foto
+	Import signature	Importa firma
+	Included values	Valori inclusi
+	Includes full PDFs · encrypted for your Windows account	PDF completi inclusi · crittografati per il tuo account Windows
+	Insert column	Inserisci colonna
+	Insert row	Inserisci riga
+	Inspect document	Ispeziona documento
+	Items remain. Review the counts above.	Restano alcuni elementi. Controlla i conteggi qui sopra.
+	Join next	Unisci al successivo
+	Keep a version on each save in this tab	Conserva una versione a ogni salvataggio in questa scheda
+	Keep editing	Continua a modificare
+	Keep layout	Mantieni impaginazione
+	Keep manual snapshots in memory only	Conserva le istantanee manuali solo in memoria
+	Keep profile	Mantieni profilo
+	Keep version	Mantieni versione
+	Layout deleted	Disposizione eliminata
+	Layout name	Nome disposizione
+	Layout saved	Disposizione salvata
+	Lift paper shadows and straighten the current page.	Riduci le ombre sul foglio e raddrizza la pagina corrente.
+	Lighten	Schiarisci
+	Link preview · offline	Anteprima collegamento · offline
+	Load layout	Carica disposizione
+	Loading…	Caricamento…
+	Local OCR · check the original	OCR locale · controlla l’originale
+	Locate	Individua
+	Manual corners	Angoli manuali
+	Margins	Margini
+	Match scan	Abbina alla scansione
+	Memory	Memoria
+	Merge down	Unisci in basso
+	Merge right	Unisci a destra
+	More instructions	Altre istruzioni
+	Move the last two pages to the front then rotate them left	Sposta le ultime due pagine all’inizio, poi ruotale a sinistra
+	Name or date · YYYY-MM-DD	Nome o data · AAAA-MM-GG
+	New PDF	Nuovo PDF
+	New line may run into nearby content. Shorten it or use a fitted field.	La nuova riga potrebbe sovrapporsi al contenuto vicino. Accorciala o usa un campo adattato.
+	New order by original page number · ′ marks a copy	Nuovo ordine per numero di pagina originale · ′ indica una copia
+	Next	Avanti
+	No clear paper edges. Try manual corners.	Bordi del foglio poco chiari. Prova a impostare gli angoli manualmente.
+	No connection made. Check the full address before opening it.	Nessuna connessione stabilita. Controlla l’indirizzo completo prima di aprirlo.
+	No fields detected. Use the toolbar to place text or marks manually.	Nessun campo rilevato. Usa la barra degli strumenti per inserire manualmente testo o segni.
+	No matching versions.	Nessuna versione corrispondente.
+	No unsigned fields found so far. Check scanned pages visually.	Finora non sono stati trovati campi senza firma. Controlla visivamente le pagine scansionate.
+	Numbers show PDF order. Moving a page changes only its position until you choose Order by rows.	I numeri indicano l’ordine del PDF. Spostare una pagina ne cambia solo la posizione finché non scegli Ordina per righe.
+	OCR unavailable. Check your Windows language pack or local OCR models.	OCR non disponibile. Controlla il Language Pack di Windows o i modelli OCR locali.
+	Offline	Senza rete
+	Offline  ·  On this device	Offline  ·  Su questo dispositivo
+	Oldest first	Prima le meno recenti
+	Only standalone numbers with a decimal point or whole units. Check the values before using the sum.	Solo numeri isolati, interi o decimali con il punto. Controlla i valori prima di usare la somma.
+	Open a PDF first.	Apri prima un PDF.
+	Open a PDF to start reading.	Apri un PDF per iniziare la lettura.
+	Open a PDF to use these tools.	Apri un PDF per usare questi strumenti.
+	Open an unprotected editable PDF to use these tools.	Apri un PDF modificabile non protetto per usare questi strumenti.
+	Open cleaned page	Apri pagina ripulita
+	Open document	Apri documento
+	Open documents	Documenti aperti
+	Open infinite canvas	Apri area di lavoro infinita
+	Open reviewed copy	Apri copia verificata
+	Open saved copy	Apri copia salvata
+	Open snapshot copy	Apri copia dell’istantanea
+	Order by rows	Ordina per righe
+	Original	Originale
+	Original PDF text	Testo PDF originale
+	Other documents and unsaved copies	Altri documenti e copie non salvate
+	PDF field	Campo PDF
+	Page break	Interruzione di pagina
+	Page commands need an editable, unsigned PDF.	I comandi pagina richiedono un PDF modificabile e non firmato.
+	Page order	Ordine pagine
+	Pages scanned	Pagine analizzate
+	Pause	Pausa
+	Permanently discard this checkpoint?	Eliminare definitivamente questo punto di controllo?
+	Place page	Posiziona pagina
+	Portable PDF font	Carattere PDF portabile
+	Preparing document…	Preparazione documento…
+	Preview cleanup	Anteprima pulizia
+	Preview steps	Anteprima passaggi
+	Previous	Indietro
+	Previous field	Campo precedente
+	Processing locally…	Elaborazione locale…
+	Profile unavailable. Sign in to the original Windows account or restore the encrypted file.	Profilo non disponibile. Accedi all’account Windows originale o ripristina il file crittografato.
+	Protected or unavailable for assembly	Protetto o non disponibile per l’unione
+	Read aloud	Leggi ad alta voce
+	Read this page	Leggi questa pagina
+	Reading page	Lettura pagina
+	Reading text and finding cells on this device…	Lettura del testo e ricerca delle celle su questo dispositivo…
+	Rebuild document	Ricostruisci documento
+	Rechecked copy · remaining items	Copia ricontrollata · elementi rimanenti
+	Redo change	Ripeti modifica
+	Reduced to fit · minimum	Ridotto per adattarlo · minimo
+	Reflow paragraph	Ridisponi paragrafo
+	Remove column	Rimuovi colonna
+	Remove from canvas	Rimuovi dall’area di lavoro
+	Remove row	Rimuovi riga
+	Repeat header	Ripeti intestazione
+	Replace current canvas	Sostituisci area di lavoro corrente
+	Replace layout	Sostituisci disposizione
+	Replace scan pixels · selectable text	Sostituisci pixel della scansione · testo selezionabile
+	Required by PDF	Richiesto dal PDF
+	Rescan page	Scansiona di nuovo la pagina
+	Restore a checkpoint as a copy or compare changed fields.	Ripristina un punto di controllo come copia o confronta i campi modificati.
+	Restore earlier value	Ripristina valore precedente
+	Restructure table	Ristruttura tabella
+	Restructuring needs an intact rectangular grid of up to 96 cells.	Per la ristrutturazione serve una griglia rettangolare integra con un massimo di 96 celle.
+	Resume	Riprendi
+	Resume document	Riprendi documento
+	Retry	Riprova
+	Return to guide	Torna alla guida
+	Return to scan	Torna alla scansione
+	Return to the page to adjust the corners on this document.	Torna alla pagina per regolare gli angoli del documento.
+	Review form fields offline, one at a time	Controlla offline i campi del modulo, uno alla volta
+	Review remaining	Controlla rimanenti
+	Review skipped	Controlla elementi saltati
+	Reviewed	Verificato
+	Rotate page and repeat OCR	Ruota pagina e ripeti OCR
+	Row down	Sposta riga in basso
+	Row up	Sposta riga in alto
+	Run steps	Esegui passaggi
+	Save a copy to keep the original. Use Redact for sensitive information.	Salva una copia per conservare l’originale. Usa l’oscuramento per i dati sensibili.
+	Save font	Salva carattere
+	Save layout	Salva disposizione
+	Save profile	Salva profilo
+	Saved layouts	Disposizioni salvate
+	Saved on this device	Salvato su questo dispositivo
+	Saved signatures	Firme salvate
+	Scanning…	Scansione in corso…
+	Select missed area	Seleziona area non rilevata
+	Select text on the page or paste a date, amounts or table below.	Seleziona il testo sulla pagina o incolla qui sotto una data, degli importi o una tabella.
+	Separate columns with tabs or | and rows with new lines.	Separa le colonne con tabulazioni o | e le righe andando a capo.
+	Set PDF order from left to right, then top to bottom	Ordina le pagine del PDF da sinistra a destra, poi dall’alto in basso
+	Set up profile	Configura profilo
+	Show or hide guides. Teal squares count suggested checks. Violet lines count writing areas.	Mostra o nascondi le guide. I quadrati turchesi indicano il numero di caselle suggerite e le righe viola quello delle aree di scrittura.
+	Sign here	Firma qui
+	Skip	Salta
+	Snapshot	Istantanea
+	Source PDF font	Carattere del PDF originale
+	Source changed	Origine modificata
+	Source changed or closed	Origine modificata o chiusa
+	Source text keeps its PDF font when supported. Checkboxes stay interactive.	Il testo conserva il carattere PDF originale se supportato. Le caselle restano interattive.
+	Speech unavailable. Check your installed Windows voice.	Sintesi vocale non disponibile. Controlla la voce di Windows installata.
+	Split cell	Dividi cella
+	Split columns at tabs or two spaces. Formula-like cells are escaped.	Separa le colonne in corrispondenza di tabulazioni o doppi spazi. Le celle simili a formule sono trattate come testo.
+	Split rows	Dividi righe
+	Split vertical merges before moving or resizing the grid.	Separa le celle unite verticalmente prima di spostare o ridimensionare la griglia.
+	Stop reading	Interrompi lettura
+	Straighten a copy	Raddrizza una copia
+	Straightened copy opened. Review its edges before saving.	Copia raddrizzata aperta. Controlla i bordi prima di salvarla.
+	Suggested area	Area suggerita
+	Table cells	Celle della tabella
+	Table restructuring requires local OCR to preserve existing cell text.	La ristrutturazione della tabella richiede l’OCR locale per conservare il testo delle celle.
+	Text areas	Aree di testo
+	Text size	Dimensione testo
+	Text to table	Converti testo in tabella
+	The new PDF may retain source attachments. Signatures do not carry over as valid signatures.	Il nuovo PDF può conservare gli allegati originali. Le firme trasferite non saranno più valide.
+	The next block starts on a new page.	Il blocco successivo inizia in una nuova pagina.
+	The reader is unavailable for protected documents.	La lettura non è disponibile per i documenti protetti.
+	This PDF restricts copying.	Questo PDF limita la copia.
+	This file carries an editable layout. Export a flattened copy before sharing.	Questo file contiene un’impaginazione modificabile. Esporta una copia appiattita prima di condividerlo.
+	Tidy grid	Disponi a griglia
+	Try $45.25 and $29.00 or 2027-01-18	Prova $45.25 e $29.00 o 2027-01-18
+	Try one of these examples, then adjust the page numbers.	Prova uno di questi esempi, poi modifica i numeri di pagina.
+	Turn left	Ruota a sinistra
+	Turn right	Ruota a destra
+	Type in English. Join actions with “then” or use a separate line for each step.	Scrivi in inglese. Collega le azioni con “then” o usa una riga diversa per ogni passaggio.
+	Undo change	Annulla modifica
+	Undo command	Annulla comando
+	Use a field instead	Usa un campo in alternativa
+	Use an unsigned copy and apply any pending redactions first.	Usa una copia non firmata e applica prima gli oscuramenti in sospeso.
+	Use profile answer	Usa risposta del profilo
+	Use selection	Usa selezione
+	Use tabs or | between columns and a new line for each row.	Usa tabulazioni o | tra le colonne e vai a capo per ogni riga.
+	Use this answer	Usa questa risposta
+	Writing area	Area di scrittura
+	amounts	importi
+	possible signature lines to check	possibili righe di firma da controllare
+	required PDF fields appear empty	campi PDF obbligatori sembrano vuoti
+	reviewed	verificati
+	skipped	saltati
+	unsigned PDF signature fields	campi firma PDF senza firma
+	versions	versioni
+	words	parole
+	↑ Merged	↑ Unita

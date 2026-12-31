@@ -65,10 +65,14 @@ pub use create_ui::Clip;
 pub use link_ui::LinkDraft;
 pub use optimize_ui::{OptimizeDraft, OptimizeTab};
 pub use sign_ui::{DigitalIdEntry, SignDraft, SignStep};
+mod autopilot;
 mod autoscroll;
 mod bidi;
 pub mod bulk_fields;
 mod dialogs;
+#[cfg(windows)]
+mod dreamfill;
+mod dreamflow;
 mod edit_text_ui;
 mod editing;
 mod files;
@@ -78,6 +82,7 @@ pub mod forms_ui;
 mod home;
 mod icon_data;
 pub mod icons;
+mod intelligence;
 pub mod last_session;
 mod pageboxes;
 mod palette;
@@ -86,7 +91,11 @@ mod panels;
 mod pickers;
 pub mod prepare;
 mod print_ui;
+mod protection;
+mod scan_fields;
 mod signature_drag;
+mod studio;
+mod workspace;
 pub use print_ui::{Handling as PrintHandling, PrintDraft, PrinterSource, Which as PrintWhich, system_printers};
 mod redact_ui;
 pub use redact_ui::{HiddenDraft, PagesDraft as RedactPagesDraft, RedactPrefs, SearchDraft as RedactSearchDraft, SearchMode as RedactSearchMode};
@@ -385,6 +394,7 @@ pub struct RecentFile {
 }
 
 pub struct DreamLabPdfApp {
+    studio: studio::Studio,
     pub docking: docking::Workspace,
     pub(crate) pending_panel_reveals: Vec<docking::Panel>,
     pub session: Session,
@@ -592,8 +602,8 @@ pub struct DreamLabPdfApp {
     ctx: Option<egui::Context>,
     styled: bool,
     fonts_ready: bool,
-    /// The installed fonts put the Simplified Chinese faces first (see `theme::font_definitions_for`).
-    fonts_hans: bool,
+    /// Last language used to choose the installed interface fallback faces.
+    fonts_language: &'static str,
     /// The window title last sent to the platform.
     pub window_title: String,
     /// The UI control channel, when enabled (`--control`; off by default).
@@ -614,6 +624,8 @@ pub struct DreamLabPdfApp {
     export_status: Option<export_ui::ExportStatus>,
     /// The saved Fill & Sign signature and initials (drawn or typed).
     pub signature: Option<fill_sign::SavedSig>,
+    #[cfg(windows)]
+    pub(crate) dreamfill: dreamfill::Profile,
     pub initials: Option<fill_sign::SavedSig>,
     /// The Create signature / initials dialog, and its typed preview.
     pub signature_draft: fill_sign::SigDraft,
@@ -714,6 +726,7 @@ impl DreamLabPdfApp {
     pub fn new() -> Self {
         Self {
             session: Session::new(),
+            studio: studio::Studio::default(),
             views: Vec::new(),
             active: None,
             mode: Mode::AllTools,
@@ -832,7 +845,7 @@ impl DreamLabPdfApp {
             ctx: None,
             styled: false,
             fonts_ready: false,
-            fonts_hans: false,
+            fonts_language: "",
             control: None,
             bookmark_rename: None,
             last_opened_url: None,
@@ -843,6 +856,8 @@ impl DreamLabPdfApp {
             export_draft: Default::default(),
             export_status: None,
             signature: None,
+            #[cfg(windows)]
+            dreamfill: Default::default(),
             initials: None,
             signature_draft: Default::default(),
             signature_preview: None,
@@ -1235,6 +1250,9 @@ impl DreamLabPdfApp {
     /// A dialog or prompt is open over the window: the keyboard is its own, and nothing may act
     /// on the document underneath it.
     pub(crate) fn modal_open(&self) -> bool {
+        if self.active.and_then(|i| self.views.get(i)).and_then(|v| v.flow.as_ref()).is_some_and(|f| f.rebuilding()) {
+            return true;
+        }
         self.dialog.is_some() || self.close_request.is_some() || self.password_prompt.is_some() || self.pending_link.is_some() || self.updates.open
     }
 
@@ -1400,12 +1418,23 @@ impl DreamLabPdfApp {
     }
 
     pub(crate) fn reveal_tools(&mut self) {
+        if let Some(v) = self.active.and_then(|i| self.views.get_mut(i)) {
+            v.focus_page = false;
+        }
         self.left_open = true;
         self.pending_panel_reveals.push(docking::Panel::Tools);
     }
 
     /// Select the workspace and its matching tool panel, just like the mode bar.
     pub(crate) fn select_mode(&mut self, mode: Mode) {
+        if let Some(v) = self.active.and_then(|i| self.views.get_mut(i)) {
+            v.flow = None;
+        }
+        if mode != Mode::Sign
+            && let Some(v) = self.active.and_then(|i| self.views.get_mut(i))
+        {
+            crate::autopilot::stop(v);
+        }
         self.mode = mode;
         self.reveal_tools();
         self.left = match mode {
@@ -1419,6 +1448,11 @@ impl DreamLabPdfApp {
     /// Opens a right panel, or closes it with `None`, because the user chose to. Closing Comments
     /// keeps comment tools from reopening it; opening it again lets them (#225).
     pub fn choose_right_panel(&mut self, panel: Option<RightPanel>) {
+        if panel.is_some()
+            && let Some(v) = self.active.and_then(|i| self.views.get_mut(i))
+        {
+            v.focus_page = false;
+        }
         if panel == Some(RightPanel::Comments) {
             self.comments_panel_closed = false;
         } else if panel.is_none() && self.right == Some(RightPanel::Comments) {
@@ -1983,15 +2017,15 @@ impl eframe::App for DreamLabPdfApp {
         if !self.styled {
             egui_extras::install_image_loaders(ctx);
             theme::install_fonts_for(ctx, hans);
-            self.fonts_hans = hans;
+            self.fonts_language = lang.code();
             theme::apply(ctx, self.theme);
             self.styled = true;
         } else {
             self.fonts_ready = true;
-            if hans != self.fonts_hans {
+            if lang.code() != self.fonts_language {
                 // Same family names as before, so named fonts stay valid while the new set loads.
                 theme::install_fonts_for(ctx, hans);
-                self.fonts_hans = hans;
+                self.fonts_language = lang.code();
             }
         }
         self.sync_theme(ctx);
@@ -2147,12 +2181,19 @@ impl eframe::App for DreamLabPdfApp {
         }
         chrome::tab_strip(self, ui);
         chrome::mode_bar(self, ui);
+        studio::panel(self, ui);
+        crate::autopilot::panel(self, ui);
+        crate::dreamflow::panel(self, ui);
         if self.active.is_some() {
+            chrome::navigation(self, ui);
+        }
+        let focused = self.active.and_then(|i| self.views.get(i)).is_some_and(|v| v.focus_page);
+        if self.active.is_some() && self.mode != Mode::Sign && !focused && !self.studio.open {
             chrome::right_rail(self, ui);
         }
         let t = theme::Tokens::get(&ctx);
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(t.pasteboard)).show(ui, |ui| {
-            if self.mode == Mode::Read {
+            if focused || self.mode == Mode::Read || (self.mode == Mode::Sign && self.active.is_some()) {
                 match self.active {
                     None if self.combine_showing() => combine_ui::page(self, ui),
                     None => home::show(self, ui),

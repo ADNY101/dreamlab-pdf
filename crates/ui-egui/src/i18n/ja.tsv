@@ -2200,3 +2200,301 @@ key	Space	スペース
 	Enhance camera image	カメラ画像を補正
 	Drag the corners onto the document's edges, then choose Enhance page.	四隅を文書の端までドラッグしてから、「ページを補正」を選択します。
 	Enhance page	ページを補正
+
+# DreamLab Studio and document tools
+	16,000 character limit reached. Shorten the selection before calculating.	16,000文字の上限に達しました。選択範囲を短くしてから計算してください。
+	A sharing copy strips these categories and flattens fields. Visible answers, page images and unrecognized private data can remain. Review before sharing.	共有用コピーではこれらの項目を削除し、フィールドを統合します。表示中の回答、ページ画像、未検出の個人情報が残る場合があります。共有前にご確認ください。
+	Add all	すべて追加
+	Add column	列を追加
+	Add current page	現在のページを追加
+	Add page	ページを追加
+	Add paragraph	段落を追加
+	Add row	行を追加
+	Add table	表を追加
+	Adjust by	調整量
+	After Apply, click the page to place it. Drag a corner to resize.	「適用」後にページをクリックして配置し、角をドラッグしてサイズを変更します。
+	All pages · editable copy with flowing text and tables	全ページ · テキストと表が流し込まれる編集可能なコピー
+	Applied. Save a copy when ready.	適用しました。準備ができたらコピーを保存してください。
+	Apply edit	編集を適用
+	Arrange page previews freely, then set the reading order on the canvas.	ページのプレビューを自由に配置し、キャンバスで読む順序を設定します。
+	Assemble numbered pages	番号順にページを結合
+	Auto fill	自動入力
+	Autopilot	自動アシスト
+	Back to scan	スキャンに戻る
+	Borders	罫線
+	Bring in a scan	スキャンを取り込む
+	Calendar days	暦日
+	Cancel selection	選択をキャンセル
+	Cannot fit safely. Shorten the text or adjust the layout.	安全に収まりません。テキストを短くするかレイアウトを調整してください。
+	Capture snapshot	スナップショットを作成
+	Check nine categories of hidden information before sharing.	共有前に9種類の非表示情報を確認します。
+	Check the document before saving. Reviewed areas can still be blank.	保存前に文書を確認してください。確認済みの領域でも未記入の場合があります。
+	Check the remaining pages for signature fields.	残りのページで署名欄を確認してください。
+	Checkboxes	チェックボックス
+	Checking page	ページを確認中
+	Checkpoint name	チェックポイント名
+	Checkpoints stay in memory for this session.	チェックポイントはこのセッション中のみメモリに保持されます。
+	Choose Sign, then click the highlighted line.	「署名」を選択して、強調表示された線をクリックします。
+	Choose an open PDF above and add a page.	上で開いているPDFを選択し、ページを追加します。
+	Choose photos saved on this computer, including phone scans transferred over USB. Each photo becomes a page.	USBで転送したスマートフォンのスキャン画像など、このPCの写真を選択します。写真ごとに1ページ作成されます。
+	Choose profile answer	プロフィールから回答を選択
+	Cleaned	補正後
+	Clear search	検索をクリア
+	Click a cell or press Tab to move. Review all OCR values before applying the entire grid.	セルをクリックするかTabキーで移動します。表全体に適用する前にOCRの結果をすべて確認してください。
+	Click a highlighted box or line. Hold Alt to skip snapping.	強調表示された枠または線をクリックします。Altキーを押したままにすると吸着を無効にできます。
+	Click a highlighted line and type. Enter applies the edit on the original page.	強調表示された行をクリックして入力します。Enterキーで元のページに編集を適用します。
+	Click a violet text area or a blue cell to edit. Click a teal checkbox to toggle it.	紫のテキスト領域または青のセルをクリックして編集します。青緑のチェックボックスはクリックで切り替えます。
+	Click one corner of the text or cell you want to replace.	置換するテキストまたはセルの角を1つクリックします。
+	Click text on the page to type	ページ上のテキストをクリックして入力
+	Click the field to choose an option.	フィールドをクリックして選択肢を選びます。
+	Click the field to open certificate signing.	フィールドをクリックして証明書による署名を開きます。
+	Click the highlight to type. Press Enter to finish.	強調表示部分をクリックして入力し、Enterキーで確定します。
+	Click the highlighted box if it applies.	該当する場合は強調表示された枠をクリックします。
+	Click the opposite corner to finish.	対角をクリックして完了します。
+	Close Autopilot	自動アシストを閉じる
+	Close canvas	キャンバスを閉じる
+	Close studio	スタジオを閉じる
+	Collect pages in any order. If a source changes, remove its old pages and add them again.	ページを任意の順に集めます。元の文書が変わった場合は、古いページを削除して追加し直してください。
+	Column	列
+	Column weight	列の比率
+	Combined copy opened in a new tab.	結合したコピーを新しいタブで開きました。
+	Compare page	ページを比較
+	Confirm deletion	削除を確認
+	Confirm discard	破棄を確認
+	Copy for spreadsheet	表計算用にコピー
+	Copy result	結果をコピー
+	Could not read this page.	このページを読み取れませんでした。
+	Could not read this page. Try scanning it again.	このページを読み取れませんでした。もう一度スキャンしてください。
+	Could not save changes. Check your entries and local storage.	変更を保存できませんでした。入力内容とローカルストレージを確認してください。
+	Create combined copy	結合したコピーを作成
+	Create editable PDF	編集可能なPDFを作成
+	Create form fields	フォームフィールドを作成
+	Create sharing copy	共有用コピーを作成
+	Current	現在
+	Current document	現在の文書
+	Delete block	ブロックを削除
+	Delete column	列を削除
+	Delete layout	レイアウトを削除
+	Delete profile	プロフィールを削除
+	Delete row	行を削除
+	Delete the encrypted profile? Existing PDFs stay unchanged.	暗号化されたプロフィールを削除しますか？既存のPDFは変更されません。
+	Deskew	傾き補正
+	Detect the paper edges and straighten the photo in a new, flattened PDF. Keep the source tab for its text and forms.	用紙の端を検出し、写真の傾きを補正した統合済みPDFを作成します。テキストやフォームを使うには元のタブを残してください。
+	Discard checkpoint	チェックポイントを破棄
+	Discard draft	下書きを破棄
+	Discard this draft?	この下書きを破棄しますか？
+	Discard version	バージョンを破棄
+	Document editor  ·  Offline	文書エディター · オフライン
+	Document reconstruction is unavailable for protected PDFs.	保護されたPDFは再構築できません。
+	Drag a page number or use the arrows. Each source page appears once.	ページ番号をドラッグするか矢印を使います。元の各ページは1回ずつ表示されます。
+	Drag a page to move it or drag blank space to pan. Scroll to zoom. Double-click to focus.	ページをドラッグして移動し、空白をドラッグして表示範囲を移動します。スクロールで拡大縮小、ダブルクリックで集中表示します。
+	Drop a PDF anywhere to open it.	PDFをどこにでもドロップして開けます。
+	Each step uses the page numbers after the previous step. All steps share one undo.	各手順は直前の操作後のページ番号を使います。すべての手順を一度に元に戻せます。
+	Edit cell	セルを編集
+	Edit profile	プロフィールを編集
+	Edit scanned text, tables and checkboxes offline	スキャンした文字、表、チェックボックスをオフラインで編集
+	Embedded in the saved PDF	保存したPDFに埋め込み済み
+	Embedded on save	保存時に埋め込み
+	Encrypted	暗号化済み
+	Equal widths	列幅を揃える
+	Estimated or custom font	推定または指定フォント
+	Exit focus	集中表示を終了
+	Explore nine offline document tools	9つのオフライン文書ツールを試す
+	Fields leave original content underneath. Use Redact for sensitive information.	フィールドの下に元の内容が残ります。機密情報には墨消しを使用してください。
+	Files you open in DreamLab PDF appear here.	DreamLab PDFで開いたファイルがここに表示されます。
+	Find installed font	インストール済みフォントを検索
+	Find missing signature	署名漏れを検索
+	Find required field	必須フィールドを検索
+	Fit all	全体を表示
+	Focus	集中表示
+	From clipboard	クリップボードから
+	From this PDF	このPDFから
+	From your profile	プロフィールから
+	Full width	幅いっぱい
+	Grayscale	グレースケール
+	Guide limit reached. Check remaining pages manually.	ガイドの上限に達しました。残りのページは手動で確認してください。
+	Guides	ガイド
+	Guides off	ガイド非表示
+	Hide or restore the side panels and floating tools	サイドパネルとフローティングツールを非表示または再表示
+	Image width	画像の幅
+	Import photos	写真を取り込む
+	Import signature	署名を取り込む
+	Included values	対象の値
+	Includes full PDFs · encrypted for your Windows account	PDF全体を含む · Windowsアカウント用に暗号化
+	Insert column	列を挿入
+	Insert row	行を挿入
+	Inspect document	文書を検査
+	Items remain. Review the counts above.	項目が残っています。上の件数を確認してください。
+	Join next	次と結合
+	Keep a version on each save in this tab	このタブで保存するたびにバージョンを残す
+	Keep editing	編集を続ける
+	Keep layout	レイアウトを維持
+	Keep manual snapshots in memory only	手動スナップショットはメモリにのみ保持
+	Keep profile	プロフィールを残す
+	Keep version	バージョンを残す
+	Layout deleted	レイアウトを削除しました
+	Layout name	レイアウト名
+	Layout saved	レイアウトを保存しました
+	Lift paper shadows and straighten the current page.	紙の影を薄くし、現在のページの傾きを補正します。
+	Lighten	明るくする
+	Link preview · offline	リンクのプレビュー · オフライン
+	Load layout	レイアウトを読み込む
+	Loading…	読み込み中…
+	Local OCR · check the original	ローカルOCR · 原本を確認
+	Locate	場所を表示
+	Manual corners	角を手動指定
+	Margins	余白
+	Match scan	スキャンに合わせる
+	Memory	メモリ
+	Merge down	下と結合
+	Merge right	右と結合
+	More instructions	その他の手順
+	Move the last two pages to the front then rotate them left	最後の2ページを先頭に移動してから左に回転
+	Name or date · YYYY-MM-DD	名前または日付 · YYYY-MM-DD
+	New PDF	新規PDF
+	New line may run into nearby content. Shorten it or use a fitted field.	新しい行が周囲の内容と重なる可能性があります。短くするか、自動調整フィールドを使ってください。
+	New order by original page number · ′ marks a copy	元のページ番号で新しい順序を指定 · ′ はコピー
+	Next	次へ
+	No clear paper edges. Try manual corners.	用紙の端が不鮮明です。角を手動で指定してください。
+	No connection made. Check the full address before opening it.	接続していません。開く前にアドレス全体を確認してください。
+	No fields detected. Use the toolbar to place text or marks manually.	フィールドが見つかりません。ツールバーから文字や記号を手動で配置してください。
+	No matching versions.	一致するバージョンがありません。
+	No unsigned fields found so far. Check scanned pages visually.	今のところ未署名の欄は見つかりません。スキャンページは目視で確認してください。
+	Numbers show PDF order. Moving a page changes only its position until you choose Order by rows.	番号はPDFの順序を示します。「行順に並べる」を選ぶまでは、移動してもページの位置だけが変わります。
+	OCR unavailable. Check your Windows language pack or local OCR models.	OCRを使用できません。Windowsの言語パックまたはローカルOCRモデルを確認してください。
+	Offline	オフライン
+	Offline  ·  On this device	オフライン · このデバイス上
+	Oldest first	古い順
+	Only standalone numbers with a decimal point or whole units. Check the values before using the sum.	独立した小数と整数だけが対象です。合計を使う前に値を確認してください。
+	Open a PDF first.	先にPDFを開いてください。
+	Open a PDF to start reading.	PDFを開くと読み上げを開始できます。
+	Open a PDF to use these tools.	これらのツールを使うにはPDFを開いてください。
+	Open an unprotected editable PDF to use these tools.	これらのツールを使うには保護されていない編集可能なPDFを開いてください。
+	Open cleaned page	補正したページを開く
+	Open document	文書を開く
+	Open documents	開いている文書
+	Open infinite canvas	無限キャンバスを開く
+	Open reviewed copy	確認済みコピーを開く
+	Open saved copy	保存したコピーを開く
+	Open snapshot copy	スナップショットのコピーを開く
+	Order by rows	行順に並べる
+	Original	元の状態
+	Original PDF text	元のPDFテキスト
+	Other documents and unsaved copies	その他の文書と未保存のコピー
+	PDF field	PDFフィールド
+	Page break	改ページ
+	Page commands need an editable, unsigned PDF.	ページコマンドには編集可能で未署名のPDFが必要です。
+	Page order	ページ順
+	Pages scanned	スキャン済みページ
+	Pause	一時停止
+	Permanently discard this checkpoint?	このチェックポイントを完全に削除しますか？
+	Place page	ページを配置
+	Portable PDF font	ポータブルPDFフォント
+	Preparing document…	文書を準備中…
+	Preview cleanup	補正をプレビュー
+	Preview steps	手順をプレビュー
+	Previous	前へ
+	Previous field	前のフィールド
+	Processing locally…	ローカルで処理中…
+	Profile unavailable. Sign in to the original Windows account or restore the encrypted file.	プロフィールを利用できません。元のWindowsアカウントにサインインするか、暗号化ファイルを復元してください。
+	Protected or unavailable for assembly	保護されているか、結合に使用できません
+	Read aloud	読み上げ
+	Read this page	このページを読み取る
+	Reading page	ページを読み取り中
+	Reading text and finding cells on this device…	このデバイスで文字を読み取り、セルを検出中…
+	Rebuild document	文書を再構築
+	Rechecked copy · remaining items	再確認済みコピー · 残りの項目
+	Redo change	変更をやり直す
+	Reduced to fit · minimum	縮小して調整 · 最小値
+	Reflow paragraph	段落を再配置
+	Remove column	列を除去
+	Remove from canvas	キャンバスから除去
+	Remove row	行を除去
+	Repeat header	見出しを繰り返す
+	Replace current canvas	現在のキャンバスを置換
+	Replace layout	レイアウトを置換
+	Replace scan pixels · selectable text	スキャン画像の画素を置換 · 文字を選択可能
+	Required by PDF	PDFで必須
+	Rescan page	ページを再スキャン
+	Restore a checkpoint as a copy or compare changed fields.	チェックポイントをコピーとして復元するか、変更されたフィールドを比較します。
+	Restore earlier value	以前の値に戻す
+	Restructure table	表を再構成
+	Restructuring needs an intact rectangular grid of up to 96 cells.	再構成には欠けのない長方形の表が必要です。最大96セルまで対応します。
+	Resume	再開
+	Resume document	文書の編集を再開
+	Retry	再試行
+	Return to guide	ガイドに戻る
+	Return to scan	スキャン画面に戻る
+	Return to the page to adjust the corners on this document.	ページに戻ってこの文書の角を調整してください。
+	Review form fields offline, one at a time	フォームの各フィールドをオフラインで順に確認
+	Review remaining	残りを確認
+	Review skipped	スキップした項目を確認
+	Reviewed	確認済み
+	Rotate page and repeat OCR	ページを回転してOCRを再実行
+	Row down	行を下へ
+	Row up	行を上へ
+	Run steps	手順を実行
+	Save a copy to keep the original. Use Redact for sensitive information.	原本を残すにはコピーを保存します。機密情報には墨消しを使用してください。
+	Save font	フォントを保存
+	Save layout	レイアウトを保存
+	Save profile	プロフィールを保存
+	Saved layouts	保存したレイアウト
+	Saved on this device	このデバイスに保存済み
+	Saved signatures	保存した署名
+	Scanning…	スキャン中…
+	Select missed area	未検出の領域を選択
+	Select text on the page or paste a date, amounts or table below.	ページ上の文字を選択するか、下に日付、金額、表を貼り付けます。
+	Separate columns with tabs or | and rows with new lines.	列はタブまたは | で、行は改行で区切ります。
+	Set PDF order from left to right, then top to bottom	PDFの順序を左から右、上から下に設定
+	Set up profile	プロフィールを設定
+	Show or hide guides. Teal squares count suggested checks. Violet lines count writing areas.	ガイドを表示または非表示にします。青緑の四角はチェック候補、紫の線は記入欄の数を示します。
+	Sign here	ここに署名
+	Skip	スキップ
+	Snapshot	スナップショット
+	Source PDF font	元のPDFフォント
+	Source changed	元の文書が変更されました
+	Source changed or closed	元の文書が変更または閉じられました
+	Source text keeps its PDF font when supported. Checkboxes stay interactive.	対応している場合は元のPDFフォントを維持します。チェックボックスは引き続き操作できます。
+	Speech unavailable. Check your installed Windows voice.	読み上げを使用できません。Windowsにインストール済みの音声を確認してください。
+	Split cell	セルを分割
+	Split columns at tabs or two spaces. Formula-like cells are escaped.	タブまたは空白2つで列を分割します。数式に見えるセルはエスケープされます。
+	Split rows	行を分割
+	Split vertical merges before moving or resizing the grid.	表を移動またはサイズ変更する前に縦方向の結合を解除してください。
+	Stop reading	読み上げを停止
+	Straighten a copy	コピーの傾きを補正
+	Straightened copy opened. Review its edges before saving.	傾きを補正したコピーを開きました。保存前に端を確認してください。
+	Suggested area	候補領域
+	Table cells	表のセル
+	Table restructuring requires local OCR to preserve existing cell text.	表の再構成で既存のセル内の文字を維持するにはローカルOCRが必要です。
+	Text areas	テキスト領域
+	Text size	文字サイズ
+	Text to table	文字列を表に変換
+	The new PDF may retain source attachments. Signatures do not carry over as valid signatures.	新しいPDFに元の添付ファイルが残る場合があります。署名は有効な署名として引き継がれません。
+	The next block starts on a new page.	次のブロックは新しいページから始まります。
+	The reader is unavailable for protected documents.	保護された文書は読み上げられません。
+	This PDF restricts copying.	このPDFはコピーが制限されています。
+	This file carries an editable layout. Export a flattened copy before sharing.	このファイルには編集可能なレイアウトがあります。共有前に統合済みコピーを書き出してください。
+	Tidy grid	グリッドに整列
+	Try $45.25 and $29.00 or 2027-01-18	$45.25 と $29.00 または 2027-01-18 を試してください
+	Try one of these examples, then adjust the page numbers.	例を1つ試してからページ番号を調整してください。
+	Turn left	左に回転
+	Turn right	右に回転
+	Type in English. Join actions with “then” or use a separate line for each step.	英語で入力します。操作は「then」でつなぐか、手順ごとに改行してください。
+	Undo change	変更を元に戻す
+	Undo command	コマンドを元に戻す
+	Use a field instead	代わりにフィールドを使用
+	Use an unsigned copy and apply any pending redactions first.	未署名のコピーを使用し、保留中の墨消しを先に適用してください。
+	Use profile answer	プロフィールの回答を使用
+	Use selection	選択範囲を使用
+	Use tabs or | between columns and a new line for each row.	列はタブまたは | で区切り、行ごとに改行してください。
+	Use this answer	この回答を使用
+	Writing area	記入欄
+	amounts	件の金額
+	possible signature lines to check	件の署名欄候補を要確認
+	required PDF fields appear empty	件のPDF必須欄が空の可能性があります
+	reviewed	確認済み
+	skipped	スキップ済み
+	unsigned PDF signature fields	件の未署名PDF署名欄
+	versions	バージョン
+	words	語
+	↑ Merged	↑ 結合済み

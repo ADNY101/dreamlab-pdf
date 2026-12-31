@@ -857,7 +857,11 @@ pub fn show(app: &mut DreamLabPdfApp, ctx: &egui::Context) {
                         crate::fill_sign::FillTool::Signature
                     };
                     app.quick_tool = crate::QuickTool::Fill(tool);
-                    app.toast = None;
+                    app.notify_tr("Click on the page to place your signature or initials");
+                } else if cancel
+                    && matches!(app.quick_tool, crate::QuickTool::Fill(crate::fill_sign::FillTool::Signature | crate::fill_sign::FillTool::Initials))
+                {
+                    app.quick_tool = crate::QuickTool::Select;
                 }
                 close = apply || cancel;
                 return;

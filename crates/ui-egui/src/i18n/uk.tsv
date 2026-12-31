@@ -2221,3 +2221,304 @@ key	Space	Пробіл
 	Enhance camera image	Поліпшити знімок з камери
 	Drag the corners onto the document's edges, then choose Enhance page.	Перетягніть кути до країв документа, потім виберіть «Поліпшити сторінку».
 	Enhance page	Поліпшити сторінку
+
+# DreamLab Studio and document tools
+	16,000 character limit reached. Shorten the selection before calculating.	Досягнуто межі в 16 000 символів. Скоротіть виділений текст перед обчисленням.
+	A sharing copy strips these categories and flattens fields. Visible answers, page images and unrecognized private data can remain. Review before sharing.	З копії для надсилання вилучаються ці категорії даних, а поля стають частиною сторінки. Можуть залишитися видимі відповіді, зображення сторінок і нерозпізнані особисті дані. Перевірте копію перед надсиланням.
+	Add all	Додати все
+	Add column	Додати стовпець
+	Add current page	Додати поточну сторінку
+	Add page	Додати сторінку
+	Add paragraph	Додати абзац
+	Add row	Додати рядок
+	Add table	Додати таблицю
+	Adjust by	Змінити на
+	After Apply, click the page to place it. Drag a corner to resize.	Натисніть «Застосувати», потім клацніть на сторінці для розміщення. Потягніть за кут, щоб змінити розмір.
+	All pages · editable copy with flowing text and tables	Усі сторінки · редагована копія з перенесенням тексту й таблицями
+	Applied. Save a copy when ready.	Застосовано. Збережіть копію, коли завершите.
+	Apply edit	Застосувати зміну
+	Arrange page previews freely, then set the reading order on the canvas.	Розташуйте мініатюри сторінок як зручно, потім задайте порядок читання на полотні.
+	Assemble numbered pages	Зібрати сторінки за номерами
+	Auto fill	Автозаповнення
+	Autopilot	Автопілот
+	Back to scan	Назад до скану
+	Borders	Межі
+	Bring in a scan	Імпортувати скан
+	Calendar days	Календарні дні
+	Cancel selection	Скасувати виділення
+	Cannot fit safely. Shorten the text or adjust the layout.	Недостатньо місця. Скоротіть текст або змініть макет.
+	Capture snapshot	Створити знімок
+	Check nine categories of hidden information before sharing.	Перевірте дев’ять категорій прихованих даних перед надсиланням.
+	Check the document before saving. Reviewed areas can still be blank.	Перевірте документ перед збереженням. Перевірені ділянки можуть залишатися порожніми.
+	Check the remaining pages for signature fields.	Перевірте, чи є поля підпису на решті сторінок.
+	Checkboxes	Прапорці
+	Checking page	Перевірка сторінки
+	Checkpoint name	Назва контрольної точки
+	Checkpoints include all PDF contents. Saved versions are encrypted for your Windows account and survive closing the app.	Контрольні точки містять увесь вміст PDF. Збережені версії шифруються для вашого облікового запису Windows і залишаються доступними після закриття програми.
+	Checkpoints stay in memory for this session.	Контрольні точки зберігаються в пам’яті до кінця сеансу.
+	Choose Sign, then click the highlighted line.	Виберіть «Підписати» та клацніть виділений рядок.
+	Choose an open PDF above and add a page.	Виберіть відкритий PDF вище та додайте сторінку.
+	Choose photos saved on this computer, including phone scans transferred over USB. Each photo becomes a page.	Виберіть фото на цьому комп’ютері, зокрема скани з телефона, передані через USB. Кожне фото стане окремою сторінкою.
+	Choose profile answer	Вибрати відповідь із профілю
+	Cleaned	Після очищення
+	Clear search	Очистити пошук
+	Click a cell or press Tab to move. Review all OCR values before applying the entire grid.	Клацніть клітинку або натисніть Tab для переходу. Перевірте всі розпізнані значення перед застосуванням усієї сітки.
+	Click a highlighted box or line. Hold Alt to skip snapping.	Клацніть виділену рамку або рядок. Утримуйте Alt, щоб вимкнути прив’язку.
+	Click a highlighted line and type. Enter applies the edit on the original page.	Клацніть виділений рядок і введіть текст. Enter застосує зміну на початковій сторінці.
+	Click a violet text area or a blue cell to edit. Click a teal checkbox to toggle it.	Для редагування клацніть фіолетову ділянку тексту або синю клітинку. Клацніть бірюзовий прапорець, щоб змінити його стан.
+	Click one corner of the text or cell you want to replace.	Клацніть один із кутів тексту чи клітинки для заміни.
+	Click text on the page to type	Клацніть текст на сторінці для введення
+	Click the field to choose an option.	Клацніть поле для вибору варіанта.
+	Click the field to open certificate signing.	Клацніть поле для підписання сертифікатом.
+	Click the highlight to type. Press Enter to finish.	Клацніть виділення й введіть текст. Для завершення натисніть Enter.
+	Click the highlighted box if it applies.	Клацніть виділений прапорець, якщо цей пункт підходить.
+	Click the opposite corner to finish.	Для завершення клацніть протилежний кут.
+	Close Autopilot	Закрити автопілот
+	Close canvas	Закрити полотно
+	Close studio	Закрити студію
+	Collect pages in any order. If a source changes, remove its old pages and add them again.	Зберіть сторінки в довільному порядку. Якщо джерело змінилося, вилучіть його старі сторінки й додайте їх знову.
+	Column	Стовпець
+	Column weight	Відносна ширина стовпця
+	Combined copy opened in a new tab.	Об’єднану копію відкрито в новій вкладці.
+	Compare page	Порівняти сторінку
+	Confirm deletion	Підтвердити видалення
+	Confirm discard	Підтвердити відкидання
+	Copy for spreadsheet	Копіювати для електронної таблиці
+	Copy result	Копіювати результат
+	Could not read this page.	Не вдалося прочитати сторінку.
+	Could not read this page. Try scanning it again.	Не вдалося прочитати сторінку. Спробуйте відсканувати її ще раз.
+	Could not save changes. Check your entries and local storage.	Не вдалося зберегти зміни. Перевірте введені дані та локальне сховище.
+	Create combined copy	Створити об’єднану копію
+	Create editable PDF	Створити редагований PDF
+	Create form fields	Створити поля форми
+	Create sharing copy	Створити копію для надсилання
+	Creates a separate image-only page. Text, links and form controls lose interactivity. Check faint marks and page edges.	Створює окрему сторінку лише із зображенням. Текст, посилання та елементи форми втрачають інтерактивність. Перевірте бліді позначки та краї сторінки.
+	Current	Поточна версія
+	Current document	Поточний документ
+	Delete block	Видалити блок
+	Delete column	Видалити стовпець
+	Delete layout	Видалити макет
+	Delete profile	Видалити профіль
+	Delete row	Видалити рядок
+	Delete the encrypted profile? Existing PDFs stay unchanged.	Видалити зашифрований профіль? Наявні PDF не зміняться.
+	Deskew	Виправити нахил
+	Detect the paper edges and straighten the photo in a new, flattened PDF. Keep the source tab for its text and forms.	Визначте краї аркуша й вирівняйте фото в новому PDF без інтерактивних елементів. Залиште початкову вкладку для доступу до тексту та форм.
+	Discard checkpoint	Видалити контрольну точку
+	Discard draft	Видалити чернетку
+	Discard this draft?	Видалити цю чернетку?
+	Discard version	Видалити версію
+	Document editor  ·  Offline	Редактор документів  ·  Офлайн
+	Document reconstruction is unavailable for protected PDFs.	Відновлення структури захищених PDF недоступне.
+	Drag a page number or use the arrows. Each source page appears once.	Перетягніть номер сторінки або скористайтеся стрілками. Кожна початкова сторінка з’являється один раз.
+	Drag a page to move it or drag blank space to pan. Scroll to zoom. Double-click to focus.	Перетягніть сторінку для переміщення або порожнє місце для зсуву полотна. Коліщатко змінює масштаб. Подвійне клацання фокусує сторінку.
+	Drop a PDF anywhere to open it.	Перетягніть PDF у будь-яке місце вікна, щоб відкрити його.
+	Each step uses the page numbers after the previous step. All steps share one undo.	На кожному кроці використовуються номери сторінок після попереднього кроку. Усі кроки скасовуються разом.
+	Edit cell	Змінити клітинку
+	Edit profile	Змінити профіль
+	Edit scanned text, tables and checkboxes offline	Редагуйте текст, таблиці й прапорці на сканах офлайн
+	Embedded in the saved PDF	Вбудовано в збережений PDF
+	Embedded on save	Вбудовується під час збереження
+	Encrypted	Зашифровано
+	Equal widths	Однакова ширина
+	Estimated or custom font	Підібраний або власний шрифт
+	Exit focus	Вийти з режиму фокуса
+	Explore nine offline document tools	Спробуйте дев’ять інструментів для роботи з документами офлайн
+	Fields leave original content underneath. Use Redact for sensitive information.	Під полями залишається початковий вміст. Для конфіденційних даних використовуйте незворотне приховування.
+	Files you open in DreamLab PDF appear here.	Тут з’являться файли, які ви відкриєте в DreamLab PDF.
+	Find installed font	Знайти встановлений шрифт
+	Find missing signature	Знайти відсутній підпис
+	Find required field	Знайти обов’язкове поле
+	Fit all	Показати все
+	Focus	Фокус
+	From clipboard	З буфера обміну
+	From this PDF	Із цього PDF
+	From your profile	З вашого профілю
+	Full width	На всю ширину
+	Grayscale	Відтінки сірого
+	Guide limit reached. Check remaining pages manually.	Досягнуто межі підказок. Перевірте решту сторінок вручну.
+	Guides	Підказки
+	Guides off	Підказки вимкнено
+	Hide or restore the side panels and floating tools	Приховати або повернути бічні панелі й рухомі інструменти
+	Image width	Ширина зображення
+	Import photos	Імпортувати фото
+	Import signature	Імпортувати підпис
+	Included values	Ураховані значення
+	Includes full PDFs · encrypted for your Windows account	Повні PDF · зашифровані для вашого облікового запису Windows
+	Insert column	Вставити стовпець
+	Insert row	Вставити рядок
+	Inspect document	Перевірити документ
+	Items remain. Review the counts above.	Залишилися елементи. Перевірте лічильники вище.
+	Join next	Об’єднати з наступним
+	Keep a version on each save in this tab	Зберігати версію під час кожного збереження в цій вкладці
+	Keep editing	Продовжити редагування
+	Keep layout	Зберегти макет сторінки
+	Keep manual snapshots in memory only	Зберігати створені вручну знімки лише в пам’яті
+	Keep profile	Залишити профіль
+	Keep version	Залишити версію
+	Layout deleted	Макет видалено
+	Layout name	Назва макета
+	Layout saved	Макет збережено
+	Lift paper shadows and straighten the current page.	Освітліть тіні на папері й вирівняйте поточну сторінку.
+	Lighten	Освітлити
+	Link preview · offline	Перегляд посилання · офлайн
+	Load layout	Завантажити макет
+	Loading…	Завантаження…
+	Local OCR · check the original	Локальне розпізнавання · звірте з оригіналом
+	Locate	Знайти
+	Manual corners	Указати кути вручну
+	Margins	Поля сторінки
+	Match scan	Підібрати за сканом
+	Memory	Пам’ять
+	Merge down	Об’єднати з нижньою
+	Merge right	Об’єднати з правою
+	More instructions	Інші вказівки
+	Move the last two pages to the front then rotate them left	Перемістіть останні дві сторінки на початок і поверніть їх ліворуч
+	Name or date · YYYY-MM-DD	Назва або дата · РРРР-ММ-ДД
+	New PDF	Новий PDF
+	New line may run into nearby content. Shorten it or use a fitted field.	Новий рядок може перекрити сусідній вміст. Скоротіть його або використайте поле з автоматичним припасуванням.
+	New order by original page number · ′ marks a copy	Новий порядок за початковими номерами сторінок · ′ означає копію
+	Next	Далі
+	No clear paper edges. Try manual corners.	Країв аркуша не видно. Укажіть кути вручну.
+	No connection made. Check the full address before opening it.	З’єднання не встановлювалося. Перед відкриттям перевірте повну адресу.
+	No fields detected. Use the toolbar to place text or marks manually.	Полів не знайдено. Додайте текст або позначки вручну з панелі інструментів.
+	No matching versions.	Відповідних версій немає.
+	No unsigned fields found so far. Check scanned pages visually.	Поки не знайдено непідписаних полів. Перегляньте скани вручну.
+	Numbers show PDF order. Moving a page changes only its position until you choose Order by rows.	Номери показують порядок у PDF. Перетягування змінює лише положення сторінки, доки ви не виберете «За рядами».
+	OCR unavailable. Check your Windows language pack or local OCR models.	Розпізнавання недоступне. Перевірте мовний пакет Windows або локальні моделі OCR.
+	Offline	Офлайн
+	Offline  ·  On this device	Офлайн  ·  На цьому пристрої
+	Oldest first	Спочатку найстаріші
+	Only fill in what you want to reuse. Windows encrypts this profile for your account. Review each suggestion before inserting it.	Заповніть лише дані для повторного використання. Windows шифрує профіль для вашого облікового запису. Перевіряйте кожну пропозицію перед вставленням.
+	Only standalone numbers with a decimal point or whole units. Check the values before using the sum.	Лише окремі цілі числа або числа з десятковою крапкою. Перевірте значення перед використанням суми.
+	Open a PDF first.	Спочатку відкрийте PDF.
+	Open a PDF to start reading.	Відкрийте PDF, щоб почати читання.
+	Open a PDF to use these tools.	Щоб скористатися цими інструментами, відкрийте PDF.
+	Open an unprotected editable PDF to use these tools.	Щоб скористатися цими інструментами, відкрийте незахищений PDF із можливістю редагування.
+	Open cleaned page	Відкрити очищену сторінку
+	Open document	Відкрити документ
+	Open documents	Відкриті документи
+	Open infinite canvas	Відкрити нескінченне полотно
+	Open reviewed copy	Відкрити перевірену копію
+	Open saved copy	Відкрити збережену копію
+	Open snapshot copy	Відкрити копію знімка
+	Order by rows	За рядами
+	Original	Оригінал
+	Original PDF text	Початковий текст PDF
+	Other documents and unsaved copies	Інші документи й незбережені копії
+	PDF field	Поле PDF
+	Page break	Розрив сторінки
+	Page commands need an editable, unsigned PDF.	Для команд зі сторінками потрібен непідписаний PDF із можливістю редагування.
+	Page order	Порядок сторінок
+	Pages scanned	Відскановано сторінок
+	Pause	Пауза
+	Permanently discard this checkpoint?	Видалити цю контрольну точку назавжди?
+	Place page	Розмістити сторінку
+	Portable PDF font	Переносний шрифт PDF
+	Preparing document…	Підготовка документа…
+	Preview cleanup	Перегляд очищення
+	Preview steps	Перегляд кроків
+	Previous	Назад
+	Previous field	Попереднє поле
+	Processing locally…	Локальна обробка…
+	Profile unavailable. Sign in to the original Windows account or restore the encrypted file.	Профіль недоступний. Увійдіть у початковий обліковий запис Windows або відновіть зашифрований файл.
+	Protected or unavailable for assembly	Захищено або недоступно для збирання
+	Read aloud	Читати вголос
+	Read this page	Прочитати цю сторінку
+	Reading page	Читання сторінки
+	Reading text and finding cells on this device…	Читання тексту й пошук клітинок на цьому пристрої…
+	Rebuild document	Відновити структуру документа
+	Rechecked copy · remaining items	Копію перевірено повторно · залишилося елементів
+	Redo change	Повторити зміну
+	Reduced to fit · minimum	Зменшено до потрібного розміру · мінімум
+	Reflow paragraph	Перерозподілити рядки абзацу
+	Remove column	Вилучити стовпець
+	Remove from canvas	Вилучити з полотна
+	Remove row	Вилучити рядок
+	Repeat header	Повторювати заголовок
+	Replace current canvas	Замінити поточне полотно
+	Replace layout	Замінити макет
+	Replace scan pixels · selectable text	Замінити пікселі скану · текст можна виділяти
+	Required by PDF	Обов’язково за умовами PDF
+	Rescan page	Повторно сканувати сторінку
+	Restore a checkpoint as a copy or compare changed fields.	Відкрийте копію з контрольної точки або порівняйте змінені поля.
+	Restore earlier value	Повернути попереднє значення
+	Restructure table	Змінити структуру таблиці
+	Restructuring needs an intact rectangular grid of up to 96 cells.	Для зміни структури потрібна ціла прямокутна сітка щонайбільше з 96 клітинок.
+	Resume	Продовжити
+	Resume document	Продовжити роботу з документом
+	Retry	Спробувати ще раз
+	Return to guide	Повернутися до підказок
+	Return to scan	Повернутися до скану
+	Return to the page to adjust the corners on this document.	Поверніться на сторінку, щоб налаштувати кути документа.
+	Review form fields offline, one at a time	Перевіряйте поля форми по одному офлайн
+	Review remaining	Перевірити решту
+	Review skipped	Перевірити пропущені
+	Reviewed	Перевірено
+	Rotate page and repeat OCR	Повернути сторінку й повторити розпізнавання
+	Row down	Рядок униз
+	Row up	Рядок угору
+	Run steps	Виконати кроки
+	Save a copy to keep the original. Use Redact for sensitive information.	Збережіть копію, щоб залишити оригінал. Для конфіденційних даних використовуйте незворотне приховування.
+	Save font	Зберегти шрифт
+	Save layout	Зберегти макет
+	Save profile	Зберегти профіль
+	Saved layouts	Збережені макети
+	Saved on this device	Збережено на цьому пристрої
+	Saved signatures	Збережені підписи
+	Scanning…	Сканування…
+	Select missed area	Виділити пропущену ділянку
+	Select text on the page or paste a date, amounts or table below.	Виділіть текст на сторінці або вставте нижче дату, суми чи таблицю.
+	Separate columns with tabs or | and rows with new lines.	Розділяйте стовпці табуляцією або знаком |, а рядки — перенесенням рядка.
+	Set PDF order from left to right, then top to bottom	Упорядкувати PDF зліва направо, потім згори вниз
+	Set up profile	Налаштувати профіль
+	Show or hide guides. Teal squares count suggested checks. Violet lines count writing areas.	Показати або приховати підказки. Бірюзові квадрати позначають запропоновані позначки, фіолетові лінії — місця для введення.
+	Sign here	Підпишіть тут
+	Skip	Пропустити
+	Snapshot	Знімок
+	Source PDF font	Шрифт початкового PDF
+	Source changed	Джерело змінено
+	Source changed or closed	Джерело змінено або закрито
+	Source text keeps its PDF font when supported. Checkboxes stay interactive.	Якщо шрифт PDF підтримується, початковий текст збереже його. Прапорці залишаться інтерактивними.
+	Speech unavailable. Check your installed Windows voice.	Озвучення недоступне. Перевірте встановлений голос Windows.
+	Split cell	Розділити клітинку
+	Split columns at tabs or two spaces. Formula-like cells are escaped.	Розділити стовпці за табуляцією або двома пробілами. Клітинки, схожі на формули, екрануються.
+	Split rows	Розділити рядки
+	Split vertical merges before moving or resizing the grid.	Розділіть об’єднані по вертикалі клітинки перед переміщенням сітки або зміною її розміру.
+	Stop reading	Зупинити читання
+	Straighten a copy	Вирівняти копію
+	Straightened copy opened. Review its edges before saving.	Вирівняту копію відкрито. Перевірте краї перед збереженням.
+	Suggested area	Запропонована ділянка
+	Table cells	Клітинки таблиці
+	Table restructuring requires local OCR to preserve existing cell text.	Для збереження тексту клітинок під час зміни структури таблиці потрібне локальне розпізнавання.
+	Text areas	Текстові ділянки
+	Text size	Розмір тексту
+	Text to table	Перетворити текст на таблицю
+	The new PDF may retain source attachments. Signatures do not carry over as valid signatures.	У новому PDF можуть залишитися початкові вкладення. Підписи втратять чинність.
+	The next block starts on a new page.	Наступний блок починається з нової сторінки.
+	The reader is unavailable for protected documents.	Читання вголос недоступне для захищених документів.
+	This PDF restricts copying.	У цьому PDF копіювання обмежено.
+	This file carries an editable layout. Export a flattened copy before sharing.	Файл містить редагований макет. Перед надсиланням експортуйте копію без інтерактивних елементів.
+	Tidy grid	Вирівняти за сіткою
+	Try $45.25 and $29.00 or 2027-01-18	Спробуйте $45.25 і $29.00 або 2027-01-18
+	Try one of these examples, then adjust the page numbers.	Спробуйте один із прикладів і змініть номери сторінок.
+	Turn left	Повернути ліворуч
+	Turn right	Повернути праворуч
+	Type in English. Join actions with “then” or use a separate line for each step.	Пишіть англійською. З’єднуйте дії словом «then» або пишіть кожен крок із нового рядка.
+	Undo change	Скасувати зміну
+	Undo command	Скасувати команду
+	Use a field instead	Натомість використати поле
+	Use an unsigned copy and apply any pending redactions first.	Використайте непідписану копію та спочатку застосуйте всі заплановані приховування даних.
+	Use profile answer	Використати відповідь із профілю
+	Use selection	Використати виділення
+	Use tabs or | between columns and a new line for each row.	Використовуйте табуляцію або | між стовпцями й починайте кожен рядок із нового рядка.
+	Use this answer	Використати цю відповідь
+	Writing area	Місце для введення
+	amounts	сум
+	possible signature lines to check	можливих рядків підпису для перевірки
+	required PDF fields appear empty	обов’язкових полів PDF видаються порожніми
+	reviewed	перевірено
+	skipped	пропущено
+	unsigned PDF signature fields	незаповнених полів підпису PDF
+	versions	версій
+	words	слів
+	↑ Merged	↑ Об’єднано

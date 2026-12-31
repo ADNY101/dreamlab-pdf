@@ -34,6 +34,8 @@ const TILE: u32 = 1024;
 pub(crate) const BASE_SIDE: f32 = 2048.0;
 /// Print-preview rasters (distinct from thumbnails and from organize-grid renders).
 const PRINT_TAG: u64 = 1 << 60;
+const SCAN_TAG: u64 = 1 << 59;
+const FLOW_TAG: u64 = 1 << 58;
 /// Thumbnail slot before density scaling. The pages panel draws at most 150 logical points and
 /// the organize grid about 146; when the byte budget allows, density reaches the screen so those
 /// images are sampled down instead of stretched.
@@ -258,6 +260,42 @@ pub struct RasterMemory {
     pub pending_requests: usize,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+struct LayoutKey {
+    layout: PageLayout,
+    cover: bool,
+    rotation: u16,
+    zoom: f32,
+    width: f32,
+}
+
+fn page_maxima(info: &DocInfo) -> (f32, f32) {
+    info.pages.iter().fold((1.0_f32, 1.0_f32), |(w, h), p| (w.max(p.width), h.max(p.height)))
+}
+
+// Within a two-page spread, the shorter sheet can end first on either side.
+// Search whole rows so that both boundaries remain monotone for mixed-size PDFs.
+fn nearby_pages(rects: &[Rect], layout: PageLayout, cover: bool, top: f32, bottom: f32) -> Range<usize> {
+    if layout != PageLayout::TwoUp {
+        return rects.partition_point(|r| r.bottom() < top)..rects.partition_point(|r| r.top() <= bottom);
+    }
+    let offset = usize::from(cover);
+    let pair = |i: usize| rects.get(((i + offset) ^ 1).wrapping_sub(offset)).unwrap_or(&rects[i]);
+    let boundary = |before: fn(&Rect, &Rect, f32) -> bool, y: f32| {
+        let (mut lo, mut hi) = (0, rects.len());
+        while lo < hi {
+            let mid = lo + (hi - lo) / 2;
+            if before(&rects[mid], pair(mid), y) {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        lo
+    };
+    boundary(|a, b, y| a.bottom().max(b.bottom()) < y, top)..boundary(|a, b, y| a.top().min(b.top()) <= y, bottom)
+}
+
 pub struct DocView {
     pub id: DocId,
     pub zoom: f32,
@@ -323,6 +361,8 @@ pub struct DocView {
     page_count: usize,
     /// Page heights in points (view space), for mapping text positions to scroll offsets.
     page_heights: Vec<f32>,
+    maxima: (f32, f32),
+    geometry: Option<(LayoutKey, Arc<Vec<Rect>>)>,
     /// Screen rects of the pages drawn last frame (hit-testing, tests, automation).
     screen_rects: Vec<(usize, Rect)>,
     screen_xforms: Vec<(usize, PageXform)>,
@@ -391,6 +431,12 @@ pub struct DocView {
     pub fill_text: Option<crate::fill_sign::TypeBox>,
     /// A queued Fill & Sign signature: select it after its edit succeeds, then leave placement.
     pub(crate) fill_signature_page: Option<usize>,
+    pub(crate) fill_targets: Option<(usize, Vec<dreamlab_pdf_engine::detect::Candidate>)>,
+    pub(crate) scan: crate::scan_fields::Scan,
+    pub(crate) hide_guides: bool,
+    pub(crate) focus_page: bool,
+    pub(crate) guide: Option<crate::autopilot::Guide>,
+    pub(crate) flow: Option<crate::dreamflow::Flow>,
     pub(crate) signature_drag: crate::signature_drag::SignatureDrag,
     /// A non-edit action requested by the organize toolbar, handled by the app.
     pub pending_action: Option<ViewAction>,
@@ -547,6 +593,8 @@ impl DocView {
             viewport_h: 600.0,
             page_count: info.pages.len(),
             page_heights: info.pages.iter().map(|p| p.height).collect(),
+            maxima: page_maxima(info),
+            geometry: None,
             screen_rects: Vec::new(),
             screen_xforms: Vec::new(),
             viewport_screen: Rect::NOTHING,
@@ -589,6 +637,12 @@ impl DocView {
             marquee_done: None,
             fill_text: None,
             fill_signature_page: None,
+            fill_targets: None,
+            scan: Default::default(),
+            hide_guides: false,
+            focus_page: false,
+            guide: None,
+            flow: None,
             signature_drag: Default::default(),
         }
     }
@@ -599,6 +653,8 @@ impl DocView {
         self.invalidate_content();
         self.page_count = info.pages.len();
         self.page_heights = info.pages.iter().map(|p| p.height).collect();
+        self.maxima = page_maxima(info);
+        self.geometry = None;
         let last = self.page_count.saturating_sub(1);
         self.current = self.current.min(last);
         self.page_input = (self.current + 1).to_string();
@@ -670,6 +726,8 @@ impl DocView {
     /// was toggled). Out-of-date rasters stay on screen until their replacements arrive, so the
     /// view never flashes blank.
     pub fn invalidate_content(&mut self) {
+        self.fill_targets = None;
+        self.scan = Default::default();
         for p in self.pages.values_mut() {
             p.tag = STALE_TAG;
         }
@@ -1203,6 +1261,10 @@ impl DocView {
         let (mut page_bytes, mut tile_bytes) = (0usize, 0usize);
         for req in requests.iter().filter(|r| r.kind == RequestKind::Pixels) {
             let Some(p) = info.pages.get(req.page) else { continue };
+            if req.tag == SCAN_TAG || req.tag == FLOW_TAG {
+                queue.push(*req);
+                continue;
+            }
             // Organize-grid renders: only the cells in view that need one (organize_grid).
             if req.tag & GRID_TAG != 0 {
                 grid.push(*req);
@@ -1318,6 +1380,18 @@ impl DocView {
             return 0;
         }
         ctx.request_repaint();
+        if r.request.tag == FLOW_TAG {
+            if let Some(flow) = &mut self.flow {
+                flow.receive(ctx, r);
+            }
+            return 0;
+        }
+        if r.request.tag == SCAN_TAG {
+            if self.scan.page == Some(r.request.page) && !self.scan.ready {
+                self.scan.read(&r.rgba, r.width as usize, r.height as usize, r.request.scale);
+            }
+            return 0;
+        }
         if r.request.kind == RequestKind::Text {
             match r.text {
                 Some(t) => {
@@ -1399,14 +1473,15 @@ impl DocView {
         }
     }
 
+    fn largest_display(&self) -> (f32, f32) {
+        if self.rotation % 180 == 90 { (self.maxima.1, self.maxima.0) } else { self.maxima }
+    }
     fn fit_zoom(&mut self, info: &DocInfo) {
-        let largest = |side: fn((f32, f32)) -> f32| info.pages.iter().map(|p| side(self.display_size(p))).fold(1.0, f32::max);
-        let max_w = largest(|s| s.0);
         // Single-page view fits the page it shows. The scrolling views fit their largest page,
         // so the zoom holds still while pages of other sizes scroll past.
         let (w, h) = match self.layout {
-            PageLayout::Single => info.pages.get(self.current).map_or_else(|| (max_w, largest(|s| s.1)), |p| self.display_size(p)),
-            PageLayout::Continuous | PageLayout::TwoUp => (max_w, largest(|s| s.1)),
+            PageLayout::Single => info.pages.get(self.current).map_or_else(|| self.largest_display(), |p| self.display_size(p)),
+            PageLayout::Continuous | PageLayout::TwoUp => self.largest_display(),
         };
         let avail_w = (self.viewport_w - 2.0 * SIDE).max(100.0);
         let per_row = if self.layout == PageLayout::TwoUp { 2.0 } else { 1.0 };
@@ -1427,13 +1502,25 @@ impl DocView {
     /// wider page elsewhere in the document can't push the shown one off-centre.
     fn content_width(&self, info: &DocInfo, avail_w: f32) -> f32 {
         let single = (self.layout == PageLayout::Single).then(|| self.current.min(info.pages.len().saturating_sub(1)));
-        let shown = info.pages.iter().enumerate().filter(|&(i, _)| single.is_none_or(|c| c == i));
-        let max_w = shown.map(|(_, p)| self.display_size(p).0).fold(0.0, f32::max);
+        let max_w = single.and_then(|i| info.pages.get(i)).map_or_else(|| self.largest_display().0, |p| self.display_size(p).0);
         let per_row = if self.layout == PageLayout::TwoUp { 2.0 } else { 1.0 };
         (max_w * self.zoom * PT * per_row + 2.0 * SIDE).max(avail_w)
     }
 
     /// Page rects in content coordinates (origin at the scroll content's top-left).
+    fn cached_layout(&mut self, info: &DocInfo, content_w: f32) -> Arc<Vec<Rect>> {
+        let key = LayoutKey { layout: self.layout, cover: self.cover, rotation: self.rotation, zoom: self.zoom, width: content_w };
+        if let Some((prior, rects)) = &self.geometry
+            && *prior == key
+            && rects.len() == info.pages.len()
+        {
+            return rects.clone();
+        }
+        let rects = Arc::new(self.layout(info, content_w));
+        self.geometry = Some((key, rects.clone()));
+        rects
+    }
+
     fn layout(&self, info: &DocInfo, content_w: f32) -> Vec<Rect> {
         let s = self.zoom * PT;
         let mut rects = Vec::with_capacity(info.pages.len());
@@ -1801,6 +1888,22 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
     }
 
     let avail = ui.available_rect_before_wrap();
+    let guiding = app.mode == crate::Mode::Sign && view.guide.is_some();
+    if guiding
+        && let Some((page, rect)) = view.guide.as_mut().and_then(|g| g.take_jump())
+        && let Some(p) = info.pages.get(page)
+    {
+        let xf = PageXform { rect: Rect::from_min_size(Pos2::ZERO, vec2(1.0, 1.0)), rot: view.rotation, pw: p.width, ph: p.height };
+        let area = xf.user_rect(info, page, rect.map(|v| v as f32));
+        if area.is_finite() {
+            view.go_to_page(page);
+            let width = if matches!(view.rotation, 90 | 270) { p.height } else { p.width };
+            view.fit = Fit::None;
+            view.zoom = (avail.width() * 0.76 / (area.width() * width * PT).max(1.0)).clamp(0.65, 1.45);
+            view.zoom_anchor = None;
+            view.goto_point = Some((page, Some(area.center().x), Some(area.center().y), avail.size() * 0.5));
+        }
+    }
     view.viewport_w = avail.width();
     view.viewport_h = avail.height();
     view.fit_zoom(info);
@@ -1823,7 +1926,7 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
     };
 
     let content_w = view.content_width(info, avail.width());
-    let rects = view.layout(info, content_w);
+    let rects = view.cached_layout(info, content_w);
     let middle_gesture = view.auto_scroll.blocks_input();
     // Single page: when the whole page fits, the wheel would do nothing, so it turns pages
     // instead; zoomed in far enough to pan, it pans. Touch drags are untouched: with nothing
@@ -1892,16 +1995,13 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
     } else {
         precise_scroll = Vec2::ZERO;
     }
-    let visible_pages: Vec<usize> = match view.layout {
-        PageLayout::Single => vec![view.current.min(rects.len() - 1)],
-        _ => (0..rects.len()).collect(),
-    };
+    let single = (view.layout == PageLayout::Single).then(|| view.current.min(rects.len() - 1));
     let (y_shift, content_h) = match view.layout {
         PageLayout::Single => {
-            let r = rects[visible_pages[0]];
+            let r = rects[view.current.min(rects.len() - 1)];
             (r.top() - MARGIN, r.height() + 2.0 * MARGIN)
         }
-        _ => (0.0, rects.last().map(|r| r.bottom() + MARGIN).unwrap_or(0.0)),
+        _ => (0.0, rects.iter().rev().take(2).map(|r| r.bottom() + MARGIN).fold(0., f32::max)),
     };
 
     let mut scroll = egui::ScrollArea::both().auto_shrink([false, false]).scroll_source(egui::scroll_area::ScrollSource {
@@ -1958,6 +2058,43 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
     };
     let prefs = &app.comment_prefs;
     let allowed = doc.allows_annotation();
+    let flowing = app.mode == crate::Mode::Sign && view.flow.is_some();
+    let assist = app.mode == crate::Mode::Sign && !flowing && allowed && !preparing && (!view.hide_guides || guiding);
+    let wanted_page = view.guide.as_ref().and_then(|g| g.waiting().or_else(|| g.target().map(|(p, _)| p))).unwrap_or(view.current);
+    if assist && view.fill_targets.as_ref().map(|(page, _)| *page) != Some(wanted_page) {
+        let targets: Vec<_> = app.session.detect_fields(view.id, &[wanted_page]).into_iter().take(512).map(|(_, c)| c).collect();
+        view.scan = Default::default();
+        let unstructured = targets.is_empty() && !doc.form.iter().any(|f| f.widgets.iter().any(|w| w.page == Some(wanted_page)));
+        if unstructured
+            || doc.page_images(wanted_page).iter().any(|image| {
+                let [l, b, r, t] = image.rect;
+                !image.is_form && (r - l).abs() >= 100.0 && (t - b).abs() >= 80.0
+            })
+        {
+            view.scan.page = Some(wanted_page);
+        }
+        view.fill_targets = Some((wanted_page, targets));
+        ui.ctx().request_repaint();
+    }
+    if assist
+        && view.scan.ready
+        && !view.scan.hits.is_empty()
+        && let Some((page, targets)) = &mut view.fill_targets
+        && view.scan.page == Some(*page)
+        && let Some(p) = info.pages.get(*page)
+    {
+        let mut occupied: Vec<_> = targets.iter().map(|c| c.rect).collect();
+        occupied.extend(doc.form.iter().flat_map(|field| field.widgets.iter()).filter(|w| w.page == Some(*page)).take(4096).map(|w| w.rect));
+        for candidate in view.scan.candidates(p) {
+            let [l, b, r, t] = candidate.rect;
+            if !occupied.iter().any(|&[x, y, u, v]| l < u + 1.0 && r > x - 1.0 && b < v + 1.0 && t > y - 1.0) {
+                occupied.push(candidate.rect);
+                targets.push(candidate);
+            }
+        }
+        targets.sort_by(|a, b| b.rect[3].total_cmp(&a.rect[3]).then(a.rect[0].total_cmp(&b.rect[0])));
+        ui.ctx().request_repaint();
+    }
     let comments_hidden = doc.comments_hidden();
     let form = doc.form.clone();
     let can_fill = doc.allows_form_filling();
@@ -2040,7 +2177,7 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
             }
         }
         let origin = resp_rect.min - vec2(0.0, y_shift);
-        let painter = ui.painter();
+        let painter = &ui.painter().clone();
         let visible = viewport.translate(resp_rect.min.to_vec2());
         let mut wanted = Vec::new();
         let mut visible_now = Vec::new();
@@ -2054,7 +2191,9 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
         let mut current_overlap = -1.0f32;
         let mut current_height = f32::INFINITY;
         let pointer = ui.input(|i| i.pointer.hover_pos());
-        for &i in &visible_pages {
+        let visible_pages =
+            single.map_or_else(|| nearby_pages(&rects, view.layout, view.cover, viewport.top() - 402., viewport.bottom() + 402.), |i| i..i + 1);
+        for i in visible_pages {
             let r = snap_to_pixels(rects[i].translate(origin.to_vec2()), ppp);
             if !r.intersects(visible.expand(400.0)) {
                 continue;
@@ -2078,7 +2217,7 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
             }
             let xf = PageXform { rect: r, rot: view.rotation, pw: info.pages[i].width.max(1.0), ph: info.pages[i].height.max(1.0) };
             // Soft shadow + paper.
-            painter.add(egui::epaint::Shadow { offset: [0, 3], blur: 14, spread: 0, color: t.page_shadow }.as_shape(r, CornerRadius::ZERO));
+            painter.add(egui::epaint::Shadow { offset: [0, 5], blur: 22, spread: 0, color: t.page_shadow }.as_shape(r, CornerRadius::ZERO));
             painter.rect_filled(r, CornerRadius::ZERO, Color32::WHITE);
             if let Some(err) = view.errors.get(&i) {
                 painter.rect_filled(r, CornerRadius::ZERO, Color32::from_rgb(0xFB, 0xF4, 0xF4));
@@ -2179,6 +2318,73 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
             }
             painter.rect_stroke(r, CornerRadius::ZERO, Stroke::new(0.5, t.border.gamma_multiply(0.8)), egui::StrokeKind::Outside);
 
+            let mut snap = None;
+            let mut tool = tool;
+            // Match a real widget before offering an annotation over a printed blank.
+            let native = if app.mode == crate::Mode::Sign && !preparing && resp.contains_pointer() {
+                ui.input(|input| input.pointer.hover_pos()).and_then(|pointer| {
+                    form.iter().find(|field| {
+                        field
+                            .widgets
+                            .iter()
+                            .any(|w| w.page == Some(i) && !w.hidden && xf.user_rect(info, i, w.rect.map(|v| v as f32)).contains(pointer))
+                    })
+                })
+            } else {
+                None
+            };
+            if let Some(field) = native {
+                use crate::fill_sign::FillTool;
+                use dreamlab_pdf_engine::FormFieldKind;
+                if matches!(
+                    (tool, field.kind),
+                    (QuickTool::Fill(FillTool::Check), FormFieldKind::CheckBox | FormFieldKind::Radio)
+                        | (QuickTool::Fill(FillTool::Text), FormFieldKind::Text)
+                ) {
+                    tool = QuickTool::Select;
+                }
+            }
+            if assist
+                && !ui.input(|input| input.modifiers.alt)
+                && let Some((page, targets)) = &view.fill_targets
+                && *page == i
+            {
+                use crate::fill_sign::FillTool;
+                for candidate in targets {
+                    let check = candidate.kind == dreamlab_pdf_engine::detect::Kind::CheckBox;
+                    let relevant = match tool {
+                        QuickTool::Select => true,
+                        QuickTool::Fill(FillTool::Check | FillTool::Cross | FillTool::Dot) => check,
+                        QuickTool::Fill(FillTool::Signature | FillTool::Initials | FillTool::Text | FillTool::Date) => !check,
+                        _ => false,
+                    };
+                    if !relevant {
+                        continue;
+                    }
+                    let area = xf.user_rect(info, i, candidate.rect.map(|v| v as f32));
+                    if !area.is_finite() || !area.intersects(r) {
+                        continue;
+                    }
+                    let over = snap.is_none()
+                        && native.is_none()
+                        && resp.contains_pointer()
+                        && ui.input(|input| input.pointer.hover_pos().is_some_and(|p| area.expand(3.0).contains(p)));
+                    let hue = if check { Color32::from_rgb(0, 155, 139) } else { Color32::from_rgb(100, 83, 217) };
+                    painter.rect_filled(area, CornerRadius::same(3), hue.gamma_multiply(if over { 0.23 } else { 0.10 }));
+                    if check {
+                        painter.rect_stroke(area, CornerRadius::same(3), Stroke::new(1.3, hue.gamma_multiply(0.8)), egui::StrokeKind::Outside);
+                    } else {
+                        painter.line_segment([area.left_bottom(), area.right_bottom()], Stroke::new(if over { 2.5 } else { 1.4 }, hue));
+                    }
+                    if over {
+                        painter.rect_stroke(area, CornerRadius::same(3), Stroke::new(1.0, hue), egui::StrokeKind::Inside);
+                        snap = Some(candidate.rect);
+                        if tool == QuickTool::Select {
+                            tool = QuickTool::Fill(if check { FillTool::Check } else { FillTool::Text });
+                        }
+                    }
+                }
+            }
             // Comments: tools, selection, moving and resizing come before text selection.
             let pcx = comments::PageCx { page: i, xf: &xf, info, tool, prefs, allowed, hidden: comments_hidden };
             if let QuickTool::Measure(measure_tool) = tool {
@@ -2249,6 +2455,7 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
                     &mut app.signature_preview,
                     &author,
                     &date_text,
+                    snap,
                 ) {
                     Some(crate::fill_sign::FillAction::Edit(e)) => view.pending_edit = Some(*e),
                     Some(crate::fill_sign::FillAction::Signature(e)) => {
@@ -2274,7 +2481,10 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
                 view.current = i;
                 open_boxes = true;
             }
-            let on_field = if preparing {
+            let flow_hit = flowing && tool == QuickTool::Select && view.flow.as_mut().is_some_and(|f| f.paint(ui, &resp, &xf, info, i));
+            let on_field = if flow_hit {
+                true
+            } else if preparing {
                 let field_tool = match tool {
                     QuickTool::Field(f) => Some(f),
                     _ => None,
@@ -2475,7 +2685,7 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
 
             // Form-field highlight (Acrobat's "Highlight existing fields"); required fields get a
             // red border. Radio buttons are round, and so is theirs (as in Acrobat).
-            if view.highlight_fields {
+            if view.highlight_fields || (app.mode == crate::Mode::Sign && !view.hide_guides) {
                 for f in form.iter() {
                     let required = f.has(dreamlab_pdf_engine::field_flags::REQUIRED);
                     let round = f.kind == dreamlab_pdf_engine::FormFieldKind::Radio;
@@ -2494,6 +2704,18 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
                             painter.rect_stroke(sr, CornerRadius::same(1), Stroke::new(width, color), egui::StrokeKind::Inside);
                         }
                     }
+                }
+            }
+            if guiding
+                && let Some((page, rect)) = view.guide.as_ref().and_then(|g| g.target())
+                && page == i
+            {
+                let focus = xf.user_rect(info, i, rect.map(|v| v as f32)).expand(4.0);
+                if focus.is_finite() {
+                    let color = Color32::from_rgb(91, 61, 213);
+                    painter.rect_stroke(focus, CornerRadius::same(5), Stroke::new(4.0, Color32::WHITE), egui::StrokeKind::Outside);
+                    painter.rect_stroke(focus, CornerRadius::same(5), Stroke::new(2.5, color), egui::StrokeKind::Outside);
+                    painter.circle_filled(focus.left_center() - vec2(10.0, 0.0), 4.5, color);
                 }
             }
             // Fill & Sign keeps its placement cursor clear of link/comment hover feedback.
@@ -2626,7 +2848,7 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
         });
         (wanted, visible_now)
     });
-    view.single_edges = visible_pages.first().copied().filter(|_| view.layout == PageLayout::Single).map(|page| {
+    view.single_edges = single.map(|page| {
         // At the top once the page's top edge shows where going to a page puts it (a gap
         // below the window's top). Within a point, as for wheel paging, so layout rounding
         // can't hide an edge.
@@ -2659,10 +2881,30 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
     let mut text_pages: Vec<usize> = if hand { Vec::new() } else { visible_now.iter().copied().filter(need_text).collect() };
     if view.find.as_ref().is_some_and(|f| !f.case_query.trim().is_empty()) {
         let n = info.pages.len();
-        let rest: Vec<usize> = (0..n).map(|k| (cur + k) % n).filter(need_text).filter(|p| !text_pages.contains(p)).collect();
-        text_pages.extend(rest);
+        // The render pool receives fresh demand on every result. Bound pending
+        // search work even for books with tens of thousands of pages.
+        if view.texts.len() + view.text_failed.len() < n {
+            let rest: Vec<usize> = (0..n).map(|k| (cur + k) % n).filter(need_text).filter(|p| !text_pages.contains(p)).take(32).collect();
+            text_pages.extend(rest);
+        }
     }
     queue.extend(text_pages.into_iter().map(|page| RenderRequest { page, kind: RequestKind::Text, tile: None, scale: 1.0, tag: TEXT_TAG }));
+    if assist
+        && !view.scan.ready
+        && let Some(page) = view.scan.page
+        && let Some(p) = info.pages.get(page)
+    {
+        let scale = (1728.0 / p.width.max(p.height).max(1.0)).min(3.0);
+        queue.push(RenderRequest { page, kind: RequestKind::Pixels, tile: None, scale, tag: SCAN_TAG });
+    }
+    if flowing
+        && let Some(flow) = &view.flow
+        && flow.waiting()
+        && let Some(p) = info.pages.get(flow.page)
+    {
+        let scale = (1728.0 / p.width.max(p.height).max(1.0)).min(3.0);
+        queue.push(RenderRequest { page: flow.page, kind: RequestKind::Pixels, tile: None, scale, tag: FLOW_TAG });
+    }
     view.frame_queue = queue;
     view.frame_visible = visible_now.iter().copied().collect();
 
@@ -2837,7 +3079,9 @@ pub fn document_area(app: &mut DreamLabPdfApp, index: usize, ui: &mut egui::Ui) 
     if let Some((name, action)) = app.views[index].forms.button.take() {
         run_button(app, index, &name, action);
     }
-    quick_bar(app, avail, ui);
+    if app.mode != crate::Mode::Sign && !app.views.get(index).is_some_and(|v| v.focus_page) {
+        quick_bar(app, avail, ui);
+    }
 }
 
 /// Run a push button's action (the ones that need no JavaScript engine).
@@ -3096,7 +3340,7 @@ fn notices(
             tl!("XFA form: its fields and its XFA data are kept in step, so other viewers show what you fill in.").to_string(),
             true,
         ))
-    } else if info.fields.iter().any(|f| f.kind != dreamlab_pdf_render::FieldKind::PushButton) {
+    } else if view.flow.is_none() && info.fields.iter().any(|f| f.kind != dreamlab_pdf_render::FieldKind::PushButton) {
         // Push buttons alone (LaTeX `animate` frames, navigation buttons) leave nothing to fill in.
         Some((
             "text-cursor-input",
@@ -3174,8 +3418,8 @@ fn quick_bar(app: &mut DreamLabPdfApp, area: Rect, ui: &mut egui::Ui) {
         egui::Frame::NONE
             .fill(t.card)
             .stroke(Stroke::new(1.0, t.border))
-            .corner_radius(CornerRadius::same(10))
-            .shadow(egui::Shadow { offset: [0, 2], blur: 10, spread: 0, color: Color32::from_black_alpha(if t.dark() { 80 } else { 22 }) })
+            .corner_radius(CornerRadius::same(15))
+            .shadow(egui::Shadow { offset: [0, 4], blur: 16, spread: 0, color: Color32::from_black_alpha(if t.dark() { 80 } else { 22 }) })
             .inner_margin(egui::Margin::same(4))
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
@@ -3788,6 +4032,38 @@ trailer << /Root 1 0 R >>
                 .collect(),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn large_document_viewport_matches_full_scan() {
+        let mut info = thumbnail_info(10_000);
+        let mut v = DocView::new(DocId(1), &info, ViewDefaults::default());
+        for (layout, cover) in [(PageLayout::Continuous, false), (PageLayout::TwoUp, false), (PageLayout::TwoUp, true)] {
+            v.layout = layout;
+            v.cover = cover;
+            let rects = v.cached_layout(&info, 1100.);
+            assert!(Arc::ptr_eq(&rects, &v.cached_layout(&info, 1100.)));
+            for page in [0, 1, 2, 155, 4560, 9998, 9999] {
+                for top in [rects[page].top() - 400., rects[page].bottom() - 400.] {
+                    let bottom = top + 1600.;
+                    let range = nearby_pages(&rects, layout, cover, top, bottom);
+                    assert!(range.len() < 32);
+                    for (i, r) in rects.iter().enumerate() {
+                        if r.bottom() >= top && r.top() <= bottom {
+                            assert!(range.contains(&i), "missed {i} in {layout:?}");
+                        }
+                    }
+                }
+            }
+        }
+        let initial = v.cached_layout(&info, 1100.);
+        v.rotation = 90;
+        let rotated = v.cached_layout(&info, 1100.);
+        assert!(!Arc::ptr_eq(&initial, &rotated));
+        info.pages[0].width = 9000.;
+        v.document_changed(&info);
+        assert_eq!(v.largest_display().1, 9000.);
+        assert!(!Arc::ptr_eq(&rotated, &v.cached_layout(&info, 1100.)));
     }
 
     #[test]

@@ -2739,7 +2739,7 @@ source = "https://github.com/lucide-icons/lucide (npm lucide-static 1.49.0, icon
 licence = "ISC AND (MIT OR Apache-2.0)"
 licence_file = "assets/app-icon/LICENSE-document.txt"
 kind = "icon"
-usage = "Embedded in dreamlab-pdf.exe as resource 2; the Windows installer uses it for DreamLabPDF.Document and Applications/dreamlab-pdf.exe PDF file associations"
+usage = "Embedded in dreamlab-pdf.exe as resource 2; the Windows installer uses it for DreamLab PDF.Document and Applications/dreamlab-pdf.exe PDF file associations"
 sha256 = "0896e33dbbcf9f4f6ee675bf15a26005d1d5bff3ab4be09e50653b27fa7772df"
 
 [[asset]]

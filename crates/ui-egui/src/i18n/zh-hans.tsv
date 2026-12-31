@@ -2164,3 +2164,304 @@ key	Space	空格
 	Enhance camera image	增强相机图像
 	Drag the corners onto the document's edges, then choose Enhance page.	将四个角拖到文档边缘，然后选择“增强页面”。
 	Enhance page	增强页面
+
+# DreamLab Studio and document tools
+	16,000 character limit reached. Shorten the selection before calculating.	已达到 16,000 字符上限。请缩小选区后再计算。
+	A sharing copy strips these categories and flattens fields. Visible answers, page images and unrecognized private data can remain. Review before sharing.	共享副本会移除这些类别的信息并扁平化表单域。可见的回答、页面图像和未识别的隐私信息可能会保留。请在共享前检查。
+	Add all	全部添加
+	Add column	添加列
+	Add current page	添加当前页
+	Add page	添加页面
+	Add paragraph	添加段落
+	Add row	添加行
+	Add table	添加表格
+	Adjust by	调整量
+	After Apply, click the page to place it. Drag a corner to resize.	点击“应用”后，点击页面进行放置。拖动角点调整大小。
+	All pages · editable copy with flowing text and tables	所有页面 · 文字和表格可重排的可编辑副本
+	Applied. Save a copy when ready.	已应用。完成后请保存副本。
+	Apply edit	应用编辑
+	Arrange page previews freely, then set the reading order on the canvas.	自由排列页面预览，然后在画布上设置阅读顺序。
+	Assemble numbered pages	按编号合并页面
+	Auto fill	自动填充
+	Autopilot	自动助手
+	Back to scan	返回扫描件
+	Borders	边框
+	Bring in a scan	导入扫描件
+	Calendar days	自然日
+	Cancel selection	取消选择
+	Cannot fit safely. Shorten the text or adjust the layout.	内容无法完整显示。请缩短文字或调整布局。
+	Capture snapshot	创建快照
+	Check nine categories of hidden information before sharing.	共享前检查九类隐藏信息。
+	Check the document before saving. Reviewed areas can still be blank.	请在保存前检查文档。已检查的区域仍可能为空。
+	Check the remaining pages for signature fields.	请检查其余页面中的签名域。
+	Checkboxes	复选框
+	Checking page	正在检查页面
+	Checkpoint name	检查点名称
+	Checkpoints include all PDF contents. Saved versions are encrypted for your Windows account and survive closing the app.	检查点包含 PDF 的全部内容。保存的版本会针对你的 Windows 帐户加密，关闭应用后仍会保留。
+	Checkpoints stay in memory for this session.	检查点仅在本次会话中保存在内存里。
+	Choose Sign, then click the highlighted line.	选择“签名”，然后点击高亮线条。
+	Choose an open PDF above and add a page.	在上方选择已打开的 PDF，然后添加页面。
+	Choose photos saved on this computer, including phone scans transferred over USB. Each photo becomes a page.	选择此电脑上的照片，包括通过 USB 传输的手机扫描件。每张照片将成为一页。
+	Choose profile answer	选择个人资料中的答案
+	Cleaned	已清理
+	Clear search	清除搜索
+	Click a cell or press Tab to move. Review all OCR values before applying the entire grid.	点击单元格或按 Tab 键移动。应用整个表格前，请检查所有 OCR 识别结果。
+	Click a highlighted box or line. Hold Alt to skip snapping.	点击高亮的框或线。按住 Alt 键可跳过吸附。
+	Click a highlighted line and type. Enter applies the edit on the original page.	点击高亮的行并输入。按 Enter 键将编辑应用到原页面。
+	Click a violet text area or a blue cell to edit. Click a teal checkbox to toggle it.	点击紫色文本区或蓝色单元格进行编辑。点击青绿色复选框切换状态。
+	Click one corner of the text or cell you want to replace.	点击要替换的文字或单元格的一个角。
+	Click text on the page to type	点击页面上的文字即可输入
+	Click the field to choose an option.	点击表单域以选择选项。
+	Click the field to open certificate signing.	点击表单域以打开证书签名。
+	Click the highlight to type. Press Enter to finish.	点击高亮区域输入，按 Enter 键完成。
+	Click the highlighted box if it applies.	如适用，请点击高亮的方框。
+	Click the opposite corner to finish.	点击对角完成操作。
+	Close Autopilot	关闭自动助手
+	Close canvas	关闭画布
+	Close studio	关闭工作室
+	Collect pages in any order. If a source changes, remove its old pages and add them again.	按任意顺序收集页面。如源文档已更改，请移除旧页面后重新添加。
+	Column	列
+	Column weight	列宽比例
+	Combined copy opened in a new tab.	已在新标签页打开合并副本。
+	Compare page	比较页面
+	Confirm deletion	确认删除
+	Confirm discard	确认放弃
+	Copy for spreadsheet	复制到电子表格
+	Copy result	复制结果
+	Could not read this page.	无法读取此页。
+	Could not read this page. Try scanning it again.	无法读取此页。请重新扫描。
+	Could not save changes. Check your entries and local storage.	无法保存更改。请检查输入内容和本地存储。
+	Create combined copy	创建合并副本
+	Create editable PDF	创建可编辑的 PDF
+	Create form fields	创建表单域
+	Create sharing copy	创建共享副本
+	Creates a separate image-only page. Text, links and form controls lose interactivity. Check faint marks and page edges.	新建一个仅含图像的独立页面。文字、链接和表单控件将失去交互性。请检查浅色标记和页面边缘。
+	Current	当前
+	Current document	当前文档
+	Delete block	删除块
+	Delete column	删除列
+	Delete layout	删除布局
+	Delete profile	删除个人资料
+	Delete row	删除行
+	Delete the encrypted profile? Existing PDFs stay unchanged.	删除加密的个人资料？现有 PDF 将保持不变。
+	Deskew	纠偏
+	Detect the paper edges and straighten the photo in a new, flattened PDF. Keep the source tab for its text and forms.	检测纸张边缘并校正照片，生成扁平化的新 PDF。请保留源标签页以使用原文字和表单。
+	Discard checkpoint	丢弃检查点
+	Discard draft	放弃草稿
+	Discard this draft?	放弃此草稿？
+	Discard version	丢弃版本
+	Document editor  ·  Offline	文档编辑器 · 离线
+	Document reconstruction is unavailable for protected PDFs.	无法重建受保护的 PDF。
+	Drag a page number or use the arrows. Each source page appears once.	拖动页码或使用箭头。每个源页面只出现一次。
+	Drag a page to move it or drag blank space to pan. Scroll to zoom. Double-click to focus.	拖动页面可移动它，拖动空白处可平移画布。滚动缩放，双击聚焦。
+	Drop a PDF anywhere to open it.	将 PDF 拖放到任意位置即可打开。
+	Each step uses the page numbers after the previous step. All steps share one undo.	每一步都使用上一步完成后的页码。一次撤销即可还原所有步骤。
+	Edit cell	编辑单元格
+	Edit profile	编辑个人资料
+	Edit scanned text, tables and checkboxes offline	离线编辑扫描件中的文字、表格和复选框
+	Embedded in the saved PDF	已嵌入保存的 PDF
+	Embedded on save	保存时嵌入
+	Encrypted	已加密
+	Equal widths	等宽
+	Estimated or custom font	推测或自定义字体
+	Exit focus	退出聚焦模式
+	Explore nine offline document tools	探索九种离线文档工具
+	Fields leave original content underneath. Use Redact for sensitive information.	表单域下方仍会保留原内容。敏感信息请使用密文处理功能。
+	Files you open in DreamLab PDF appear here.	在 DreamLab PDF 中打开的文件会显示在这里。
+	Find installed font	查找已安装的字体
+	Find missing signature	查找缺失的签名
+	Find required field	查找必填域
+	Fit all	显示全部
+	Focus	聚焦
+	From clipboard	从剪贴板
+	From this PDF	从此 PDF
+	From your profile	从个人资料
+	Full width	全宽
+	Grayscale	灰度
+	Guide limit reached. Check remaining pages manually.	已达到辅助标记数量上限。请手动检查其余页面。
+	Guides	辅助标记
+	Guides off	辅助标记已关闭
+	Hide or restore the side panels and floating tools	隐藏或恢复侧边栏和浮动工具
+	Image width	图像宽度
+	Import photos	导入照片
+	Import signature	导入签名
+	Included values	包含的值
+	Includes full PDFs · encrypted for your Windows account	包含完整 PDF · 已针对你的 Windows 帐户加密
+	Insert column	插入列
+	Insert row	插入行
+	Inspect document	检查文档
+	Items remain. Review the counts above.	仍有剩余项目。请检查上方的数量。
+	Join next	与下一项合并
+	Keep a version on each save in this tab	每次保存此标签页时保留一个版本
+	Keep editing	继续编辑
+	Keep layout	保留布局
+	Keep manual snapshots in memory only	手动快照仅保留在内存中
+	Keep profile	保留个人资料
+	Keep version	保留版本
+	Layout deleted	布局已删除
+	Layout name	布局名称
+	Layout saved	布局已保存
+	Lift paper shadows and straighten the current page.	淡化纸面阴影并校正当前页的倾斜。
+	Lighten	提亮
+	Link preview · offline	链接预览 · 离线
+	Load layout	加载布局
+	Loading…	正在加载…
+	Local OCR · check the original	本地 OCR · 请核对原件
+	Locate	定位
+	Manual corners	手动设置角点
+	Margins	页边距
+	Match scan	匹配扫描件
+	Memory	内存
+	Merge down	向下合并
+	Merge right	向右合并
+	More instructions	更多说明
+	Move the last two pages to the front then rotate them left	将最后两页移到最前面，然后向左旋转
+	Name or date · YYYY-MM-DD	名称或日期 · YYYY-MM-DD
+	New PDF	新建 PDF
+	New line may run into nearby content. Shorten it or use a fitted field.	新行可能与附近内容重叠。请缩短文字或使用自适应表单域。
+	New order by original page number · ′ marks a copy	按原页码设置新顺序 · ′ 表示副本
+	Next	下一步
+	No clear paper edges. Try manual corners.	纸张边缘不清晰。请手动设置角点。
+	No connection made. Check the full address before opening it.	尚未建立连接。请在打开前核对完整地址。
+	No fields detected. Use the toolbar to place text or marks manually.	未检测到表单域。请使用工具栏手动放置文字或标记。
+	No matching versions.	没有匹配的版本。
+	No unsigned fields found so far. Check scanned pages visually.	暂未发现未签名的域。请目视检查扫描页。
+	Numbers show PDF order. Moving a page changes only its position until you choose Order by rows.	编号表示 PDF 顺序。选择“按行排序”前，移动页面只会改变其位置。
+	OCR unavailable. Check your Windows language pack or local OCR models.	OCR 不可用。请检查 Windows 语言包或本地 OCR 模型。
+	Offline	离线
+	Offline  ·  On this device	离线 · 此设备上
+	Oldest first	最旧优先
+	Only fill in what you want to reuse. Windows encrypts this profile for your account. Review each suggestion before inserting it.	只填写需要重复使用的信息。Windows 会为你的帐户加密这份个人资料。插入前请逐项检查建议。
+	Only standalone numbers with a decimal point or whole units. Check the values before using the sum.	仅统计单独出现的整数和带小数点的数值。使用总和前请核对数值。
+	Open a PDF first.	请先打开 PDF。
+	Open a PDF to start reading.	打开 PDF 即可开始朗读。
+	Open a PDF to use these tools.	打开 PDF 即可使用这些工具。
+	Open an unprotected editable PDF to use these tools.	请打开未受保护的可编辑 PDF 以使用这些工具。
+	Open cleaned page	打开已清理页面
+	Open document	打开文档
+	Open documents	已打开的文档
+	Open infinite canvas	打开无限画布
+	Open reviewed copy	打开已检查的副本
+	Open saved copy	打开已保存的副本
+	Open snapshot copy	打开快照副本
+	Order by rows	按行排序
+	Original	原始内容
+	Original PDF text	原 PDF 文字
+	Other documents and unsaved copies	其他文档和未保存的副本
+	PDF field	PDF 表单域
+	Page break	分页符
+	Page commands need an editable, unsigned PDF.	页面命令需要可编辑且未签名的 PDF。
+	Page order	页面顺序
+	Pages scanned	已扫描页数
+	Pause	暂停
+	Permanently discard this checkpoint?	永久丢弃此检查点？
+	Place page	放置页面
+	Portable PDF font	可移植 PDF 字体
+	Preparing document…	正在准备文档…
+	Preview cleanup	预览清理效果
+	Preview steps	预览步骤
+	Previous	上一步
+	Previous field	上一个表单域
+	Processing locally…	正在本地处理…
+	Profile unavailable. Sign in to the original Windows account or restore the encrypted file.	个人资料不可用。请登录原 Windows 帐户或还原加密文件。
+	Protected or unavailable for assembly	受保护或无法合并
+	Read aloud	朗读
+	Read this page	读取此页
+	Reading page	正在读取页面
+	Reading text and finding cells on this device…	正在此设备上识别文字和查找单元格…
+	Rebuild document	重建文档
+	Rechecked copy · remaining items	已复查的副本 · 剩余项目
+	Redo change	重做更改
+	Reduced to fit · minimum	已缩小以适应 · 最小值
+	Reflow paragraph	重排段落
+	Remove column	移除列
+	Remove from canvas	从画布移除
+	Remove row	移除行
+	Repeat header	重复表头
+	Replace current canvas	替换当前画布
+	Replace layout	替换布局
+	Replace scan pixels · selectable text	替换扫描件像素 · 文字可选择
+	Required by PDF	PDF 要求填写
+	Rescan page	重新扫描页面
+	Restore a checkpoint as a copy or compare changed fields.	将检查点还原为副本，或比较更改的表单域。
+	Restore earlier value	恢复先前的值
+	Restructure table	重组表格
+	Restructuring needs an intact rectangular grid of up to 96 cells.	重组需要完整的矩形网格，最多包含 96 个单元格。
+	Resume	继续
+	Resume document	继续编辑文档
+	Retry	重试
+	Return to guide	返回引导
+	Return to scan	返回扫描页面
+	Return to the page to adjust the corners on this document.	返回页面以调整此文档的角点。
+	Review form fields offline, one at a time	离线逐项检查表单域
+	Review remaining	检查剩余项
+	Review skipped	检查已跳过的项目
+	Reviewed	已检查
+	Rotate page and repeat OCR	旋转页面并重新执行 OCR
+	Row down	下移一行
+	Row up	上移一行
+	Run steps	执行步骤
+	Save a copy to keep the original. Use Redact for sensitive information.	保存副本以保留原件。敏感信息请使用密文处理功能。
+	Save font	保存字体
+	Save layout	保存布局
+	Save profile	保存个人资料
+	Saved layouts	已保存的布局
+	Saved on this device	已保存在此设备上
+	Saved signatures	已保存的签名
+	Scanning…	正在扫描…
+	Select missed area	选择漏检区域
+	Select text on the page or paste a date, amounts or table below.	选中页面上的文字，或在下方粘贴日期、金额或表格。
+	Separate columns with tabs or | and rows with new lines.	用制表符或 | 分列，用换行符分行。
+	Set PDF order from left to right, then top to bottom	将 PDF 顺序设为从左到右、从上到下
+	Set up profile	设置个人资料
+	Show or hide guides. Teal squares count suggested checks. Violet lines count writing areas.	显示或隐藏辅助标记。青绿色方块表示建议勾选的数量，紫色线条表示填写区域的数量。
+	Sign here	在此签名
+	Skip	跳过
+	Snapshot	快照
+	Source PDF font	源 PDF 字体
+	Source changed	源文档已更改
+	Source changed or closed	源文档已更改或关闭
+	Source text keeps its PDF font when supported. Checkboxes stay interactive.	支持时保留原 PDF 字体。复选框仍可交互。
+	Speech unavailable. Check your installed Windows voice.	语音朗读不可用。请检查已安装的 Windows 语音。
+	Split cell	拆分单元格
+	Split columns at tabs or two spaces. Formula-like cells are escaped.	按制表符或两个空格分列。类似公式的单元格将被转义。
+	Split rows	拆分行
+	Split vertical merges before moving or resizing the grid.	移动网格或调整大小前，请先拆分纵向合并的单元格。
+	Stop reading	停止朗读
+	Straighten a copy	校正副本倾斜
+	Straightened copy opened. Review its edges before saving.	已打开校正后的副本。保存前请检查边缘。
+	Suggested area	建议区域
+	Table cells	表格单元格
+	Table restructuring requires local OCR to preserve existing cell text.	重组表格时，需要本地 OCR 才能保留单元格中的原有文字。
+	Text areas	文本区域
+	Text size	文字大小
+	Text to table	文字转表格
+	The new PDF may retain source attachments. Signatures do not carry over as valid signatures.	新 PDF 可能保留源文件中的附件。原有签名在新文件中不再有效。
+	The next block starts on a new page.	下一内容块将从新页面开始。
+	The reader is unavailable for protected documents.	受保护的文档无法朗读。
+	This PDF restricts copying.	此 PDF 限制复制。
+	This file carries an editable layout. Export a flattened copy before sharing.	此文件包含可编辑布局。共享前请导出扁平化副本。
+	Tidy grid	按网格对齐
+	Try $45.25 and $29.00 or 2027-01-18	试试 $45.25 和 $29.00 或 2027-01-18
+	Try one of these examples, then adjust the page numbers.	试用其中一个示例，再调整页码。
+	Turn left	向左旋转
+	Turn right	向右旋转
+	Type in English. Join actions with “then” or use a separate line for each step.	请用英语输入。用“then”连接操作，或每行输入一个步骤。
+	Undo change	撤销更改
+	Undo command	撤销命令
+	Use a field instead	改用表单域
+	Use an unsigned copy and apply any pending redactions first.	请使用未签名的副本，并先应用所有待处理的密文标记。
+	Use profile answer	使用个人资料中的答案
+	Use selection	使用选区
+	Use tabs or | between columns and a new line for each row.	列之间用制表符或 | 分隔，每行结束后换行。
+	Use this answer	使用此答案
+	Writing area	填写区域
+	amounts	笔金额
+	possible signature lines to check	处可能的签名栏待检查
+	required PDF fields appear empty	个 PDF 必填域可能为空
+	reviewed	已检查
+	skipped	已跳过
+	unsigned PDF signature fields	个未签名的 PDF 签名域
+	versions	个版本
+	words	个词
+	↑ Merged	↑ 已合并

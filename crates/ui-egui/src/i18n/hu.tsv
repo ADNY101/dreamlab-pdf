@@ -2198,3 +2198,301 @@ key	Space	Szóköz
 	Enhance camera image	Kamerakép javítása
 	Drag the corners onto the document's edges, then choose Enhance page.	Húzza a sarkokat a dokumentum széleire, majd válassza az Oldal javítása lehetőséget.
 	Enhance page	Oldal javítása
+
+# DreamLab Studio and document tools
+	16,000 character limit reached. Shorten the selection before calculating.	Elérte a 16 000 karakteres korlátot. Számítás előtt rövidítse le a kijelölést.
+	A sharing copy strips these categories and flattens fields. Visible answers, page images and unrecognized private data can remain. Review before sharing.	A megosztási másolatból töröljük ezeket a kategóriákat, és a mezőket az oldalba olvasztjuk. A látható válaszok, oldalképek és fel nem ismert személyes adatok megmaradhatnak. Megosztás előtt ellenőrizze őket.
+	Add all	Összes hozzáadása
+	Add column	Oszlop hozzáadása
+	Add current page	Aktuális oldal hozzáadása
+	Add page	Oldal hozzáadása
+	Add paragraph	Bekezdés hozzáadása
+	Add row	Sor hozzáadása
+	Add table	Táblázat hozzáadása
+	Adjust by	Módosítás mértéke
+	After Apply, click the page to place it. Drag a corner to resize.	Az Alkalmaz gomb után kattintson az oldalra az elhelyezéshez. A sarkot húzva méretezhet.
+	All pages · editable copy with flowing text and tables	Minden oldal · Szerkeszthető másolat áttördelt szöveggel és táblázatokkal
+	Applied. Save a copy when ready.	Módosítás alkalmazva. Ha elkészült, mentsen egy másolatot.
+	Apply edit	Szerkesztés alkalmazása
+	Arrange page previews freely, then set the reading order on the canvas.	Rendezze el szabadon az oldalak előnézetét, majd állítsa be az olvasási sorrendet a vásznon.
+	Assemble numbered pages	Számozott oldalak egyesítése
+	Auto fill	Automatikus kitöltés
+	Autopilot	Automatikus segéd
+	Back to scan	Vissza a beolvasott oldalhoz
+	Borders	Szegélyek
+	Bring in a scan	Beolvasott oldal importálása
+	Calendar days	Naptári napok
+	Cancel selection	Kijelölés megszüntetése
+	Cannot fit safely. Shorten the text or adjust the layout.	A tartalom nem fér el biztonságosan. Rövidítse a szöveget vagy módosítsa az elrendezést.
+	Capture snapshot	Pillanatkép készítése
+	Check nine categories of hidden information before sharing.	Megosztás előtt ellenőrizze a rejtett adatok kilenc kategóriáját.
+	Check the document before saving. Reviewed areas can still be blank.	Mentés előtt ellenőrizze a dokumentumot. Az áttekintett területek is lehetnek üresek.
+	Check the remaining pages for signature fields.	Ellenőrizze a többi oldal aláírásmezőit.
+	Checkboxes	Jelölőnégyzetek
+	Checking page	Oldal ellenőrzése
+	Checkpoint name	Ellenőrzőpont neve
+	Checkpoints stay in memory for this session.	Az ellenőrzőpontok csak a munkamenet idejére maradnak a memóriában.
+	Choose Sign, then click the highlighted line.	Válassza az Aláírás lehetőséget, majd kattintson a kiemelt vonalra.
+	Choose an open PDF above and add a page.	Válasszon fent egy megnyitott PDF-et, majd adjon hozzá egy oldalt.
+	Choose photos saved on this computer, including phone scans transferred over USB. Each photo becomes a page.	Válasszon képeket a számítógépről, akár a telefonról USB-n átmásolt felvételeket is. Minden kép külön oldalra kerül.
+	Choose profile answer	Válasz kiválasztása a profilból
+	Cleaned	Tisztítás után
+	Clear search	Keresés törlése
+	Click a cell or press Tab to move. Review all OCR values before applying the entire grid.	Kattintson egy cellára, vagy lépjen tovább a Tab billentyűvel. A teljes rács alkalmazása előtt ellenőrizze az összes felismert értéket.
+	Click a highlighted box or line. Hold Alt to skip snapping.	Kattintson a kiemelt mezőre vagy vonalra. Az Alt nyomva tartásával kikapcsolhatja az illesztést.
+	Click a highlighted line and type. Enter applies the edit on the original page.	Kattintson a kiemelt sorra, és gépeljen. Az Enter alkalmazza a módosítást az eredeti oldalon.
+	Click a violet text area or a blue cell to edit. Click a teal checkbox to toggle it.	Kattintson a lila szövegterületre vagy a kék cellára a szerkesztéshez. A türkiz jelölőnégyzet kattintással átváltható.
+	Click one corner of the text or cell you want to replace.	Kattintson a cserélni kívánt szöveg vagy cella egyik sarkára.
+	Click text on the page to type	Gépeléshez kattintson az oldal szövegére
+	Click the field to choose an option.	Kattintson a mezőre egy lehetőség kiválasztásához.
+	Click the field to open certificate signing.	A tanúsítványos aláíráshoz kattintson a mezőre.
+	Click the highlight to type. Press Enter to finish.	Gépeléshez kattintson a kiemelésre. Befejezéshez nyomja meg az Entert.
+	Click the highlighted box if it applies.	Ha vonatkozik Önre, kattintson a kiemelt négyzetre.
+	Click the opposite corner to finish.	Befejezéshez kattintson az átellenes sarokra.
+	Close Autopilot	Automatikus segéd bezárása
+	Close canvas	Vászon bezárása
+	Close studio	Stúdió bezárása
+	Collect pages in any order. If a source changes, remove its old pages and add them again.	Az oldalak tetszőleges sorrendben gyűjthetők. Ha a forrás megváltozik, távolítsa el a régi oldalakat, majd adja hozzá őket újra.
+	Column	Oszlop
+	Column weight	Oszlop aránya
+	Combined copy opened in a new tab.	Az egyesített másolat új lapon nyílt meg.
+	Compare page	Oldal összehasonlítása
+	Confirm deletion	Törlés megerősítése
+	Confirm discard	Elvetés megerősítése
+	Copy for spreadsheet	Másolás táblázatkezelőhöz
+	Copy result	Eredmény másolása
+	Could not read this page.	Az oldal nem olvasható.
+	Could not read this page. Try scanning it again.	Az oldal nem olvasható. Próbálja újra beolvasni.
+	Could not save changes. Check your entries and local storage.	A módosítások nem menthetők. Ellenőrizze a megadott adatokat és a helyi tárhelyet.
+	Create combined copy	Egyesített másolat készítése
+	Create editable PDF	Szerkeszthető PDF készítése
+	Create form fields	Űrlapmezők létrehozása
+	Create sharing copy	Megosztási másolat készítése
+	Current	Jelenlegi
+	Current document	Aktuális dokumentum
+	Delete block	Blokk törlése
+	Delete column	Oszlop törlése
+	Delete layout	Elrendezés törlése
+	Delete profile	Profil törlése
+	Delete row	Sor törlése
+	Delete the encrypted profile? Existing PDFs stay unchanged.	Törli a titkosított profilt? A meglévő PDF-ek változatlanok maradnak.
+	Deskew	Ferdítés javítása
+	Detect the paper edges and straighten the photo in a new, flattened PDF. Keep the source tab for its text and forms.	A papír széleinek felismerése és a fénykép kiegyenesítése új, összeolvasztott PDF-ben. A szöveghez és az űrlapokhoz tartsa meg az eredeti lapot.
+	Discard checkpoint	Ellenőrzőpont elvetése
+	Discard draft	Piszkozat elvetése
+	Discard this draft?	Elveti ezt a piszkozatot?
+	Discard version	Verzió elvetése
+	Document editor  ·  Offline	Dokumentumszerkesztő · Offline
+	Document reconstruction is unavailable for protected PDFs.	Védett PDF nem építhető újra.
+	Drag a page number or use the arrows. Each source page appears once.	Húzza az oldalszámot, vagy használja a nyilakat. Minden forrásoldal egyszer szerepel.
+	Drag a page to move it or drag blank space to pan. Scroll to zoom. Double-click to focus.	Húzza az oldalt a mozgatáshoz, az üres részt a nézet eltolásához. Görgetéssel nagyíthat, dupla kattintással fókuszálhat.
+	Drop a PDF anywhere to open it.	A PDF-et bárhová húzva megnyithatja.
+	Each step uses the page numbers after the previous step. All steps share one undo.	Minden lépés az előző lépés utáni oldalszámokat használja. Az összes lépés egyszerre vonható vissza.
+	Edit cell	Cella szerkesztése
+	Edit profile	Profil szerkesztése
+	Edit scanned text, tables and checkboxes offline	Beolvasott szöveg, táblázatok és jelölőnégyzetek szerkesztése offline
+	Embedded in the saved PDF	Beágyazva a mentett PDF-be
+	Embedded on save	Beágyazás mentéskor
+	Encrypted	Titkosítva
+	Equal widths	Azonos szélesség
+	Estimated or custom font	Becsült vagy egyéni betűtípus
+	Exit focus	Kilépés a fókusznézetből
+	Explore nine offline document tools	Kilenc offline dokumentumeszköz felfedezése
+	Fields leave original content underneath. Use Redact for sensitive information.	A mezők alatt megmarad az eredeti tartalom. Érzékeny adatokhoz használja a kitakarás funkciót.
+	Files you open in DreamLab PDF appear here.	Itt jelennek meg a DreamLab PDF-ben megnyitott fájlok.
+	Find installed font	Telepített betűtípus keresése
+	Find missing signature	Hiányzó aláírás keresése
+	Find required field	Kötelező mező keresése
+	Fit all	Összes igazítása az ablakhoz
+	Focus	Fókusz
+	From clipboard	Vágólapról
+	From this PDF	Ebből a PDF-ből
+	From your profile	Saját profilból
+	Full width	Teljes szélesség
+	Grayscale	Szürkeárnyalatos
+	Guide limit reached. Check remaining pages manually.	Elérte a segédjelzések felső határát. A többi oldalt ellenőrizze kézzel.
+	Guides	Segédjelzések
+	Guides off	Segédjelzések kikapcsolva
+	Hide or restore the side panels and floating tools	Oldalpanelek és lebegő eszközök elrejtése vagy visszaállítása
+	Image width	Kép szélessége
+	Import photos	Fényképek importálása
+	Import signature	Aláírás importálása
+	Included values	Figyelembe vett értékek
+	Includes full PDFs · encrypted for your Windows account	Teljes PDF-ek · Windows-fiókjához titkosítva
+	Insert column	Oszlop beszúrása
+	Insert row	Sor beszúrása
+	Inspect document	Dokumentum vizsgálata
+	Items remain. Review the counts above.	Még vannak tételek. Ellenőrizze a fenti számokat.
+	Join next	Egyesítés a következővel
+	Keep a version on each save in this tab	Verzió megőrzése minden mentéskor ezen a lapon
+	Keep editing	Szerkesztés folytatása
+	Keep layout	Elrendezés megtartása
+	Keep manual snapshots in memory only	Kézi pillanatképek csak a memóriában
+	Keep profile	Profil megtartása
+	Keep version	Verzió megtartása
+	Layout deleted	Elrendezés törölve
+	Layout name	Elrendezés neve
+	Layout saved	Elrendezés mentve
+	Lift paper shadows and straighten the current page.	A papír árnyékainak halványítása és az aktuális oldal kiegyenesítése.
+	Lighten	Világosítás
+	Link preview · offline	Hivatkozás előnézete · Offline
+	Load layout	Elrendezés betöltése
+	Loading…	Betöltés…
+	Local OCR · check the original	Helyi OCR · Ellenőrizze az eredetit
+	Locate	Megkeresés
+	Manual corners	Sarkok kézi megadása
+	Margins	Margók
+	Match scan	Igazítás a beolvasott képhez
+	Memory	Memória
+	Merge down	Egyesítés lefelé
+	Merge right	Egyesítés jobbra
+	More instructions	További utasítások
+	Move the last two pages to the front then rotate them left	Az utolsó két oldal áthelyezése az elejére, majd elforgatása balra
+	Name or date · YYYY-MM-DD	Név vagy dátum · ÉÉÉÉ-HH-NN
+	New PDF	Új PDF
+	New line may run into nearby content. Shorten it or use a fitted field.	Az új sor a közeli tartalomra lóghat. Rövidítse le, vagy használjon méretre igazított mezőt.
+	New order by original page number · ′ marks a copy	Új sorrend az eredeti oldalszámok szerint · A ′ jel másolatot jelöl
+	Next	Következő
+	No clear paper edges. Try manual corners.	A papír szélei nem láthatók jól. Adja meg kézzel a sarkokat.
+	No connection made. Check the full address before opening it.	Nem történt csatlakozás. Megnyitás előtt ellenőrizze a teljes címet.
+	No fields detected. Use the toolbar to place text or marks manually.	Nem találhatók mezők. Az eszköztárral kézzel helyezhet el szöveget vagy jeleket.
+	No matching versions.	Nincs egyező verzió.
+	No unsigned fields found so far. Check scanned pages visually.	Eddig nincs aláíratlan mező. Szemrevételezéssel ellenőrizze a beolvasott oldalakat.
+	Numbers show PDF order. Moving a page changes only its position until you choose Order by rows.	A számok a PDF sorrendjét jelzik. Az oldal mozgatása csak a helyét módosítja, amíg nem választja a soronkénti rendezést.
+	OCR unavailable. Check your Windows language pack or local OCR models.	Az OCR nem érhető el. Ellenőrizze a Windows nyelvi csomagját vagy a helyi OCR-modelleket.
+	Offline	Kapcsolat nélkül
+	Offline  ·  On this device	Offline · Ezen az eszközön
+	Oldest first	Legrégebbi elöl
+	Only standalone numbers with a decimal point or whole units. Check the values before using the sum.	Csak önálló egész számok és tizedesponttal írt számok. Az összeg felhasználása előtt ellenőrizze az értékeket.
+	Open a PDF first.	Először nyisson meg egy PDF-et.
+	Open a PDF to start reading.	A felolvasáshoz nyisson meg egy PDF-et.
+	Open a PDF to use these tools.	Az eszközök használatához nyisson meg egy PDF-et.
+	Open an unprotected editable PDF to use these tools.	Az eszközökhöz nyisson meg egy nem védett, szerkeszthető PDF-et.
+	Open cleaned page	Tisztított oldal megnyitása
+	Open document	Dokumentum megnyitása
+	Open documents	Megnyitott dokumentumok
+	Open infinite canvas	Végtelen vászon megnyitása
+	Open reviewed copy	Ellenőrzött másolat megnyitása
+	Open saved copy	Mentett másolat megnyitása
+	Open snapshot copy	Pillanatkép másolatának megnyitása
+	Order by rows	Rendezés soronként
+	Original	Eredeti
+	Original PDF text	Eredeti PDF-szöveg
+	Other documents and unsaved copies	Más dokumentumok és nem mentett másolatok
+	PDF field	PDF-mező
+	Page break	Oldaltörés
+	Page commands need an editable, unsigned PDF.	Az oldalparancsokhoz szerkeszthető, aláíratlan PDF szükséges.
+	Page order	Oldalsorrend
+	Pages scanned	Beolvasott oldalak
+	Pause	Szünet
+	Permanently discard this checkpoint?	Végleg elveti ezt az ellenőrzőpontot?
+	Place page	Oldal elhelyezése
+	Portable PDF font	Hordozható PDF-betűtípus
+	Preparing document…	Dokumentum előkészítése…
+	Preview cleanup	Tisztítás előnézete
+	Preview steps	Lépések előnézete
+	Previous	Előző
+	Previous field	Előző mező
+	Processing locally…	Helyi feldolgozás…
+	Profile unavailable. Sign in to the original Windows account or restore the encrypted file.	A profil nem érhető el. Jelentkezzen be az eredeti Windows-fiókba, vagy állítsa vissza a titkosított fájlt.
+	Protected or unavailable for assembly	Védett vagy nem egyesíthető
+	Read aloud	Felolvasás
+	Read this page	Oldal beolvasása
+	Reading page	Oldal beolvasása folyamatban
+	Reading text and finding cells on this device…	Szöveg felismerése és cellák keresése ezen az eszközön…
+	Rebuild document	Dokumentum újraépítése
+	Rechecked copy · remaining items	Újraellenőrzött másolat · Fennmaradó tételek
+	Redo change	Módosítás megismétlése
+	Reduced to fit · minimum	Méretre kicsinyítve · Minimum
+	Reflow paragraph	Bekezdés áttördelése
+	Remove column	Oszlop eltávolítása
+	Remove from canvas	Eltávolítás a vászonról
+	Remove row	Sor eltávolítása
+	Repeat header	Fejléc ismétlése
+	Replace current canvas	Jelenlegi vászon cseréje
+	Replace layout	Elrendezés cseréje
+	Replace scan pixels · selectable text	Képpontok cseréje · Kijelölhető szöveg
+	Required by PDF	A PDF szerint kötelező
+	Rescan page	Oldal újbóli beolvasása
+	Restore a checkpoint as a copy or compare changed fields.	Állítsa vissza az ellenőrzőpontot másolatként, vagy hasonlítsa össze a módosult mezőket.
+	Restore earlier value	Korábbi érték visszaállítása
+	Restructure table	Táblázat átszervezése
+	Restructuring needs an intact rectangular grid of up to 96 cells.	Az átszervezéshez ép, téglalap alakú, legfeljebb 96 cellás rács szükséges.
+	Resume	Folytatás
+	Resume document	Dokumentum szerkesztésének folytatása
+	Retry	Újra
+	Return to guide	Vissza az útmutatóhoz
+	Return to scan	Vissza a beolvasáshoz
+	Return to the page to adjust the corners on this document.	Térjen vissza az oldalra a dokumentum sarkainak beállításához.
+	Review form fields offline, one at a time	Űrlapmezők egyenkénti ellenőrzése offline
+	Review remaining	Fennmaradók ellenőrzése
+	Review skipped	Kihagyottak ellenőrzése
+	Reviewed	Ellenőrizve
+	Rotate page and repeat OCR	Oldal elforgatása és az OCR megismétlése
+	Row down	Sor lejjebb
+	Row up	Sor feljebb
+	Run steps	Lépések végrehajtása
+	Save a copy to keep the original. Use Redact for sensitive information.	Az eredeti megőrzéséhez mentsen másolatot. Érzékeny adatokhoz használja a kitakarást.
+	Save font	Betűtípus mentése
+	Save layout	Elrendezés mentése
+	Save profile	Profil mentése
+	Saved layouts	Mentett elrendezések
+	Saved on this device	Ezen az eszközön mentve
+	Saved signatures	Mentett aláírások
+	Scanning…	Beolvasás…
+	Select missed area	Kimaradt terület kijelölése
+	Select text on the page or paste a date, amounts or table below.	Jelöljön ki szöveget az oldalon, vagy illesszen be alább dátumot, összegeket vagy táblázatot.
+	Separate columns with tabs or | and rows with new lines.	Az oszlopokat tabulátorral vagy | jellel, a sorokat sortöréssel válassza el.
+	Set PDF order from left to right, then top to bottom	PDF-sorrend balról jobbra, majd fentről lefelé
+	Set up profile	Profil beállítása
+	Show or hide guides. Teal squares count suggested checks. Violet lines count writing areas.	Segédjelzések megjelenítése vagy elrejtése. A türkiz négyzetek a javasolt jelölések, a lila vonalak az írható területek számát mutatják.
+	Sign here	Aláírás itt
+	Skip	Kihagyás
+	Snapshot	Pillanatkép
+	Source PDF font	Eredeti PDF-betűtípus
+	Source changed	A forrás megváltozott
+	Source changed or closed	A forrás megváltozott vagy bezárult
+	Source text keeps its PDF font when supported. Checkboxes stay interactive.	A forrásszöveg megtartja a támogatott PDF-betűtípust. A jelölőnégyzetek továbbra is használhatók.
+	Speech unavailable. Check your installed Windows voice.	A felolvasás nem érhető el. Ellenőrizze a Windows telepített beszédhangját.
+	Split cell	Cella felosztása
+	Split columns at tabs or two spaces. Formula-like cells are escaped.	Az oszlopokat tabulátor vagy két szóköz választja el. A képletnek látszó cellák elé védőkarakter kerül.
+	Split rows	Sorok felosztása
+	Split vertical merges before moving or resizing the grid.	A rács mozgatása vagy átméretezése előtt bontsa fel a függőleges egyesítéseket.
+	Stop reading	Felolvasás leállítása
+	Straighten a copy	Másolat kiegyenesítése
+	Straightened copy opened. Review its edges before saving.	Megnyílt a kiegyenesített másolat. Mentés előtt ellenőrizze a széleket.
+	Suggested area	Javasolt terület
+	Table cells	Táblázatcellák
+	Table restructuring requires local OCR to preserve existing cell text.	A táblázat átszervezésekor a cellaszöveg megőrzéséhez helyi OCR szükséges.
+	Text areas	Szövegterületek
+	Text size	Szövegméret
+	Text to table	Szöveg átalakítása táblázattá
+	The new PDF may retain source attachments. Signatures do not carry over as valid signatures.	Az új PDF megtarthatja az eredeti mellékleteket. Az aláírások érvényessége nem vihető át.
+	The next block starts on a new page.	A következő blokk új oldalon kezdődik.
+	The reader is unavailable for protected documents.	Védett dokumentumokhoz nem érhető el a felolvasás.
+	This PDF restricts copying.	Ez a PDF korlátozza a másolást.
+	This file carries an editable layout. Export a flattened copy before sharing.	A fájl szerkeszthető elrendezést tartalmaz. Megosztás előtt exportáljon összeolvasztott másolatot.
+	Tidy grid	Rácsba rendezés
+	Try $45.25 and $29.00 or 2027-01-18	Próbálja ki a $45.25 és $29.00 összegeket vagy a 2027-01-18 dátumot
+	Try one of these examples, then adjust the page numbers.	Próbálja ki az egyik példát, majd módosítsa az oldalszámokat.
+	Turn left	Forgatás balra
+	Turn right	Forgatás jobbra
+	Type in English. Join actions with “then” or use a separate line for each step.	Írjon angolul. A műveleteket a „then” szóval kapcsolja össze, vagy minden lépést írjon külön sorba.
+	Undo change	Módosítás visszavonása
+	Undo command	Parancs visszavonása
+	Use a field instead	Mező használata helyette
+	Use an unsigned copy and apply any pending redactions first.	Használjon aláíratlan másolatot, és először alkalmazza a függőben lévő kitakarásokat.
+	Use profile answer	Profilban tárolt válasz használata
+	Use selection	Kijelölés használata
+	Use tabs or | between columns and a new line for each row.	Az oszlopok közé írjon tabulátort vagy | jelet, minden sort kezdjen új sorban.
+	Use this answer	Válasz használata
+	Writing area	Írható terület
+	amounts	összeg
+	possible signature lines to check	ellenőrizendő lehetséges aláíráshely
+	required PDF fields appear empty	kötelező PDF-mező üresnek tűnik
+	reviewed	ellenőrizve
+	skipped	kihagyva
+	unsigned PDF signature fields	aláíratlan PDF-aláírásmező
+	versions	verzió
+	words	szó
+	↑ Merged	↑ Egyesítve

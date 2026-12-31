@@ -1,7 +1,7 @@
 [package]
 name = "dreamlab-pdf-ui-egui"
 description = "The egui shell of DreamLab PDF"
-version.workspace = true
+version = "1.0.0-rc.2"
 edition.workspace = true
 license.workspace = true
 rust-version = "1.95"
@@ -27,6 +27,7 @@ bytemuck = { version = "1", features = ["extern_crate_alloc"] }
 
 rfd = { workspace = true }
 png = "0.18"
+flate2 = { workspace = true }
 base64 = "0.22"
 # Right-to-left file names in the chrome (egui shapes but does not reorder); already in the tree.
 unicode-bidi = "0.3"
@@ -51,6 +52,10 @@ objc2-foundation = { version = "0.3", default-features = false, features = ["std
 [target.'cfg(windows)'.dependencies]
 # Auto interface language: the Windows display language, without starting a process.
 sys-locale = "0.3"
+windows-dpapi = "=0.2.0"
+rustls = { version = "0.23.45", default-features = false, features = ["std", "ring"] }
+windows = { version = "0.62.2", features = ["Networking_Connectivity", "Media_Ocr", "Media_SpeechSynthesis", "Media_Playback", "Media_Core", "Graphics_Imaging", "Security_Cryptography", "Storage_Streams", "Globalization"] }
+zeroize = "1.9"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 rfd = { workspace = true, features = ["file-handle-inner"] }

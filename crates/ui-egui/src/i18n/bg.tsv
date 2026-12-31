@@ -2162,3 +2162,301 @@ key	Space	Интервал
 	Enhance camera image	Подобри снимка от камера
 	Drag the corners onto the document's edges, then choose Enhance page.	Плъзнете ъглите до краищата на документа, след това изберете „Подобри страницата“.
 	Enhance page	Подобри страницата
+
+# DreamLab Studio and document tools
+	16,000 character limit reached. Shorten the selection before calculating.	Достигнат е лимитът от 16 000 знака. Съкратете избрания текст преди изчислението.
+	A sharing copy strips these categories and flattens fields. Visible answers, page images and unrecognized private data can remain. Review before sharing.	От копието за споделяне се премахват тези категории данни, а полетата стават част от страницата. Може да останат видими отговори, изображения на страници и неразпознати лични данни. Проверете копието преди споделяне.
+	Add all	Добавяне на всичко
+	Add column	Добавяне на колона
+	Add current page	Добавяне на текущата страница
+	Add page	Добавяне на страница
+	Add paragraph	Добавяне на абзац
+	Add row	Добавяне на ред
+	Add table	Добавяне на таблица
+	Adjust by	Промяна с
+	After Apply, click the page to place it. Drag a corner to resize.	Натиснете „Прилагане“, после щракнете върху страницата за поставяне. Плъзнете ъгъл, за да промените размера.
+	All pages · editable copy with flowing text and tables	Всички страници · редактируемо копие с пренареждане на текста и таблици
+	Applied. Save a copy when ready.	Приложено. Запазете копие, когато сте готови.
+	Apply edit	Прилагане на промяната
+	Arrange page previews freely, then set the reading order on the canvas.	Подредете миниатюрите на страниците както желаете, после задайте реда на четене върху платното.
+	Assemble numbered pages	Сглобяване на страниците по номера
+	Auto fill	Автоматично попълване
+	Autopilot	Автопилот
+	Back to scan	Назад към сканираната страница
+	Borders	Граници
+	Bring in a scan	Импортиране на сканиран документ
+	Calendar days	Календарни дни
+	Cancel selection	Отмяна на избора
+	Cannot fit safely. Shorten the text or adjust the layout.	Недостатъчно място. Съкратете текста или променете оформлението.
+	Capture snapshot	Създаване на моментно копие
+	Check nine categories of hidden information before sharing.	Проверете девет категории скрити данни преди споделяне.
+	Check the document before saving. Reviewed areas can still be blank.	Проверете документа преди запазване. Прегледаните области може все още да са празни.
+	Check the remaining pages for signature fields.	Проверете останалите страници за полета за подпис.
+	Checkboxes	Квадратчета за отметка
+	Checking page	Проверка на страница
+	Checkpoint name	Име на контролна точка
+	Checkpoints stay in memory for this session.	Контролните точки се пазят в паметта до края на сесията.
+	Choose Sign, then click the highlighted line.	Изберете „Подписване“ и щракнете върху маркирания ред.
+	Choose an open PDF above and add a page.	Изберете отворен PDF по-горе и добавете страница.
+	Choose photos saved on this computer, including phone scans transferred over USB. Each photo becomes a page.	Изберете снимки от този компютър, включително сканирани документи от телефон, прехвърлени чрез USB. Всяка снимка става отделна страница.
+	Choose profile answer	Избор на отговор от профила
+	Cleaned	След почистване
+	Clear search	Изчистване на търсенето
+	Click a cell or press Tab to move. Review all OCR values before applying the entire grid.	Щракнете върху клетка или натиснете Tab за придвижване. Проверете всички разпознати стойности, преди да приложите цялата мрежа.
+	Click a highlighted box or line. Hold Alt to skip snapping.	Щракнете върху маркирано поле или ред. Задръжте Alt, за да изключите прилепването.
+	Click a highlighted line and type. Enter applies the edit on the original page.	Щракнете върху маркиран ред и въведете текст. Enter прилага промяната върху оригиналната страница.
+	Click a violet text area or a blue cell to edit. Click a teal checkbox to toggle it.	За редактиране щракнете върху виолетова текстова област или синя клетка. Щракнете върху тюркоазено квадратче, за да смените отметката.
+	Click one corner of the text or cell you want to replace.	Щракнете в единия ъгъл на текста или клетката за замяна.
+	Click text on the page to type	Щракнете върху текст на страницата, за да пишете
+	Click the field to choose an option.	Щракнете върху полето, за да изберете опция.
+	Click the field to open certificate signing.	Щракнете върху полето за подписване със сертификат.
+	Click the highlight to type. Press Enter to finish.	Щракнете върху маркираното място и пишете. Натиснете Enter за край.
+	Click the highlighted box if it applies.	Щракнете върху маркираното квадратче, ако е приложимо.
+	Click the opposite corner to finish.	Щракнете в срещуположния ъгъл за край.
+	Close Autopilot	Затваряне на автопилота
+	Close canvas	Затваряне на платното
+	Close studio	Затваряне на студиото
+	Collect pages in any order. If a source changes, remove its old pages and add them again.	Съберете страниците в произволен ред. Ако източникът се промени, премахнете старите му страници и ги добавете отново.
+	Column	Колона
+	Column weight	Относителна ширина на колоната
+	Combined copy opened in a new tab.	Обединеното копие е отворено в нов раздел.
+	Compare page	Сравняване на страница
+	Confirm deletion	Потвърждаване на изтриването
+	Confirm discard	Потвърждаване на отхвърлянето
+	Copy for spreadsheet	Копиране за електронна таблица
+	Copy result	Копиране на резултата
+	Could not read this page.	Страницата не може да се прочете.
+	Could not read this page. Try scanning it again.	Страницата не може да се прочете. Опитайте да я сканирате отново.
+	Could not save changes. Check your entries and local storage.	Промените не са запазени. Проверете въведените данни и локалното хранилище.
+	Create combined copy	Създаване на обединено копие
+	Create editable PDF	Създаване на редактируем PDF
+	Create form fields	Създаване на полета на формуляр
+	Create sharing copy	Създаване на копие за споделяне
+	Current	Текуща версия
+	Current document	Текущ документ
+	Delete block	Изтриване на блок
+	Delete column	Изтриване на колона
+	Delete layout	Изтриване на оформление
+	Delete profile	Изтриване на профил
+	Delete row	Изтриване на ред
+	Delete the encrypted profile? Existing PDFs stay unchanged.	Да се изтрие ли шифрованият профил? Съществуващите PDF файлове няма да се променят.
+	Deskew	Корекция на наклона
+	Detect the paper edges and straighten the photo in a new, flattened PDF. Keep the source tab for its text and forms.	Открийте ръбовете на листа и изправете снимката в нов PDF без интерактивни елементи. Запазете оригиналния раздел за достъп до текста и формулярите.
+	Discard checkpoint	Изтриване на контролна точка
+	Discard draft	Изтриване на черновата
+	Discard this draft?	Да се изтрие ли тази чернова?
+	Discard version	Изтриване на версия
+	Document editor  ·  Offline	Редактор на документи  ·  Офлайн
+	Document reconstruction is unavailable for protected PDFs.	Възстановяването на структурата не е достъпно за защитени PDF файлове.
+	Drag a page number or use the arrows. Each source page appears once.	Плъзнете номера на страница или използвайте стрелките. Всяка изходна страница се показва веднъж.
+	Drag a page to move it or drag blank space to pan. Scroll to zoom. Double-click to focus.	Плъзнете страница, за да я преместите, или празно място, за да изместите платното. Превъртете за мащабиране. Щракнете двукратно за фокус.
+	Drop a PDF anywhere to open it.	Пуснете PDF навсякъде в прозореца, за да го отворите.
+	Each step uses the page numbers after the previous step. All steps share one undo.	Всяка стъпка използва номерацията след предишната. Всички стъпки се отменят заедно.
+	Edit cell	Редактиране на клетка
+	Edit profile	Редактиране на профил
+	Edit scanned text, tables and checkboxes offline	Редактирайте сканиран текст, таблици и отметки офлайн
+	Embedded in the saved PDF	Вграден в запазения PDF
+	Embedded on save	Вграждане при запазване
+	Encrypted	Шифровано
+	Equal widths	Еднаква ширина
+	Estimated or custom font	Приблизителен или избран шрифт
+	Exit focus	Изход от режима на фокус
+	Explore nine offline document tools	Разгледайте девет офлайн инструмента за документи
+	Fields leave original content underneath. Use Redact for sensitive information.	Под полетата остава оригиналното съдържание. За поверителни данни използвайте окончателно заличаване.
+	Files you open in DreamLab PDF appear here.	Тук ще се показват файловете, които отваряте в DreamLab PDF.
+	Find installed font	Търсене на инсталиран шрифт
+	Find missing signature	Търсене на липсващ подпис
+	Find required field	Търсене на задължително поле
+	Fit all	Побиране на всичко
+	Focus	Фокус
+	From clipboard	От клипборда
+	From this PDF	От този PDF
+	From your profile	От профила ви
+	Full width	Пълна ширина
+	Grayscale	Нива на сивото
+	Guide limit reached. Check remaining pages manually.	Лимитът на подсказките е достигнат. Проверете останалите страници ръчно.
+	Guides	Подсказки
+	Guides off	Подсказките са изключени
+	Hide or restore the side panels and floating tools	Скриване или възстановяване на страничните панели и плаващите инструменти
+	Image width	Ширина на изображението
+	Import photos	Импортиране на снимки
+	Import signature	Импортиране на подпис
+	Included values	Включени стойности
+	Includes full PDFs · encrypted for your Windows account	Цели PDF файлове · шифровани за вашия акаунт в Windows
+	Insert column	Вмъкване на колона
+	Insert row	Вмъкване на ред
+	Inspect document	Проверка на документа
+	Items remain. Review the counts above.	Има останали елементи. Проверете броячите по-горе.
+	Join next	Обединяване със следващия
+	Keep a version on each save in this tab	Запазване на версия при всяко записване в този раздел
+	Keep editing	Продължаване на редактирането
+	Keep layout	Запазване на оформлението на страницата
+	Keep manual snapshots in memory only	Ръчните моментни копия да се пазят само в паметта
+	Keep profile	Запазване на профила
+	Keep version	Запазване на версията
+	Layout deleted	Оформлението е изтрито
+	Layout name	Име на оформлението
+	Layout saved	Оформлението е запазено
+	Lift paper shadows and straighten the current page.	Изсветлете сенките върху хартията и изправете текущата страница.
+	Lighten	Изсветляване
+	Link preview · offline	Преглед на връзка · офлайн
+	Load layout	Зареждане на оформление
+	Loading…	Зареждане…
+	Local OCR · check the original	Локално разпознаване · сравнете с оригинала
+	Locate	Намиране
+	Manual corners	Ръчно задаване на ъглите
+	Margins	Полета на страницата
+	Match scan	Съгласуване със сканирания образ
+	Memory	Памет
+	Merge down	Обединяване с долната
+	Merge right	Обединяване с дясната
+	More instructions	Още указания
+	Move the last two pages to the front then rotate them left	Преместете последните две страници в началото и ги завъртете наляво
+	Name or date · YYYY-MM-DD	Име или дата · ГГГГ-ММ-ДД
+	New PDF	Нов PDF
+	New line may run into nearby content. Shorten it or use a fitted field.	Новият ред може да застъпи съседно съдържание. Съкратете го или използвайте поле с автоматично напасване.
+	New order by original page number · ′ marks a copy	Нов ред по оригиналните номера на страниците · ′ означава копие
+	Next	Напред
+	No clear paper edges. Try manual corners.	Ръбовете на листа не са ясни. Задайте ъглите ръчно.
+	No connection made. Check the full address before opening it.	Не е установена връзка. Проверете целия адрес, преди да го отворите.
+	No fields detected. Use the toolbar to place text or marks manually.	Няма открити полета. Добавете ръчно текст или знаци от лентата с инструменти.
+	No matching versions.	Няма съответстващи версии.
+	No unsigned fields found so far. Check scanned pages visually.	Засега няма открити неподписани полета. Прегледайте сканираните страници визуално.
+	Numbers show PDF order. Moving a page changes only its position until you choose Order by rows.	Номерата показват реда в PDF. Плъзгането променя само позицията на страницата, докато не изберете „По редове“.
+	OCR unavailable. Check your Windows language pack or local OCR models.	Разпознаването е недостъпно. Проверете езиковия пакет на Windows или локалните модели за OCR.
+	Offline	Офлайн
+	Offline  ·  On this device	Офлайн  ·  На това устройство
+	Oldest first	Първо най-старите
+	Only standalone numbers with a decimal point or whole units. Check the values before using the sum.	Само отделни цели числа или числа с десетична точка. Проверете стойностите, преди да използвате сумата.
+	Open a PDF first.	Първо отворете PDF.
+	Open a PDF to start reading.	Отворете PDF, за да започнете четенето.
+	Open a PDF to use these tools.	Отворете PDF, за да използвате тези инструменти.
+	Open an unprotected editable PDF to use these tools.	Отворете незащитен PDF с разрешено редактиране, за да използвате тези инструменти.
+	Open cleaned page	Отваряне на почистената страница
+	Open document	Отваряне на документ
+	Open documents	Отворени документи
+	Open infinite canvas	Отваряне на безкрайно платно
+	Open reviewed copy	Отваряне на провереното копие
+	Open saved copy	Отваряне на запазеното копие
+	Open snapshot copy	Отваряне на дубликат на моментното копие
+	Order by rows	По редове
+	Original	Оригинал
+	Original PDF text	Оригинален текст на PDF
+	Other documents and unsaved copies	Други документи и незапазени копия
+	PDF field	Поле в PDF
+	Page break	Нова страница
+	Page commands need an editable, unsigned PDF.	Командите за страници изискват неподписан PDF с разрешено редактиране.
+	Page order	Ред на страниците
+	Pages scanned	Сканирани страници
+	Pause	Пауза
+	Permanently discard this checkpoint?	Да се изтрие ли окончателно тази контролна точка?
+	Place page	Поставяне на страница
+	Portable PDF font	Преносим PDF шрифт
+	Preparing document…	Подготовка на документа…
+	Preview cleanup	Преглед на почистването
+	Preview steps	Преглед на стъпките
+	Previous	Назад
+	Previous field	Предишно поле
+	Processing locally…	Локална обработка…
+	Profile unavailable. Sign in to the original Windows account or restore the encrypted file.	Профилът е недостъпен. Влезте в първоначалния акаунт в Windows или възстановете шифрования файл.
+	Protected or unavailable for assembly	Защитено или недостъпно за сглобяване
+	Read aloud	Четене на глас
+	Read this page	Прочитане на тази страница
+	Reading page	Четене на страница
+	Reading text and finding cells on this device…	Разчитане на текст и търсене на клетки на това устройство…
+	Rebuild document	Възстановяване на структурата на документа
+	Rechecked copy · remaining items	Повторно проверено копие · оставащи елементи
+	Redo change	Връщане на промяната
+	Reduced to fit · minimum	Намалено за побиране · минимум
+	Reflow paragraph	Пренареждане на абзаца
+	Remove column	Премахване на колона
+	Remove from canvas	Премахване от платното
+	Remove row	Премахване на ред
+	Repeat header	Повтаряне на заглавния ред
+	Replace current canvas	Замяна на текущото платно
+	Replace layout	Замяна на оформлението
+	Replace scan pixels · selectable text	Замяна на пикселите на сканирания образ · избираем текст
+	Required by PDF	Задължително според PDF
+	Rescan page	Повторно сканиране на страницата
+	Restore a checkpoint as a copy or compare changed fields.	Възстановете контролна точка като копие или сравнете променените полета.
+	Restore earlier value	Възстановяване на предишната стойност
+	Restructure table	Промяна на структурата на таблицата
+	Restructuring needs an intact rectangular grid of up to 96 cells.	За промяна на структурата е нужна цяла правоъгълна мрежа с до 96 клетки.
+	Resume	Продължаване
+	Resume document	Продължаване на работата по документа
+	Retry	Нов опит
+	Return to guide	Към подсказките
+	Return to scan	Връщане към сканираната страница
+	Return to the page to adjust the corners on this document.	Върнете се на страницата, за да коригирате ъглите на документа.
+	Review form fields offline, one at a time	Преглеждайте полетата на формуляра едно по едно офлайн
+	Review remaining	Преглед на останалите
+	Review skipped	Преглед на пропуснатите
+	Reviewed	Прегледани
+	Rotate page and repeat OCR	Завъртане на страницата и повторно разпознаване
+	Row down	Ред надолу
+	Row up	Ред нагоре
+	Run steps	Изпълнение на стъпките
+	Save a copy to keep the original. Use Redact for sensitive information.	Запазете копие, за да съхраните оригинала. За поверителни данни използвайте окончателно заличаване.
+	Save font	Запазване на шрифт
+	Save layout	Запазване на оформлението
+	Save profile	Запазване на профил
+	Saved layouts	Запазени оформления
+	Saved on this device	Запазено на това устройство
+	Saved signatures	Запазени подписи
+	Scanning…	Сканиране…
+	Select missed area	Избор на пропусната област
+	Select text on the page or paste a date, amounts or table below.	Изберете текст на страницата или поставете по-долу дата, суми или таблица.
+	Separate columns with tabs or | and rows with new lines.	Разделяйте колоните с табулация или |, а редовете с нов ред.
+	Set PDF order from left to right, then top to bottom	Подреждане на PDF отляво надясно и отгоре надолу
+	Set up profile	Настройване на профил
+	Show or hide guides. Teal squares count suggested checks. Violet lines count writing areas.	Показване или скриване на подсказките. Тюркоазените квадрати означават предложени отметки, а виолетовите линии — места за писане.
+	Sign here	Подпишете тук
+	Skip	Пропускане
+	Snapshot	Моментно копие
+	Source PDF font	Шрифт на изходния PDF
+	Source changed	Източникът е променен
+	Source changed or closed	Източникът е променен или затворен
+	Source text keeps its PDF font when supported. Checkboxes stay interactive.	Ако шрифтът на PDF се поддържа, оригиналният текст го запазва. Квадратчетата остават интерактивни.
+	Speech unavailable. Check your installed Windows voice.	Говорът е недостъпен. Проверете инсталирания глас в Windows.
+	Split cell	Разделяне на клетка
+	Split columns at tabs or two spaces. Formula-like cells are escaped.	Разделяне на колоните при табулация или два интервала. Клетките, подобни на формули, се защитават от изпълнение.
+	Split rows	Разделяне на редове
+	Split vertical merges before moving or resizing the grid.	Разделете вертикално обединените клетки, преди да преместите мрежата или да промените размера ѝ.
+	Stop reading	Спиране на четенето
+	Straighten a copy	Изправяне на копие
+	Straightened copy opened. Review its edges before saving.	Изправеното копие е отворено. Проверете ръбовете преди запазване.
+	Suggested area	Предложена област
+	Table cells	Клетки на таблицата
+	Table restructuring requires local OCR to preserve existing cell text.	За да се запази текстът на клетките при промяна на структурата на таблицата, е нужно локално разпознаване.
+	Text areas	Текстови области
+	Text size	Размер на текста
+	Text to table	Преобразуване на текст в таблица
+	The new PDF may retain source attachments. Signatures do not carry over as valid signatures.	Новият PDF може да запази оригиналните прикачени файлове. Подписите няма да останат валидни.
+	The next block starts on a new page.	Следващият блок започва на нова страница.
+	The reader is unavailable for protected documents.	Четенето на глас е недостъпно за защитени документи.
+	This PDF restricts copying.	Копирането е ограничено в този PDF.
+	This file carries an editable layout. Export a flattened copy before sharing.	Файлът съдържа редактируемо оформление. Преди споделяне експортирайте копие без интерактивни елементи.
+	Tidy grid	Подравняване по мрежата
+	Try $45.25 and $29.00 or 2027-01-18	Опитайте $45.25 и $29.00 или 2027-01-18
+	Try one of these examples, then adjust the page numbers.	Изпробвайте един от примерите и променете номерата на страниците.
+	Turn left	Завъртане наляво
+	Turn right	Завъртане надясно
+	Type in English. Join actions with “then” or use a separate line for each step.	Пишете на английски. Свързвайте действията с „then“ или пишете всяка стъпка на отделен ред.
+	Undo change	Отмяна на промяната
+	Undo command	Отмяна на командата
+	Use a field instead	Използване на поле вместо това
+	Use an unsigned copy and apply any pending redactions first.	Използвайте неподписано копие и първо приложете всички чакащи заличавания.
+	Use profile answer	Използване на отговор от профила
+	Use selection	Използване на избраното
+	Use tabs or | between columns and a new line for each row.	Разделяйте колоните с табулация или | и започвайте всеки ред на нов ред.
+	Use this answer	Използване на този отговор
+	Writing area	Място за писане
+	amounts	суми
+	possible signature lines to check	възможни редове за подпис за проверка
+	required PDF fields appear empty	задължителни полета в PDF изглеждат празни
+	reviewed	прегледани
+	skipped	пропуснати
+	unsigned PDF signature fields	неподписани полета за подпис в PDF
+	versions	версии
+	words	думи
+	↑ Merged	↑ Обединено

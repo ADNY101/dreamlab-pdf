@@ -365,6 +365,44 @@ pub(crate) fn signature_entries(ui: &mut egui::Ui, app: &mut crate::DreamLabPdfA
     command
 }
 
+/// Fit the original signature proportionally inside a detected blank, in PDF coordinates.
+fn fit_signature(edit: &mut Edit, [l, b, r, t]: [f64; 4]) {
+    let fit = |[x, y, u, v]: [f64; 4]| {
+        let scale = ((r - l - 3.0) / (u - x).max(0.01)).min((t - b - 2.0) / (v - y).max(0.01)).min(1.0).max(0.0);
+        let dx = (l + r - (x + u) * scale) * 0.5;
+        let dy = (b + t - (y + v) * scale) * 0.5;
+        (scale, dx, dy)
+    };
+    let resize = |rect: &mut [f64; 4]| {
+        let [x, y, u, v] = *rect;
+        let (s, dx, dy) = fit(*rect);
+        *rect = [x * s + dx, y * s + dy, u * s + dx, v * s + dy];
+    };
+    match edit {
+        Edit::Batch { edits, .. } => {
+            for item in edits {
+                fit_signature(item, [l, b, r, t]);
+            }
+        }
+        Edit::AddCustomStamp { rect, .. } => resize(rect),
+        Edit::AddAnnotation(a) => match &mut a.shape {
+            Shape::TypedSignature { rect, .. } => resize(rect),
+            Shape::Signature { strokes } => {
+                let bounds = strokes
+                    .iter()
+                    .flatten()
+                    .fold([f64::MAX, f64::MAX, f64::MIN, f64::MIN], |[x, y, u, v], p| [x.min(p[0]), y.min(p[1]), u.max(p[0]), v.max(p[1])]);
+                let (s, dx, dy) = fit(bounds);
+                for p in strokes.iter_mut().flatten() {
+                    *p = [p[0] * s + dx, p[1] * s + dy];
+                }
+            }
+            _ => {}
+        },
+        _ => {}
+    }
+}
+
 /// Preview and clicks with a Fill & Sign tool on one page.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn page_input(
@@ -380,26 +418,66 @@ pub(crate) fn page_input(
     preview: &mut Option<(SavedSig, egui::TextureHandle)>,
     author: &str,
     date_text: &Result<String, String>,
+    snap: Option<[f64; 4]>,
 ) -> Option<FillAction> {
     let pointer = ui.input(|i| i.pointer.hover_pos())?;
     if !resp.contains_pointer() || !xf.rect.contains(pointer) {
         return None;
     }
     let p = info.pages.get(page)?;
-    let at = to_user(xf, info, page, pointer);
+    let at = if let Some([l, b, r, t]) = snap {
+        [if matches!(tool, FillTool::Text | FillTool::Date) { l + 1.0 } else { (l + r) * 0.5 }, (b + t) * 0.5]
+    } else {
+        to_user(xf, info, page, pointer)
+    };
+    let size = snap.map_or(12.0, |[l, b, r, t]| ((r - l).min(t - b) * 0.88).clamp(4.0, 24.0));
     let saved = match tool {
         FillTool::Signature => signature,
         FillTool::Initials => initials,
         _ => None,
     };
+    let mut placement = saved.and_then(|sig| place(page, p, at, sig, tool == FillTool::Initials, author));
+    if let (Some(edit), Some(rect)) = (&mut placement, snap) {
+        fit_signature(edit, rect);
+    }
     if let Some(SavedSig::Image(image)) = saved {
-        if let Some(rect) = image.rect(p, at, tool == FillTool::Initials) {
+        if let Some(Edit::Batch { edits, .. }) = &placement
+            && let Some(Edit::AddCustomStamp { rect, .. }) = edits.first()
+        {
             let tex = image_texture(ui, image, preview);
-            xf.paint_user_image(ui.painter(), tex, p, rect, i64::from(p.rotation), Color32::WHITE);
+            xf.paint_user_image(ui.painter(), tex, p, *rect, i64::from(p.rotation), Color32::WHITE);
             ui.ctx().set_cursor_icon(egui::CursorIcon::None);
         }
     } else {
         ui.ctx().set_cursor_icon(if tool == FillTool::Text { egui::CursorIcon::Text } else { egui::CursorIcon::Crosshair });
+        let ink = Stroke::new(1.6, Color32::from_rgba_unmultiplied(22, 74, 162, 205));
+        let painter = ui.painter().with_clip_rect(xf.rect.intersect(ui.clip_rect()));
+        let screen = |[x, y]: [f64; 2]| {
+            let [vx, vy] = p.user_to_view(x as f32, y as f32);
+            xf.norm_to_screen(vx / xf.pw, vy / xf.ph)
+        };
+        if tool == FillTool::Check {
+            let [x, y] = at;
+            let radius = size * 0.5;
+            let target = xf.user_rect(info, page, [x - radius, y - radius, x + radius, y + radius].map(|v| v as f32));
+            crate::icons::paint(ui, target, "check", target.width(), ink.color);
+        } else if let Some(Edit::AddAnnotation(annotation)) = &placement {
+            // Preview the very same transformed paths used by the PDF annotation.
+            match &annotation.shape {
+                Shape::Signature { strokes } => {
+                    for stroke in strokes {
+                        painter.add(egui::Shape::line(stroke.iter().copied().map(screen).collect(), ink));
+                    }
+                }
+                Shape::TypedSignature { rect: [x, y, right, top], contours } => {
+                    for contour in contours {
+                        let points = contour.iter().map(|[u, v]| screen([x + u * (right - x), y + v * (top - y)])).collect();
+                        painter.add(egui::Shape::closed_line(points, ink));
+                    }
+                }
+                _ => {}
+            }
+        }
     }
     if !resp.clicked() {
         return None;
@@ -416,16 +494,16 @@ pub(crate) fn page_input(
             Err(why) => FillAction::Refused(why.clone()),
         }),
         FillTool::Signature => match signature {
-            Some(s) => place(page, p, at, s, false, author).map(|e| FillAction::Signature(Box::new(e))),
+            Some(_) => placement.map(|e| FillAction::Signature(Box::new(e))),
             None => Some(FillAction::CreateSignature),
         },
         FillTool::Initials => match initials {
-            Some(s) => place(page, p, at, s, true, author).map(|e| FillAction::Signature(Box::new(e))),
+            Some(_) => placement.map(|e| FillAction::Signature(Box::new(e))),
             None => Some(FillAction::CreateInitials),
         },
         mark => {
             let mark = mark.mark()?;
-            let (w, h) = if mark == FillMark::Line { (36.0, 4.0) } else { (12.0, 12.0) };
+            let (w, h) = if mark == FillMark::Line { (36.0, 4.0) } else { (size, size) };
             let rect = [at[0] - w / 2.0, at[1] - h / 2.0, at[0] + w / 2.0, at[1] + h / 2.0];
             Some(FillAction::Edit(Box::new(new(page, Shape::Mark { rect, mark }, String::new(), author))))
         }
@@ -611,12 +689,17 @@ fn image_preview(ui: &egui::Ui, rect: egui::Rect, image: &SignatureImage, cache:
 
 fn pad_buttons(ui: &mut egui::Ui, d: &mut SigDraft) -> (bool, bool) {
     ui.add_space(10.0);
+    ui.label(tl!("After Apply, click the page to place it. Drag a corner to resize."));
     let (mut apply, mut cancel) = (false, false);
     ui.horizontal(|ui| {
         if ui.button(tl!("Clear")).clicked() {
-            d.strokes.clear();
-            d.text.clear();
-            d.image = None;
+            if d.image_mode {
+                d.image = None;
+            } else if d.drawing {
+                d.strokes.clear();
+            } else {
+                d.text.clear();
+            }
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let ready = d.ready();

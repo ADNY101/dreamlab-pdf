@@ -73,6 +73,48 @@ fn typing_into_a_text_field_and_tabbing_on() {
 }
 
 #[test]
+fn autopilot_reviews_existing_fields_without_changing_values() {
+    use egui_kittest::kittest::Queryable;
+    let mut h = harness();
+    let zoom = h.state().views[0].zoom;
+    h.get_by_label("Autopilot").click();
+    h.run_steps(8);
+    h.get_by_label("Locate");
+    if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+        h.render().unwrap().save(std::path::PathBuf::from(dir).join("Autopilot.png")).unwrap();
+    }
+    h.get_by_label("Skip").click();
+    h.run_steps(4);
+    h.get_by_label("Review skipped").click();
+    h.run_steps(4);
+    h.get_by_label("Reviewed").click();
+    h.run_steps(4);
+    assert!(h.query_by_label("Review skipped").is_none());
+    h.get_by_label("Close Autopilot").click();
+    h.run_steps(4);
+    assert_eq!(zoom, h.state().views[0].zoom);
+    assert!(value(&h, "agree").is_empty());
+    assert!(value(&h, "name").is_empty());
+}
+
+#[test]
+fn checkmark_tool_toggles_native_field_without_stamping() {
+    use egui_kittest::kittest::Queryable;
+    let mut h = harness();
+    h.get_by_label("Fill and Sign").click();
+    h.run_steps(4);
+    h.state_mut().execute("sign.fill.check");
+    h.run_steps(2);
+    let count = |app: &DreamLabPdfApp| app.session.get(app.views[0].id).unwrap().info.annotations.len();
+    let before = count(h.state());
+    click_field(&mut h, "agree", 0);
+    assert_eq!(value(&h, "agree"), ["Yes"]);
+    click_field(&mut h, "agree", 0);
+    assert!(value(&h, "agree").is_empty());
+    assert_eq!(count(h.state()), before);
+}
+
+#[test]
 fn check_boxes_radios_and_choices() {
     let mut h = harness();
     click_field(&mut h, "agree", 0);

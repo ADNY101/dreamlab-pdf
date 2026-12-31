@@ -24,6 +24,8 @@ pub mod js;
 pub mod links;
 pub mod ocr;
 pub mod optimizer;
+mod scan_replace;
+pub use scan_replace::repair_scan_region;
 pub mod signature_image;
 mod upright_image;
 pub mod xfa;
@@ -349,6 +351,10 @@ impl Document {
     /// Edit a PDF ▸ Edit text: the lines of existing text on `page` (0-based).
     pub fn text_lines(&self, page: usize) -> Vec<dreamlab_pdf_edit::TextLine> {
         self.editor.as_ref().and_then(|e| dreamlab_pdf_edit::text_lines(&e.cos, page).ok()).unwrap_or_default()
+    }
+    /// Read visible lines, including the typeset text in DreamFlow form XObjects.
+    pub fn reading_lines(&self, page: usize) -> Vec<dreamlab_pdf_edit::TextLine> {
+        self.editor.as_ref().and_then(|e| dreamlab_pdf_edit::text::reading_lines(&e.cos, page).ok()).unwrap_or_default()
     }
 
     /// Add alternate text: the figures, in document order.
@@ -780,6 +786,15 @@ impl Protection {
 /// Edits that can be applied to a document. Page indices are 0-based.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Edit {
+    /// Replace scanned pixels and place the typeset replacement in one undo step.
+    ReplaceScanText {
+        page: usize,
+        rect: [f64; 4],
+        paper: [u8; 3],
+        ink: [u8; 3],
+        grid: bool,
+        layer: Arc<Vec<u8>>,
+    },
     RotatePages {
         pages: Vec<usize>,
         degrees: i64,
@@ -1218,6 +1233,7 @@ impl Edit {
             Edit::InsertBlankPage { .. } => "Insert blank page".into(),
             Edit::DuplicatePages { pages } => plural("Duplicate page", pages.len()),
             Edit::ReplacePages { pages, .. } => plural("Replace page", pages.len()),
+            Edit::ReplaceScanText { .. } => "Replace scanned text".into(),
             Edit::SetPageBox { pages, which: PageBox::Crop, .. } => plural("Crop page", pages.len()),
             Edit::SetPageBox { .. } => "Set page boxes".into(),
             Edit::SetInfo { key, .. } => format!("Change {key}"),
@@ -1445,6 +1461,7 @@ fn check_permission(edit: &Edit, p: &dreamlab_pdf_cos::Permissions) -> Result<()
         | Edit::EditTextLine { .. }
         | Edit::EditTextBlock { .. }
         | Edit::EditPageImage { .. }
+        | Edit::ReplaceScanText { .. }
         | Edit::Flatten { .. }
         | Edit::FlattenFillSign => {
             if p.modify() {
@@ -1696,6 +1713,7 @@ fn run_edit(doc: &mut dreamlab_pdf_cos::Document, edit: &Edit, cx: &mut EditCtx)
         Edit::AddOcrText { page, words } => {
             dreamlab_pdf_edit::stamp(doc, *page, "OCR", dreamlab_pdf_ocr::text_layer(words))?;
         }
+        Edit::ReplaceScanText { page, rect, paper, ink, grid, layer } => scan_replace::apply(doc, *page, *rect, *paper, *ink, *grid, layer)?,
         Edit::EditPageImage { page, index, change } => {
             let img = dreamlab_pdf_edit::page_images(doc, *page)?
                 .into_iter()

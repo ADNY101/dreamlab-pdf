@@ -156,7 +156,7 @@ DreamLab PDF is a clean-room implementation. Its behaviour comes from the ISO 32
 
 ## Get started
 
-You need a recent stable Rust toolchain (1.95 or newer for the desktop app).
+You need a recent stable Rust toolchain (1.90 or newer).
 
 ```sh
 git clone https://github.com/mad10188/dreamlab-pdf
@@ -179,14 +179,6 @@ build input:
 git clone https://github.com/storytold/craft-fonts ../craft-fonts
 CRAFT_FONTS_DIR=../craft-fonts cargo run --release -p dreamlab-pdf -- some.pdf
 ```
-
-### Windows installer (setup.exe)
-
-`packaging/windows/build-setup.sh` cross-compiles the app for Windows x64 from Linux (MinGW-w64) and
-packages it with NSIS as `dist/release/dreamlab-pdf-<ver>-windows-x64-setup.exe`: per-machine install,
-Start Menu and optional desktop shortcut, PDF handler registration, "Create PDF" on images, optional
-OCR model download and optional CLI on PATH, with a clean uninstaller. Silent install:
-`setup.exe /S [/NODESKTOP] [/NOOCR] [/CLIPATH] [/D=C:\Path]`; silent removal: `uninstall.exe /S`.
 
 Packaging scripts for every platform (MSI, DMG, AppImage, Flatpak, `.deb`, `.rpm`, FreeBSD, web) are in
 [`packaging/`](packaging/). Logs, environment variables and other development notes are in

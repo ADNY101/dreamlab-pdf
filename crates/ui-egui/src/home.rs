@@ -9,40 +9,128 @@ use crate::{DreamLabPdfApp, LeftPanel, icons, panels::human_size, widgets};
 
 const RECOMMENDED: [&str; 5] = ["organize", "comment", "form", "edit", "protect"];
 
+fn launch(app: &mut DreamLabPdfApp, ui: &mut egui::Ui) {
+    use egui::{Color32, RichText};
+    let ink = Color32::from_rgb(31, 29, 73);
+    let mint = Color32::from_rgb(105, 236, 211);
+    egui::Frame::NONE.fill(ink).corner_radius(CornerRadius::same(18)).inner_margin(22).show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        let bounds = ui.available_rect_before_wrap();
+        if bounds.width() > 520.0 {
+            let start = bounds.left() + (bounds.width() * 0.48).max(355.0);
+            for row in 0..36 {
+                let k = row as f32 / 35.0;
+                let points = (0..=96)
+                    .map(|i| {
+                        let f = i as f32 / 96.0;
+                        let x = start + f * (bounds.right() - start + 15.0);
+                        let y = bounds.top() + 51.0 + ((f * 6.7 + k * 2.6).sin() * 38.0 + (k - 0.5) * 44.0) * (0.2 + 0.8 * f);
+                        egui::pos2(x, y)
+                    })
+                    .collect();
+                let color = Color32::from_rgba_unmultiplied((166.0 - 96.0 * k) as u8, (111.0 + 126.0 * k) as u8, 242, 165);
+                ui.painter().add(egui::Shape::line(points, Stroke::new(1.0, color)));
+            }
+        }
+        ui.label(RichText::new("1.0 RC2   /   OFFLINE WORKSPACE").font(theme::semibold(11.)).color(mint));
+        ui.label(RichText::new(tl!("Welcome to DreamLab PDF")).font(theme::semibold(24.0)).color(Color32::WHITE));
+        ui.label(RichText::new(tl!("Drop a PDF anywhere to open it.")).font(theme::regular(14.0)).color(Color32::from_rgb(211, 215, 250)));
+        ui.add_space(14.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().button_padding = vec2(16.0, 8.0);
+            for (n, label) in [tl!("Open file"), tl!("New PDF"), tl!("Combine files")].into_iter().enumerate() {
+                let text = RichText::new(label).font(theme::semibold(13.0)).color(if n == 0 { ink } else { Color32::WHITE });
+                let button =
+                    egui::Button::new(text).fill(if n == 0 { mint } else { Color32::from_rgb(65, 58, 118) }).stroke(Stroke::NONE).corner_radius(9);
+                if ui.add(button).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                    match n {
+                        0 => app.open_dialog(),
+                        1 => {
+                            app.execute("create.blank");
+                        }
+                        _ => {
+                            app.execute("page.combine");
+                        }
+                    }
+                }
+            }
+        });
+    });
+}
+
 pub fn show(app: &mut DreamLabPdfApp, ui: &mut egui::Ui) {
     let t = Tokens::get(ui.ctx());
     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
         egui::Frame::NONE.inner_margin(egui::Margin { left: 36, right: 36, top: 28, bottom: 28 }).show(ui, |ui| {
-            ui.label(egui::RichText::new(tl!("Welcome to DreamLab PDF")).font(theme::semibold(24.0)));
-            ui.label(
-                egui::RichText::new(tl!("An open-source PDF workbench — local, private, and scriptable."))
-                    .color(t.text_muted)
-                    .font(theme::regular(14.0)),
-            );
-            ui.add_space(14.0);
-            egui::Frame::NONE
-                .fill(t.card)
-                .stroke(Stroke::new(1.0, t.border))
-                .corner_radius(CornerRadius::same(12))
-                .inner_margin(egui::Margin::same(14))
-                .show(ui, |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.horizontal(|ui| {
-                        widgets::app_mark(ui, 28.0);
-                        ui.vertical(|ui| {
-                            ui.label(egui::RichText::new(tl!("Help and feedback")).font(theme::semibold(15.0)));
-                            ui.label(
-                                egui::RichText::new(tl!("Report problems, request features and follow development on GitHub.")).color(t.text_muted),
-                            );
-                        });
+            launch(app, ui);
+            ui.add_space(26.0);
+            let mut clear = false;
+            ui.horizontal(|ui| {
+                ui.label(egui::RichText::new(tl!("Recent")).font(theme::semibold(17.0)));
+                if !app.recent.is_empty() {
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let resp = widgets::ghost_button(ui, "trash-2", tl!("Clear"));
+                        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tl!("Clear Recent Files")));
+                        clear = resp.on_hover_text(tl!("Clear Recent Files")).clicked();
                     });
-                    ui.add_space(8.0);
-                    if let Some(cmd) = widgets::community_links(ui) {
-                        app.execute(cmd);
+                }
+            });
+            ui.add_space(8.0);
+            if app.recent.is_empty() {
+                ui.label(egui::RichText::new(tl!("Files you open in DreamLab PDF appear here.")).color(t.text_muted));
+            }
+            let mut open = None;
+            let mut remove = None;
+            for r in &app.recent {
+                let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::click());
+                resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &r.name));
+                // The row, not its response: the pointer stays "in" the row over its remove button.
+                let hovered = ui.rect_contains_pointer(rect);
+                if !hovered {
+                    ui.painter().rect_filled(rect, CornerRadius::same(8), t.card);
+                }
+                if hovered {
+                    ui.painter().rect_filled(rect, CornerRadius::same(8), t.hover);
+                    // Remove just this file from the list (#430); the file itself is untouched.
+                    let x_rect = Rect::from_center_size(rect.right_center() - vec2(26.0, 0.0), vec2(28.0, 28.0));
+                    let x = ui.interact(x_rect, ui.id().with(("remove-recent", &r.path)), Sense::click());
+                    let label = crate::i18n::fmt(tl!("Remove {name} from Recent"), &[("name", &r.name)]);
+                    x.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &label));
+                    if x.hovered() {
+                        ui.painter().rect_filled(x_rect, CornerRadius::same(6), t.pressed);
                     }
-                });
-            ui.add_space(22.0);
-
+                    icons::paint(ui, x_rect.shrink(6.0), "x", 16.0, t.icon);
+                    if x.on_hover_text(tl!("Remove from Recent")).clicked() {
+                        remove = Some(r.path.clone());
+                    }
+                }
+                icons::paint(ui, Rect::from_min_size(rect.min + vec2(10.0, 11.0), vec2(24.0, 24.0)), "file-text", 22.0, t.accent_text);
+                // Room on the right for the remove button.
+                let detail = ui.painter().text(
+                    rect.right_center() - vec2(48.0, 0.0),
+                    Align2::RIGHT_CENTER,
+                    format!("{} {}  ·  {}", r.pages, tl!("pages"), human_size(r.size)),
+                    theme::regular(12.0),
+                    t.text_muted,
+                );
+                // The name and path stop short of the page count; hovering shows the whole path.
+                let width = detail.left() - 16.0 - (rect.left() + 46.0);
+                widgets::row_text(ui, rect.min + vec2(46.0, 15.0), crate::bidi::visual(&r.name), theme::medium(13.5), t.text, width);
+                widgets::row_text(ui, rect.min + vec2(46.0, 32.0), crate::bidi::visual(&r.path), theme::regular(11.0), t.text_faint, width);
+                if resp.on_hover_text(&r.path).clicked() {
+                    open = Some(r.path.clone());
+                }
+            }
+            if let Some(p) = open {
+                app.open_recent(&p);
+            }
+            if let Some(p) = remove {
+                app.recent.retain(|r| r.path != p);
+            }
+            if clear {
+                app.execute("file.clear_recent");
+            }
+            ui.add_space(20.0);
             egui::Frame::NONE
                 .fill(t.card)
                 .stroke(Stroke::new(1.0, t.border))
@@ -52,11 +140,13 @@ pub fn show(app: &mut DreamLabPdfApp, ui: &mut egui::Ui) {
                     ui.set_width(ui.available_width());
                     ui.label(egui::RichText::new(tl!("Recommended tools")).font(theme::semibold(15.0)));
                     ui.add_space(10.0);
+                    let columns = ((ui.available_width() + 14.0) / 190.0).floor().clamp(1.0, 5.0);
+                    let card_width = ((ui.available_width() + 14.0) / columns - 14.0).floor();
                     ui.horizontal_wrapped(|ui| {
                         ui.spacing_mut().item_spacing = vec2(14.0, 14.0);
                         for id in RECOMMENDED {
                             let Some(g) = catalog::group(id) else { continue };
-                            let (rect, resp) = ui.allocate_exact_size(vec2(190.0, 104.0), Sense::click());
+                            let (rect, resp) = ui.allocate_exact_size(vec2(card_width, 108.0), Sense::click());
                             resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tl!(g.label)));
                             let fill = if resp.hovered() { t.hover } else { t.card };
                             ui.painter().rect(rect, CornerRadius::same(10), fill, Stroke::new(1.0, t.divider), egui::StrokeKind::Inside);
@@ -89,103 +179,23 @@ pub fn show(app: &mut DreamLabPdfApp, ui: &mut egui::Ui) {
                             let resp = if title_elided || blurb_elided { resp.on_hover_text(format!("{}\n{blurb}", tl!(g.label))) } else { resp };
                             if resp.clicked() {
                                 app.left = LeftPanel::Tool(g.id);
-                                app.left_open = true;
+                                app.mode = crate::Mode::AllTools;
+                                app.reveal_tools();
                             }
-                        }
-                        let (rect, resp) = ui.allocate_exact_size(vec2(170.0, 104.0), Sense::click());
-                        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tl!("Open file")));
-                        ui.painter().rect(
-                            rect,
-                            CornerRadius::same(10),
-                            if resp.hovered() { t.hover } else { t.pasteboard },
-                            Stroke::new(1.0, t.divider),
-                            egui::StrokeKind::Inside,
-                        );
-                        icons::paint(ui, Rect::from_center_size(rect.center() - vec2(0.0, 16.0), vec2(28.0, 28.0)), "folder-open", 26.0, t.icon);
-                        ui.painter().text(rect.center() + vec2(0.0, 22.0), Align2::CENTER_CENTER, tl!("Open file"), theme::semibold(13.0), t.text);
-                        if resp.clicked() {
-                            app.open_dialog();
                         }
                     });
                 });
-
             #[cfg(not(target_arch = "wasm32"))]
             {
                 ui.add_space(26.0);
                 crate::folders_ui::section(app, ui);
             }
 
-            ui.add_space(26.0);
-            let mut clear = false;
-            ui.horizontal(|ui| {
-                ui.label(egui::RichText::new(tl!("Recent")).font(theme::semibold(17.0)));
-                if !app.recent.is_empty() {
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let resp = widgets::ghost_button(ui, "trash-2", tl!("Clear"));
-                        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tl!("Clear Recent Files")));
-                        clear = resp.on_hover_text(tl!("Clear Recent Files")).clicked();
-                    });
-                }
-            });
-            ui.add_space(8.0);
-            if app.recent.is_empty() {
-                ui.label(egui::RichText::new(tl!("Files you open in DreamLab PDF appear here. Drop a PDF anywhere to open it.")).color(t.text_muted));
+            ui.add_space(18.0);
+            ui.label(egui::RichText::new(tl!("Help and feedback")).font(theme::semibold(15.0)));
+            if let Some(cmd) = widgets::community_links(ui) {
+                app.execute(cmd);
             }
-            let mut open = None;
-            let mut remove = None;
-            for r in &app.recent {
-                let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 46.0), Sense::click());
-                resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &r.name));
-                // The row, not its response: the pointer stays "in" the row over its remove button.
-                let hovered = ui.rect_contains_pointer(rect);
-                if hovered {
-                    ui.painter().rect_filled(rect, CornerRadius::same(8), t.hover);
-                    // Remove just this file from the list (#430); the file itself is untouched.
-                    let x_rect = Rect::from_center_size(rect.right_center() - vec2(26.0, 0.0), vec2(28.0, 28.0));
-                    let x = ui.interact(x_rect, ui.id().with(("remove-recent", &r.path)), Sense::click());
-                    let label = crate::i18n::fmt(tl!("Remove {name} from Recent"), &[("name", &r.name)]);
-                    x.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &label));
-                    if x.hovered() {
-                        ui.painter().rect_filled(x_rect, CornerRadius::same(6), t.pressed);
-                    }
-                    icons::paint(ui, x_rect.shrink(6.0), "x", 16.0, t.icon);
-                    if x.on_hover_text(tl!("Remove from Recent")).clicked() {
-                        remove = Some(r.path.clone());
-                    }
-                }
-                icons::paint(
-                    ui,
-                    Rect::from_min_size(rect.min + vec2(10.0, 11.0), vec2(24.0, 24.0)),
-                    "file-text",
-                    22.0,
-                    egui::Color32::from_rgb(0xE0, 0x3E, 0x3E),
-                );
-                // Room on the right for the remove button.
-                let detail = ui.painter().text(
-                    rect.right_center() - vec2(48.0, 0.0),
-                    Align2::RIGHT_CENTER,
-                    format!("{} {}  ·  {}", r.pages, tl!("pages"), human_size(r.size)),
-                    theme::regular(12.0),
-                    t.text_muted,
-                );
-                // The name and path stop short of the page count; hovering shows the whole path.
-                let width = detail.left() - 16.0 - (rect.left() + 46.0);
-                widgets::row_text(ui, rect.min + vec2(46.0, 15.0), crate::bidi::visual(&r.name), theme::medium(13.5), t.text, width);
-                widgets::row_text(ui, rect.min + vec2(46.0, 32.0), crate::bidi::visual(&r.path), theme::regular(11.0), t.text_faint, width);
-                if resp.on_hover_text(&r.path).clicked() {
-                    open = Some(r.path.clone());
-                }
-            }
-            if let Some(p) = open {
-                app.open_recent(&p);
-            }
-            if let Some(p) = remove {
-                app.recent.retain(|r| r.path != p);
-            }
-            if clear {
-                app.execute("file.clear_recent");
-            }
-            ui.add_space(20.0);
             widgets::section_title(ui, tl!("Privacy"));
             ui.label(
                 egui::RichText::new(tl!("DreamLab PDF works offline. No telemetry, no account, and no cloud processing unless you add a provider."))

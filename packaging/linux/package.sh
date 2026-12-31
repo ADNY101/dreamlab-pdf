@@ -119,7 +119,7 @@ fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
-  APPDIR="$WORK/DreamLabPDF.AppDir"
+  APPDIR="$WORK/DreamLab PDF.AppDir"
   cp -R "$STAGE" "$APPDIR"
   mv "$APPDIR/usr/share/doc" "$WORK/doc-unused"
   ln -s usr/bin/dreamlab-pdf "$APPDIR/AppRun"

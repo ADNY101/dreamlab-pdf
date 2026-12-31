@@ -55,12 +55,30 @@ fn candidates() -> Vec<PathBuf> {
 }
 
 fn read(path: &Path) -> Option<Arc<FontData>> {
+    read_script(path, PROBE)
+}
+#[cfg(windows)]
+pub fn language_face(code: &str) -> Option<Arc<FontData>> {
+    if std::env::var_os("DREAMLAB_PDF_SYSTEM_FONTS").is_some_and(|v| v == "0") {
+        return None;
+    }
+    let (names, probe): (&[&str], char) = match code {
+        "ja" => (&["YuGothR.ttc", "msgothic.ttc", "meiryo.ttc"], 'あ'),
+        "zh-hans" => (&["msyh.ttc", "simsun.ttc"], '欢'),
+        "zh-hant" => (&["msjh.ttc", "mingliu.ttc", "msyh.ttc"], '歡'),
+        "te" => (&["Nirmala.ttc", "gautami.ttf"], 'త'),
+        _ => return None,
+    };
+    let dir = PathBuf::from(std::env::var_os("WINDIR")?).join("Fonts");
+    names.iter().find_map(|name| read_script(&dir.join(name), probe))
+}
+fn read_script(path: &Path, probe: char) -> Option<Arc<FontData>> {
     let meta = std::fs::metadata(path).ok()?;
     if !meta.is_file() || meta.len() > MAX_BYTES {
         return None;
     }
     let bytes = std::fs::read(path).ok()?;
-    let index = face_with(&bytes, PROBE)?;
+    let index = face_with(&bytes, probe)?;
     let mut data = FontData::from_owned(bytes);
     data.index = index;
     log::info!("interface font fallback: {}", path.display());
@@ -77,6 +95,21 @@ fn face_with(bytes: &[u8], c: char) -> Option<u32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(windows)]
+    #[test]
+    fn installed_script_faces_are_usable() {
+        if std::env::var_os("DREAMLAB_CHECK_LOCAL_SCRIPTS").is_none() {
+            return;
+        }
+        for (lang, word) in [("ja", "文書を開く"), ("zh-hans", "打开文件"), ("te", "తెలుగు"), ("ar", "توقيع")] {
+            let font = if lang == "ar" { fallback() } else { language_face(lang) }.expect("missing local language font");
+            use skrifa::MetadataProvider as _;
+            let face = skrifa::FontRef::from_index(font.font.as_ref(), font.index).unwrap();
+            for c in word.chars() {
+                assert!(face.charmap().map(c).is_some(), "{lang} missing {c}");
+            }
+        }
+    }
 
     #[test]
     fn broken_and_missing_files_are_skipped() {

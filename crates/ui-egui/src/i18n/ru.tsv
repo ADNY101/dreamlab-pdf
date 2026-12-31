@@ -2113,3 +2113,301 @@ key	Space	Пробел
 	Enhance camera image	Улучшить снимок с камеры
 	Drag the corners onto the document's edges, then choose Enhance page.	Перетащите углы к краям документа, затем выберите «Улучшить страницу».
 	Enhance page	Улучшить страницу
+
+# DreamLab Studio and document tools
+	16,000 character limit reached. Shorten the selection before calculating.	Достигнут предел в 16 000 символов. Сократите выделенный текст перед расчётом.
+	A sharing copy strips these categories and flattens fields. Visible answers, page images and unrecognized private data can remain. Review before sharing.	Из копии для отправки удаляются эти категории данных, а поля становятся частью страницы. В ней могут остаться видимые ответы, изображения страниц и нераспознанные личные данные. Проверьте копию перед отправкой.
+	Add all	Добавить всё
+	Add column	Добавить столбец
+	Add current page	Добавить текущую страницу
+	Add page	Добавить страницу
+	Add paragraph	Добавить абзац
+	Add row	Добавить строку
+	Add table	Добавить таблицу
+	Adjust by	Изменить на
+	After Apply, click the page to place it. Drag a corner to resize.	Нажмите «Применить», затем щёлкните на странице для размещения. Потяните за угол, чтобы изменить размер.
+	All pages · editable copy with flowing text and tables	Все страницы · редактируемая копия с переносом текста и таблицами
+	Applied. Save a copy when ready.	Применено. Сохраните копию, когда закончите.
+	Apply edit	Применить правку
+	Arrange page previews freely, then set the reading order on the canvas.	Разместите миниатюры страниц как удобно, затем задайте порядок чтения на холсте.
+	Assemble numbered pages	Собрать страницы по номерам
+	Auto fill	Автозаполнение
+	Autopilot	Автопилот
+	Back to scan	Назад к скану
+	Borders	Границы
+	Bring in a scan	Импортировать скан
+	Calendar days	Календарные дни
+	Cancel selection	Отменить выделение
+	Cannot fit safely. Shorten the text or adjust the layout.	Недостаточно места. Сократите текст или измените макет.
+	Capture snapshot	Создать снимок
+	Check nine categories of hidden information before sharing.	Проверьте девять категорий скрытых данных перед отправкой.
+	Check the document before saving. Reviewed areas can still be blank.	Проверьте документ перед сохранением. Проверенные области могут оставаться пустыми.
+	Check the remaining pages for signature fields.	Проверьте, есть ли поля подписи на остальных страницах.
+	Checkboxes	Флажки
+	Checking page	Проверка страницы
+	Checkpoint name	Имя контрольной точки
+	Checkpoints stay in memory for this session.	Контрольные точки хранятся в памяти до конца сеанса.
+	Choose Sign, then click the highlighted line.	Выберите «Подписать» и щёлкните выделенную строку.
+	Choose an open PDF above and add a page.	Выберите открытый PDF выше и добавьте страницу.
+	Choose photos saved on this computer, including phone scans transferred over USB. Each photo becomes a page.	Выберите фото на этом компьютере, в том числе сканы с телефона, переданные по USB. Каждое фото станет отдельной страницей.
+	Choose profile answer	Выбрать ответ из профиля
+	Cleaned	После очистки
+	Clear search	Очистить поиск
+	Click a cell or press Tab to move. Review all OCR values before applying the entire grid.	Щёлкните ячейку или нажмите Tab для перехода. Проверьте все распознанные значения перед применением всей сетки.
+	Click a highlighted box or line. Hold Alt to skip snapping.	Щёлкните выделенную рамку или строку. Удерживайте Alt, чтобы отключить привязку.
+	Click a highlighted line and type. Enter applies the edit on the original page.	Щёлкните выделенную строку и введите текст. Enter применит правку на исходной странице.
+	Click a violet text area or a blue cell to edit. Click a teal checkbox to toggle it.	Для правки щёлкните фиолетовую область текста или синюю ячейку. Щёлкните бирюзовый флажок, чтобы изменить его состояние.
+	Click one corner of the text or cell you want to replace.	Щёлкните один из углов текста или ячейки для замены.
+	Click text on the page to type	Щёлкните текст на странице для ввода
+	Click the field to choose an option.	Щёлкните поле для выбора варианта.
+	Click the field to open certificate signing.	Щёлкните поле для подписи сертификатом.
+	Click the highlight to type. Press Enter to finish.	Щёлкните выделение и введите текст. Для завершения нажмите Enter.
+	Click the highlighted box if it applies.	Щёлкните выделенный флажок, если этот пункт подходит.
+	Click the opposite corner to finish.	Для завершения щёлкните противоположный угол.
+	Close Autopilot	Закрыть автопилот
+	Close canvas	Закрыть холст
+	Close studio	Закрыть студию
+	Collect pages in any order. If a source changes, remove its old pages and add them again.	Соберите страницы в любом порядке. Если источник изменился, удалите его старые страницы и добавьте их заново.
+	Column	Столбец
+	Column weight	Относительная ширина столбца
+	Combined copy opened in a new tab.	Объединённая копия открыта в новой вкладке.
+	Compare page	Сравнить страницу
+	Confirm deletion	Подтвердить удаление
+	Confirm discard	Подтвердить сброс
+	Copy for spreadsheet	Скопировать для электронной таблицы
+	Copy result	Скопировать результат
+	Could not read this page.	Не удалось прочитать страницу.
+	Could not read this page. Try scanning it again.	Не удалось прочитать страницу. Попробуйте отсканировать её заново.
+	Could not save changes. Check your entries and local storage.	Не удалось сохранить изменения. Проверьте введённые данные и локальное хранилище.
+	Create combined copy	Создать объединённую копию
+	Create editable PDF	Создать редактируемый PDF
+	Create form fields	Создать поля формы
+	Create sharing copy	Создать копию для отправки
+	Current	Текущая версия
+	Current document	Текущий документ
+	Delete block	Удалить блок
+	Delete column	Удалить столбец
+	Delete layout	Удалить макет
+	Delete profile	Удалить профиль
+	Delete row	Удалить строку
+	Delete the encrypted profile? Existing PDFs stay unchanged.	Удалить зашифрованный профиль? Существующие PDF не изменятся.
+	Deskew	Исправить наклон
+	Detect the paper edges and straighten the photo in a new, flattened PDF. Keep the source tab for its text and forms.	Найдите края листа и выровняйте фото в новом PDF без интерактивных элементов. Оставьте исходную вкладку для доступа к тексту и формам.
+	Discard checkpoint	Удалить контрольную точку
+	Discard draft	Удалить черновик
+	Discard this draft?	Удалить этот черновик?
+	Discard version	Удалить версию
+	Document editor  ·  Offline	Редактор документов  ·  Без сети
+	Document reconstruction is unavailable for protected PDFs.	Восстановление структуры защищённых PDF недоступно.
+	Drag a page number or use the arrows. Each source page appears once.	Перетащите номер страницы или используйте стрелки. Каждая исходная страница встречается один раз.
+	Drag a page to move it or drag blank space to pan. Scroll to zoom. Double-click to focus.	Перетащите страницу для перемещения или пустое место для сдвига холста. Колесо меняет масштаб. Двойной щелчок фокусирует страницу.
+	Drop a PDF anywhere to open it.	Перетащите PDF в любое место окна, чтобы открыть его.
+	Each step uses the page numbers after the previous step. All steps share one undo.	На каждом шаге используются номера страниц после предыдущего шага. Все шаги отменяются вместе.
+	Edit cell	Изменить ячейку
+	Edit profile	Изменить профиль
+	Edit scanned text, tables and checkboxes offline	Редактируйте текст, таблицы и флажки на сканах без сети
+	Embedded in the saved PDF	Встроен в сохранённый PDF
+	Embedded on save	Встраивается при сохранении
+	Encrypted	Зашифровано
+	Equal widths	Одинаковая ширина
+	Estimated or custom font	Подобранный или свой шрифт
+	Exit focus	Выйти из режима фокуса
+	Explore nine offline document tools	Попробуйте девять инструментов для работы с документами без сети
+	Fields leave original content underneath. Use Redact for sensitive information.	Под полями остаётся исходное содержимое. Для конфиденциальных данных используйте безвозвратное скрытие.
+	Files you open in DreamLab PDF appear here.	Здесь появятся файлы, которые вы откроете в DreamLab PDF.
+	Find installed font	Найти установленный шрифт
+	Find missing signature	Найти пропущенную подпись
+	Find required field	Найти обязательное поле
+	Fit all	Показать всё
+	Focus	Фокус
+	From clipboard	Из буфера обмена
+	From this PDF	Из этого PDF
+	From your profile	Из вашего профиля
+	Full width	На всю ширину
+	Grayscale	Оттенки серого
+	Guide limit reached. Check remaining pages manually.	Достигнут предел подсказок. Проверьте остальные страницы вручную.
+	Guides	Подсказки
+	Guides off	Подсказки выключены
+	Hide or restore the side panels and floating tools	Скрыть или вернуть боковые панели и плавающие инструменты
+	Image width	Ширина изображения
+	Import photos	Импортировать фото
+	Import signature	Импортировать подпись
+	Included values	Учтённые значения
+	Includes full PDFs · encrypted for your Windows account	Полные PDF · зашифрованы для вашей учётной записи Windows
+	Insert column	Вставить столбец
+	Insert row	Вставить строку
+	Inspect document	Проверить документ
+	Items remain. Review the counts above.	Остались элементы. Проверьте счётчики выше.
+	Join next	Объединить со следующим
+	Keep a version on each save in this tab	Сохранять версию при каждом сохранении в этой вкладке
+	Keep editing	Продолжить правку
+	Keep layout	Сохранить макет страницы
+	Keep manual snapshots in memory only	Хранить созданные вручную снимки только в памяти
+	Keep profile	Оставить профиль
+	Keep version	Оставить версию
+	Layout deleted	Макет удалён
+	Layout name	Имя макета
+	Layout saved	Макет сохранён
+	Lift paper shadows and straighten the current page.	Осветлите тени на бумаге и выровняйте текущую страницу.
+	Lighten	Осветлить
+	Link preview · offline	Просмотр ссылки · без сети
+	Load layout	Загрузить макет
+	Loading…	Загрузка…
+	Local OCR · check the original	Локальное распознавание · сверьте с оригиналом
+	Locate	Найти
+	Manual corners	Указать углы вручную
+	Margins	Поля страницы
+	Match scan	Подобрать по скану
+	Memory	Память
+	Merge down	Объединить с нижней
+	Merge right	Объединить с правой
+	More instructions	Ещё инструкции
+	Move the last two pages to the front then rotate them left	Переместите последние две страницы в начало и поверните их влево
+	Name or date · YYYY-MM-DD	Имя или дата · ГГГГ-ММ-ДД
+	New PDF	Новый PDF
+	New line may run into nearby content. Shorten it or use a fitted field.	Новая строка может перекрыть соседнее содержимое. Сократите её или используйте поле с автоподгонкой.
+	New order by original page number · ′ marks a copy	Новый порядок по исходным номерам страниц · ′ означает копию
+	Next	Далее
+	No clear paper edges. Try manual corners.	Края листа не видны. Укажите углы вручную.
+	No connection made. Check the full address before opening it.	Подключения не было. Перед открытием проверьте полный адрес.
+	No fields detected. Use the toolbar to place text or marks manually.	Поля не найдены. Добавьте текст или отметки вручную с панели инструментов.
+	No matching versions.	Подходящих версий нет.
+	No unsigned fields found so far. Check scanned pages visually.	Пока не найдено неподписанных полей. Проверьте сканы визуально.
+	Numbers show PDF order. Moving a page changes only its position until you choose Order by rows.	Номера показывают порядок в PDF. Перетаскивание меняет лишь положение страницы, пока вы не выберете «По рядам».
+	OCR unavailable. Check your Windows language pack or local OCR models.	Распознавание недоступно. Проверьте языковой пакет Windows или локальные модели OCR.
+	Offline	Без сети
+	Offline  ·  On this device	Без сети  ·  На этом устройстве
+	Oldest first	Сначала старые
+	Only standalone numbers with a decimal point or whole units. Check the values before using the sum.	Только отдельные целые числа или числа с десятичной точкой. Проверьте значения перед использованием суммы.
+	Open a PDF first.	Сначала откройте PDF.
+	Open a PDF to start reading.	Откройте PDF, чтобы начать чтение.
+	Open a PDF to use these tools.	Для работы с этими инструментами откройте PDF.
+	Open an unprotected editable PDF to use these tools.	Для работы с этими инструментами откройте незащищённый PDF с возможностью правки.
+	Open cleaned page	Открыть очищенную страницу
+	Open document	Открыть документ
+	Open documents	Открытые документы
+	Open infinite canvas	Открыть бесконечный холст
+	Open reviewed copy	Открыть проверенную копию
+	Open saved copy	Открыть сохранённую копию
+	Open snapshot copy	Открыть копию снимка
+	Order by rows	По рядам
+	Original	Оригинал
+	Original PDF text	Исходный текст PDF
+	Other documents and unsaved copies	Другие документы и несохранённые копии
+	PDF field	Поле PDF
+	Page break	Разрыв страницы
+	Page commands need an editable, unsigned PDF.	Для команд со страницами нужен неподписанный PDF с возможностью правки.
+	Page order	Порядок страниц
+	Pages scanned	Отсканировано страниц
+	Pause	Пауза
+	Permanently discard this checkpoint?	Удалить эту контрольную точку навсегда?
+	Place page	Разместить страницу
+	Portable PDF font	Переносимый шрифт PDF
+	Preparing document…	Подготовка документа…
+	Preview cleanup	Просмотр очистки
+	Preview steps	Просмотр шагов
+	Previous	Назад
+	Previous field	Предыдущее поле
+	Processing locally…	Локальная обработка…
+	Profile unavailable. Sign in to the original Windows account or restore the encrypted file.	Профиль недоступен. Войдите в исходную учётную запись Windows или восстановите зашифрованный файл.
+	Protected or unavailable for assembly	Защищено или недоступно для сборки
+	Read aloud	Читать вслух
+	Read this page	Прочитать эту страницу
+	Reading page	Чтение страницы
+	Reading text and finding cells on this device…	Чтение текста и поиск ячеек на этом устройстве…
+	Rebuild document	Восстановить структуру документа
+	Rechecked copy · remaining items	Копия проверена повторно · осталось элементов
+	Redo change	Повторить изменение
+	Reduced to fit · minimum	Уменьшено по размеру · минимум
+	Reflow paragraph	Переразбить строки абзаца
+	Remove column	Убрать столбец
+	Remove from canvas	Убрать с холста
+	Remove row	Убрать строку
+	Repeat header	Повторять заголовок
+	Replace current canvas	Заменить текущий холст
+	Replace layout	Заменить макет
+	Replace scan pixels · selectable text	Заменить пиксели скана · текст можно выделять
+	Required by PDF	Обязательно по условиям PDF
+	Rescan page	Повторно сканировать страницу
+	Restore a checkpoint as a copy or compare changed fields.	Откройте копию из контрольной точки или сравните изменённые поля.
+	Restore earlier value	Вернуть прежнее значение
+	Restructure table	Изменить структуру таблицы
+	Restructuring needs an intact rectangular grid of up to 96 cells.	Для изменения структуры нужна целая прямоугольная сетка, не более 96 ячеек.
+	Resume	Продолжить
+	Resume document	Продолжить работу с документом
+	Retry	Повторить попытку
+	Return to guide	Вернуться к подсказкам
+	Return to scan	Вернуться к скану
+	Return to the page to adjust the corners on this document.	Вернитесь на страницу, чтобы настроить углы документа.
+	Review form fields offline, one at a time	Проверяйте поля формы по одному без сети
+	Review remaining	Проверить остальные
+	Review skipped	Проверить пропущенные
+	Reviewed	Проверено
+	Rotate page and repeat OCR	Повернуть страницу и повторить распознавание
+	Row down	Строку вниз
+	Row up	Строку вверх
+	Run steps	Выполнить шаги
+	Save a copy to keep the original. Use Redact for sensitive information.	Сохраните копию, чтобы оставить оригинал. Для конфиденциальных данных используйте безвозвратное скрытие.
+	Save font	Сохранить шрифт
+	Save layout	Сохранить макет
+	Save profile	Сохранить профиль
+	Saved layouts	Сохранённые макеты
+	Saved on this device	Сохранено на этом устройстве
+	Saved signatures	Сохранённые подписи
+	Scanning…	Сканирование…
+	Select missed area	Выделить пропущенную область
+	Select text on the page or paste a date, amounts or table below.	Выделите текст на странице или вставьте ниже дату, суммы или таблицу.
+	Separate columns with tabs or | and rows with new lines.	Разделяйте столбцы табуляцией или знаком |, а строки — переносом строки.
+	Set PDF order from left to right, then top to bottom	Упорядочить PDF слева направо, затем сверху вниз
+	Set up profile	Настроить профиль
+	Show or hide guides. Teal squares count suggested checks. Violet lines count writing areas.	Показать или скрыть подсказки. Бирюзовые квадраты обозначают предлагаемые отметки, фиолетовые линии — места для ввода.
+	Sign here	Подпишите здесь
+	Skip	Пропустить
+	Snapshot	Снимок
+	Source PDF font	Шрифт исходного PDF
+	Source changed	Источник изменён
+	Source changed or closed	Источник изменён или закрыт
+	Source text keeps its PDF font when supported. Checkboxes stay interactive.	Если шрифт PDF поддерживается, исходный текст сохранит его. Флажки останутся интерактивными.
+	Speech unavailable. Check your installed Windows voice.	Озвучивание недоступно. Проверьте установленный голос Windows.
+	Split cell	Разделить ячейку
+	Split columns at tabs or two spaces. Formula-like cells are escaped.	Разделить столбцы по табуляции или двум пробелам. Ячейки, похожие на формулы, экранируются.
+	Split rows	Разделить строки
+	Split vertical merges before moving or resizing the grid.	Разделите объединённые по вертикали ячейки перед перемещением сетки или изменением её размера.
+	Stop reading	Остановить чтение
+	Straighten a copy	Выровнять копию
+	Straightened copy opened. Review its edges before saving.	Выровненная копия открыта. Проверьте края перед сохранением.
+	Suggested area	Предложенная область
+	Table cells	Ячейки таблицы
+	Table restructuring requires local OCR to preserve existing cell text.	Для сохранения текста ячеек при изменении структуры таблицы нужно локальное распознавание.
+	Text areas	Текстовые области
+	Text size	Размер текста
+	Text to table	Преобразовать текст в таблицу
+	The new PDF may retain source attachments. Signatures do not carry over as valid signatures.	В новом PDF могут сохраниться исходные вложения. Подписи не сохранят силу.
+	The next block starts on a new page.	Следующий блок начинается с новой страницы.
+	The reader is unavailable for protected documents.	Чтение вслух недоступно для защищённых документов.
+	This PDF restricts copying.	В этом PDF ограничено копирование.
+	This file carries an editable layout. Export a flattened copy before sharing.	В файле есть редактируемый макет. Перед отправкой экспортируйте копию без интерактивных элементов.
+	Tidy grid	Выровнять по сетке
+	Try $45.25 and $29.00 or 2027-01-18	Попробуйте $45.25 и $29.00 или 2027-01-18
+	Try one of these examples, then adjust the page numbers.	Попробуйте один из примеров и измените номера страниц.
+	Turn left	Повернуть влево
+	Turn right	Повернуть вправо
+	Type in English. Join actions with “then” or use a separate line for each step.	Пишите по-английски. Соединяйте действия словом «then» или пишите каждый шаг с новой строки.
+	Undo change	Отменить изменение
+	Undo command	Отменить команду
+	Use a field instead	Использовать поле вместо этого
+	Use an unsigned copy and apply any pending redactions first.	Используйте неподписанную копию и сначала примените все отложенные скрытия данных.
+	Use profile answer	Использовать ответ из профиля
+	Use selection	Использовать выделение
+	Use tabs or | between columns and a new line for each row.	Используйте табуляцию или | между столбцами и начинайте каждую строку с новой строки.
+	Use this answer	Использовать этот ответ
+	Writing area	Место для ввода
+	amounts	сумм
+	possible signature lines to check	возможных строк подписи для проверки
+	required PDF fields appear empty	обязательных полей PDF выглядят пустыми
+	reviewed	проверено
+	skipped	пропущено
+	unsigned PDF signature fields	незаполненных полей подписи PDF
+	versions	версий
+	words	слов
+	↑ Merged	↑ Объединено

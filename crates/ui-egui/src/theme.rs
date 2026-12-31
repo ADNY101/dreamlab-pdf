@@ -1,5 +1,5 @@
 //! Design tokens and egui style (plan/acrobat/02-ui-ux.md §1: neutral chrome, white panels,
-//! one blue accent; Dark Gray keeps pages white). Every custom widget reads `Tokens::get`.
+//! violet accents; Dark Gray keeps pages white). Every custom widget reads `Tokens::get`.
 
 use std::sync::Arc;
 
@@ -72,51 +72,51 @@ impl Tokens {
         match kind {
             ThemeKind::Light => Self {
                 kind,
-                titlebar: Color32::from_rgb(0xE9, 0xE9, 0xEB),
-                chrome: Color32::from_rgb(0xFF, 0xFF, 0xFF),
-                panel: Color32::from_rgb(0xFF, 0xFF, 0xFF),
-                pasteboard: Color32::from_rgb(0xF1, 0xF1, 0xF3),
-                card: Color32::from_rgb(0xFF, 0xFF, 0xFF),
-                border: Color32::from_rgb(0xDA, 0xDA, 0xDE),
-                divider: Color32::from_rgb(0xE8, 0xE8, 0xEB),
-                text: Color32::from_rgb(0x22, 0x22, 0x26),
-                text_muted: Color32::from_rgb(0x5E, 0x5E, 0x66),
-                text_faint: Color32::from_rgb(0x6B, 0x6B, 0x73),
-                icon: Color32::from_rgb(0x44, 0x44, 0x4B),
-                hover: Color32::from_rgb(0xF0, 0xF0, 0xF3),
-                pressed: Color32::from_rgb(0xE4, 0xE4, 0xE9),
-                selected: Color32::from_rgb(0xE6, 0xEE, 0xFD),
-                accent: Color32::from_rgb(0x1B, 0x63, 0xE0),
-                accent_text: Color32::from_rgb(0x17, 0x55, 0xC4),
-                accent_soft: Color32::from_rgb(0xE3, 0xEC, 0xFD),
-                field: Color32::from_rgb(0xFF, 0xFF, 0xFF),
-                badge_new: Color32::from_rgb(0x1B, 0x63, 0xE0),
+                titlebar: Color32::from_rgb(229, 231, 245),
+                chrome: Color32::from_rgb(255, 255, 255),
+                panel: Color32::from_rgb(252, 252, 255),
+                pasteboard: Color32::from_rgb(237, 240, 248),
+                card: Color32::from_rgb(255, 255, 255),
+                border: Color32::from_rgb(209, 213, 231),
+                divider: Color32::from_rgb(225, 228, 240),
+                text: Color32::from_rgb(30, 32, 58),
+                text_muted: Color32::from_rgb(83, 89, 115),
+                text_faint: Color32::from_rgb(101, 107, 129),
+                icon: Color32::from_rgb(64, 70, 99),
+                hover: Color32::from_rgb(239, 237, 255),
+                pressed: Color32::from_rgb(224, 220, 250),
+                selected: Color32::from_rgb(228, 222, 254),
+                accent: Color32::from_rgb(98, 72, 206),
+                accent_text: Color32::from_rgb(80, 55, 181),
+                accent_soft: Color32::from_rgb(238, 234, 255),
+                field: Color32::from_rgb(248, 249, 254),
+                badge_new: Color32::from_rgb(99, 72, 211),
                 page_shadow: Color32::from_black_alpha(34),
-                radius: 6,
+                radius: 9,
             },
             ThemeKind::Dark => Self {
                 kind,
-                titlebar: Color32::from_rgb(0x1B, 0x1B, 0x1E),
-                chrome: Color32::from_rgb(0x26, 0x26, 0x2A),
-                panel: Color32::from_rgb(0x26, 0x26, 0x2A),
-                pasteboard: Color32::from_rgb(0x19, 0x19, 0x1C),
-                card: Color32::from_rgb(0x2E, 0x2E, 0x33),
-                border: Color32::from_rgb(0x3C, 0x3C, 0x43),
-                divider: Color32::from_rgb(0x33, 0x33, 0x39),
-                text: Color32::from_rgb(0xEC, 0xEC, 0xEF),
-                text_muted: Color32::from_rgb(0xAE, 0xAE, 0xB6),
-                text_faint: Color32::from_rgb(0x97, 0x97, 0x9E),
-                icon: Color32::from_rgb(0xD4, 0xD4, 0xDA),
-                hover: Color32::from_rgb(0x34, 0x34, 0x3A),
-                pressed: Color32::from_rgb(0x3E, 0x3E, 0x45),
-                selected: Color32::from_rgb(0x23, 0x3A, 0x63),
-                accent: Color32::from_rgb(0x4B, 0x8B, 0xF5),
-                accent_text: Color32::from_rgb(0x8C, 0xB6, 0xFA),
-                accent_soft: Color32::from_rgb(0x24, 0x36, 0x57),
-                field: Color32::from_rgb(0x1E, 0x1E, 0x22),
-                badge_new: Color32::from_rgb(0x3D, 0x7D, 0xEE),
+                titlebar: Color32::from_rgb(23, 23, 42),
+                chrome: Color32::from_rgb(32, 33, 56),
+                panel: Color32::from_rgb(29, 30, 51),
+                pasteboard: Color32::from_rgb(17, 19, 35),
+                card: Color32::from_rgb(41, 43, 70),
+                border: Color32::from_rgb(65, 69, 101),
+                divider: Color32::from_rgb(53, 57, 81),
+                text: Color32::from_rgb(243, 243, 255),
+                text_muted: Color32::from_rgb(192, 195, 220),
+                text_faint: Color32::from_rgb(164, 171, 200),
+                icon: Color32::from_rgb(216, 220, 246),
+                hover: Color32::from_rgb(53, 55, 87),
+                pressed: Color32::from_rgb(65, 66, 103),
+                selected: Color32::from_rgb(65, 57, 102),
+                accent: Color32::from_rgb(112, 84, 217),
+                accent_text: Color32::from_rgb(201, 188, 255),
+                accent_soft: Color32::from_rgb(57, 50, 87),
+                field: Color32::from_rgb(24, 26, 48),
+                badge_new: Color32::from_rgb(115, 86, 211),
                 page_shadow: Color32::from_black_alpha(120),
-                radius: 6,
+                radius: 9,
             },
         }
     }
@@ -151,6 +151,14 @@ pub const SYSTEM_FALLBACK: &str = "system-fallback";
 pub fn installed_font_definitions(prefer_hans: bool) -> FontDefinitions {
     #[cfg_attr(target_arch = "wasm32", expect(unused_mut))]
     let mut fonts = font_definitions_for(prefer_hans);
+    #[cfg(windows)]
+    if let Some(data) = crate::system_fonts::language_face(crate::i18n::current().code()) {
+        let key = format!("installed-{}", crate::i18n::current().code());
+        fonts.font_data.insert(key.clone(), data);
+        for stack in fonts.families.values_mut() {
+            stack.push(key.clone());
+        }
+    }
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(data) = crate::system_fonts::fallback() {
         fonts.font_data.insert(SYSTEM_FALLBACK.to_owned(), data);

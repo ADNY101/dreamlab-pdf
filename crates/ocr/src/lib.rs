@@ -263,7 +263,7 @@ mod tests {
             ("macos", "DreamLab PDF.app/Contents/MacOS", "DreamLab PDF.app/Contents/Resources/models"),
             ("linux-deb-rpm", "usr/bin", "usr/share/dreamlab-pdf/models"),
             ("linux-tar", "dreamlab-pdf-1.0.0-linux-x86_64/bin", "dreamlab-pdf-1.0.0-linux-x86_64/share/dreamlab-pdf/models"),
-            ("appimage", "DreamLabPDF.AppDir/usr/bin", "DreamLabPDF.AppDir/usr/share/dreamlab-pdf/models"),
+            ("appimage", "DreamLab PDF.AppDir/usr/bin", "DreamLab PDF.AppDir/usr/share/dreamlab-pdf/models"),
             ("flatpak", "app/bin", "app/share/dreamlab-pdf/models"),
             ("freebsd", "usr/local/bin", "usr/local/share/dreamlab-pdf/models"),
         ];

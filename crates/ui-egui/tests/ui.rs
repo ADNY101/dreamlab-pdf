@@ -30,6 +30,50 @@ fn harness(setup: impl FnOnce(&mut DreamLabPdfApp) + 'static) -> Harness<'static
 }
 
 #[test]
+fn launch_and_navigate_at_two_window_sizes() {
+    for (width, height) in [(1024, 720), (1440, 900)] {
+        let mut h = Harness::builder().with_size(egui::vec2(width as f32, height as f32)).build_eframe(move |_| {
+            let mut app = DreamLabPdfApp::new();
+            app.set_option("language", "en").unwrap();
+            if width == 1024 {
+                app.set_option("theme", "dark").unwrap();
+            }
+            app
+        });
+        h.run_steps(5);
+        let capture = |h: &mut Harness<'_, DreamLabPdfApp>, name: &str| {
+            if let Some(dir) = std::env::var_os("DREAMLAB_LAYOUT_SNAPSHOTS") {
+                h.render().unwrap().save(std::path::PathBuf::from(dir).join(format!("{name}-{width}.png"))).unwrap();
+            }
+        };
+        capture(&mut h, "home");
+        h.get_by_label("New PDF").click();
+        h.run_steps(5);
+        assert!(h.state().active.is_some());
+        h.state_mut().open_bytes("Example.pdf", None, FIXTURE.to_vec()).unwrap();
+        h.run_steps(6);
+        h.get_by_label("Next page").click();
+        h.run_steps(5);
+        assert_eq!(h.state().views[h.state().active.unwrap()].current, 1);
+        capture(&mut h, "workspace");
+        let panels = (h.state().left_open, h.state().right);
+        h.get_by_label("Focus").click();
+        h.run_steps(5);
+        capture(&mut h, "focus");
+        assert_eq!(h.state().views[h.state().active.unwrap()].current, 1);
+        h.get_by_label("Exit focus").click();
+        h.run_steps(5);
+        assert_eq!(panels, (h.state().left_open, h.state().right));
+        assert_eq!(h.state().views[h.state().active.unwrap()].current, 1);
+        h.get_by_label("Fill and Sign").click();
+        h.run_steps(4);
+        h.get_by_label("Previous page").click();
+        h.run_steps(4);
+        assert_eq!(h.state().views[h.state().active.unwrap()].current, 0);
+    }
+}
+
+#[test]
 fn home_shows_welcome_and_tools() {
     let h = harness(|_| {});
     h.get_by_label_contains("Welcome to DreamLab PDF");

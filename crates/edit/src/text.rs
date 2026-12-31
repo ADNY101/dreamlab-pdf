@@ -23,6 +23,8 @@ use crate::EditError;
 /// One line of existing text.
 #[derive(Clone, Debug, PartialEq)]
 pub struct TextLine {
+    /// Non-painting text, commonly the search layer over a scan.
+    pub invisible: bool,
     /// The line's text as shown.
     pub text: String,
     /// Its box in user space.
@@ -495,7 +497,7 @@ pub fn text_lines(doc: &Document, page: usize) -> Result<Vec<TextLine>, EditErro
         let joins = last.is_some_and(|(piece, bt, base, end, size)| {
             piece == si
                 && bt == s.bt
-                && lines.last().is_some_and(|l| l.font.as_bytes() == s.font.as_slice())
+                && lines.last().is_some_and(|l| l.font.as_bytes() == s.font.as_slice() && l.invisible == (s.state.render_mode == 3))
                 && lines.last().is_some_and(|l| {
                     (s.size - l.size).abs() < 0.01 && s.bold == l.bold && s.italic == l.italic && fill_color(&s.state.fill) == l.color
                 })
@@ -515,6 +517,7 @@ pub fn text_lines(doc: &Document, page: usize) -> Result<Vec<TextLine>, EditErro
             l.color = fill_color(&s.state.fill);
         } else {
             lines.push(TextLine {
+                invisible: s.state.render_mode == 3,
                 text: s.text.clone(),
                 rect: s.rect,
                 font: String::from_utf8_lossy(&s.font).into_owned(),
@@ -571,6 +574,7 @@ fn add_shown(lines: &mut Vec<TextLine>, last: &mut Option<(usize, f64, f64, f64)
         l.color = fill_color(&s.state.fill);
     } else {
         lines.push(TextLine {
+            invisible: s.state.render_mode == 3,
             text: s.text.clone(),
             rect: s.rect,
             font: String::from_utf8_lossy(&s.font).into_owned(),
@@ -658,7 +662,7 @@ pub(crate) fn form_call(
 /// The lines a page shows as it reads, including text drawn by form XObjects (which
 /// [`text_lines`] leaves out because it can only rewrite the page's own streams). Lines from a
 /// form carry a stream number past the page's streams, one per form drawn.
-fn reading_lines(doc: &Document, page: usize) -> Result<Vec<TextLine>, EditError> {
+pub fn reading_lines(doc: &Document, page: usize) -> Result<Vec<TextLine>, EditError> {
     struct Walk<'a> {
         doc: &'a Document,
         lines: Vec<TextLine>,
@@ -984,6 +988,45 @@ pub fn replace_line(doc: &mut Document, page: usize, line: usize, text: &str) ->
         }
     })?;
     Ok(LineEdit { substituted })
+}
+
+/// Only remove complete non-painting OCR runs in the replacement region.
+pub fn clear_scan_ocr(doc: &mut Document, page: usize, [l, b, r, t]: [f64; 4]) -> Result<(), EditError> {
+    let p = page_dict(doc, page)?;
+    let streams = content_streams(doc, &p.dict);
+    let pieces = Pieces::join(&streams.iter().map(|(_, d)| d.as_slice()).collect::<Vec<_>>());
+    let ops = pieces.parse().ops;
+    let res = p.dict.get(b"Resources").and_then(|v| doc.resolve(v).as_dict().cloned()).unwrap_or_default();
+    let fonts = res.get(b"Font").and_then(|v| doc.resolve(v).as_dict().cloned()).unwrap_or_default();
+    let runs = interpret(doc, &ops, &fonts, &mut HashMap::new(), &mut Carry::new(), None);
+    let mut drop = std::collections::HashSet::new();
+    for run in runs {
+        let [x, y, u, v] = run.rect;
+        if r <= x || l >= u || t <= y || b >= v || run.text.trim().is_empty() {
+            continue;
+        }
+        let covered = (r.min(u) - l.max(x)) * (t.min(v) - b.max(y));
+        if covered < 0.15 * ((u - x) * (v - y)).min((r - l) * (t - b)) {
+            continue;
+        }
+        // A crossing label in a separate visible layer is independent of
+        // the scanned pixels. Keep it intact, including its source font.
+        if run.state.render_mode != 3 && covered < 0.65 * (u - x) * (v - y) {
+            continue;
+        }
+        if run.state.render_mode != 3 || covered < 0.65 * (u - x) * (v - y) {
+            return Err(EditError::Invalid("Overlapping PDF text. Select the complete scan line or use a field.".into()));
+        }
+        drop.insert(run.op);
+    }
+    if !drop.is_empty() {
+        let data = splice(&pieces, &ops, |i| (Vec::new(), !drop.contains(&i)));
+        let contents = rewritten_contents(doc, &streams, data);
+        doc.update_dict(p.obj, |d| {
+            d.set(b"Contents".to_vec(), contents);
+        })?;
+    }
+    Ok(())
 }
 
 /// The size of the last `Tf` before operator `at`.

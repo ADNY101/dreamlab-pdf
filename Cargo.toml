@@ -43,7 +43,7 @@ dreamlab-pdf-xfa = { path = "crates/xfa", version = "0.6.0" }
 dreamlab-pdf-render = { path = "crates/render", version = "0.6.0" }
 dreamlab-pdf-engine = { path = "crates/engine", version = "0.6.0" }
 dreamlab-pdf-platform = { path = "crates/platform", version = "0.6.0" }
-dreamlab-pdf-ui-egui = { path = "crates/ui-egui", version = "0.6.0" }
+dreamlab-pdf-ui-egui = { path = "crates/ui-egui", version = "=1.0.0-rc.2" }
 dreamlab-pdf-automation = { path = "crates/automation", version = "0.6.0", default-features = false }
 
 # pdf
